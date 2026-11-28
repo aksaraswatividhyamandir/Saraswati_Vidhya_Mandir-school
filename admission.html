@@ -1,6 +1,172 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admissions | A. Kumar Saraswati Vidhya Mandir</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">AK</span><span><b>A. KUMAR</b><small>SARASWATI VIDHYA MANDIR</small></span></a><nav class="nav"><a href="index.html">Home</a><a class="active" href="admission.html">Admissions</a><a class="nav-cta" href="portal.html">School Portal ↗</a></nav></header>
-<main><section class="inner-hero"><span class="eyebrow"><i></i> JOIN OUR SCHOOL COMMUNITY</span><h1>Start your child's<br><em>next chapter.</em></h1><p>Share your details to register an admission enquiry. Our school team can follow up with the next steps.</p></section>
-<section class="form-section"><div class="form-intro"><span class="section-kicker">ADMISSION ENQUIRY</span><h2>Let's get<br><em>to know you.</em></h2><p>Please complete the enquiry form. Fields marked * are required.</p><div class="contact-note"><b>A. Kumar Saraswati Vidhya Mandir</b><span>Islampur, Nalanda, Bihar, India</span><span>Nursery to Class VIII</span></div></div>
-<form class="admission-form" id="admissionForm"><div class="form-grid"><label>Student's full name *<input required name="student" placeholder="Enter student's name"></label><label>Applying for class *<select required name="class"><option value="">Select class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Class V</option><option>Class VI</option><option>Class VII</option><option>Class VIII</option></select></label><label>Father's name *<input required name="father" placeholder="Father's full name"></label><label>Mother's name<input name="mother" placeholder="Mother's full name"></label><label>Parent/guardian phone *<input required name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></label><label>Email address<input name="email" type="email" placeholder="name@example.com"></label><label class="full">Residential address *<textarea required name="address" rows="3" placeholder="Village/locality, post office, district"></textarea></label><label class="full">Anything else we should know?<textarea name="extra" rows="3" placeholder="Optional"></textarea></label></div><p class="privacy-note">Demo form: this page does not transmit or save submissions yet. Connect the secure school database before collecting real student information.</p><button class="btn btn-dark" type="submit">Preview enquiry <span>↗</span></button><p id="formMessage" class="form-message" role="status"></p></form></section></main>
-<footer class="footer"><div class="footer-bottom"><span>© <span id="year"></span> A. Kumar Saraswati Vidhya Mandir</span><a href="index.html">Back to home ↑</a></div></footer><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admissions | A. Kumar Saraswati Vidhya Mandir</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+<a class="brand" href="index.html">
+<span class="brand-mark">AK</span>
+<span><b>A. KUMAR</b><small>SARASWATI VIDHYA MANDIR</small></span>
+</a>
+<nav class="nav">
+<a href="index.html">Home</a>
+<a class="active" href="Admission.html">Admissions</a>
+<a class="nav-cta" href="Portal.html">School Portal ↗</a>
+</nav>
+</header>
+
+<main>
+<section class="inner-hero">
+<span class="eyebrow"><i></i> JOIN OUR SCHOOL COMMUNITY</span>
+<h1>Start your child's<br><em>next chapter.</em></h1>
+<p>Share your details to register an admission enquiry.</p>
+</section>
+
+<section class="form-section">
+<div class="form-intro">
+<span class="section-kicker">ADMISSION ENQUIRY</span>
+<h2>Let's get<br><em>to know you.</em></h2>
+<p>Please complete the enquiry form. Fields marked * are required.</p>
+<div class="contact-note">
+<b>A. Kumar Saraswati Vidhya Mandir</b>
+<span>Islampur, Nalanda, Bihar, India</span>
+<span>Nursery to Class VIII</span>
+</div>
+</div>
+
+<form class="admission-form" id="admissionForm">
+<div class="form-grid">
+
+<label>Student's full name *
+<input required name="student" placeholder="Enter student's name">
+</label>
+
+<label>Applying for class *
+<select required name="class">
+<option value="">Select class</option>
+<option>Nursery</option>
+<option>LKG</option>
+<option>UKG</option>
+<option>Class I</option>
+<option>Class II</option>
+<option>Class III</option>
+<option>Class IV</option>
+<option>Class V</option>
+<option>Class VI</option>
+<option>Class VII</option>
+<option>Class VIII</option>
+</select>
+</label>
+
+<label>Father's name *
+<input required name="father" placeholder="Father's full name">
+</label>
+
+<label>Mother's name
+<input name="mother" placeholder="Mother's full name">
+</label>
+
+<label>Parent/guardian phone *
+<input required name="phone" inputmode="numeric"
+pattern="[0-9]{10}" maxlength="10"
+placeholder="10-digit mobile number">
+</label>
+
+<label>Email address
+<input name="email" type="email" placeholder="name@example.com">
+</label>
+
+<label class="full">Residential address *
+<textarea required name="address" rows="3"
+placeholder="Village/locality, post office, district"></textarea>
+</label>
+
+<label class="full">Anything else we should know?
+<textarea name="extra" rows="3" placeholder="Optional"></textarea>
+</label>
+
+</div>
+
+<p class="privacy-note">
+Your enquiry will be sent to the school for follow-up.
+</p>
+
+<button class="btn btn-dark" type="submit" id="submitBtn">
+Submit enquiry <span>↗</span>
+</button>
+
+<p id="formMessage" class="form-message" role="status"></p>
+</form>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-bottom">
+<span>© <span id="year"></span> A. Kumar Saraswati Vidhya Mandir</span>
+<a href="index.html">Back to home ↑</a>
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+const form = document.getElementById("admissionForm");
+const message = document.getElementById("formMessage");
+const button = document.getElementById("submitBtn");
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbw2mWCo3cJmbItiucyg8b_SsSnQVBVJIkSXT_VhO_52CESdokqDhcG50MJ8xwHm6mhLtg/exec";
+
+form.addEventListener("submit", async function(e) {
+e.preventDefault();
+
+if (!form.reportValidity()) return;
+
+const f = new FormData(form);
+
+const data = {
+studentName: f.get("student"),
+studentClass: f.get("class"),
+fatherName: f.get("father"),
+motherName: f.get("mother"),
+mobile: f.get("phone"),
+email: f.get("email"),
+address: f.get("address")
+};
+
+button.disabled = true;
+button.textContent = "Submitting...";
+message.textContent = "Please wait...";
+
+try {
+await fetch(SCRIPT_URL, {
+method: "POST",
+mode: "no-cors",
+headers: {
+"Content-Type": "text/plain;charset=utf-8"
+},
+body: JSON.stringify(data)
+});
+
+message.textContent =
+"Your enquiry request has been sent. Please contact the school to confirm receipt.";
+
+} catch(error) {
+message.textContent =
+"Unable to send enquiry. Please try again later.";
+}
+
+button.disabled = false;
+button.innerHTML = 'Submit enquiry <span>↗</span>';
+});
+</script>
+
+</body>
+</html>
