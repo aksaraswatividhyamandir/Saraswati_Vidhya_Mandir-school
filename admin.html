@@ -2,89 +2,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Dashboard | AKSVM</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.admin-wrap{max-width:1100px;margin:45px auto;padding:20px}
-.admin-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.admin-heading h1{font-size:38px;margin:12px 0}
-.admin-card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:24px;margin-top:25px}
-.admin-btn{display:inline-block;background:#172b4d;color:white;padding:13px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
-.admin-note{color:#666;line-height:1.7}
-.admin-tag{background:#e7f6ed;color:#16713b;padding:8px 12px;border-radius:20px;font-size:12px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AKSVM Admin Portal</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+      text-align: center;
+    }
+
+    header {
+      background: #172554;
+      color: white;
+      padding: 35px 15px;
+    }
+
+    main {
+      max-width: 500px;
+      margin: 55px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 35px 20px;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px #00000012;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 24px;
+      background: #172554;
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+
+    .note {
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="site-header">
-<a class="brand" href="Index.html">
-<span class="brand-mark">AK</span>
-<span><b>A. KUMAR</b><small>SARASWATI VIDHYA MANDIR</small></span>
-</a>
-<nav class="nav">
-<a href="Index.html">Public Website</a>
-<a href="Portal.html">Portal</a>
-</nav>
+<header>
+  <h1>AKSVM</h1>
+  <p>A. Kumar Saraswati Vidhya Mandir</p>
+  <h3>Administration Portal</h3>
 </header>
 
-<main class="admin-wrap">
+<main>
+  <div class="card">
+    <h2>Welcome, Administrator</h2>
+    <p>Access the school's secure administration dashboard.</p>
 
-<div class="admin-heading">
-<div>
-<span class="section-kicker">SCHOOL MANAGEMENT</span>
-<h1>Welcome,<br><em>School Admin.</em></h1>
-<p class="admin-note">A. Kumar Saraswati Vidhya Mandir</p>
-</div>
-<span class="admin-tag">ADMIN PANEL</span>
-</div>
+    <a class="button"
+       href="https://script.google.com/macros/s/AKfycbwafXAO3NT7K6Lo9TJpc-bK3HoGGbAzRnFPWv267QqdXDCamaB05QLo9_jtGrxbo1K_/exec"
+       target="_blank">
+       Open Secure Admin Dashboard
+    </a>
 
-<section class="admin-card">
-<span class="section-kicker">ADMISSIONS</span>
-<h2>Admission Enquiries</h2>
-<p class="admin-note">
-View submitted admission enquiries and manage student records
-in the school's private Google Sheet.
-</p>
-<a class="admin-btn"
-href="https://docs.google.com/spreadsheets/d/18rkVYE5t7Zqr4E80YhDxy8VFNTlsSl8Fbe3mvQqSq-E/edit"
-target="_blank" rel="noopener">
-Open Admission Records ↗
-</a>
-</section>
-
-<section class="admin-card">
-<span class="section-kicker">SCHOOL MANAGEMENT</span>
-<h2>More Features</h2>
-<p class="admin-note">
-Notice management, attendance, results and fee records
-will be added after secure staff access is configured.
-</p>
-</section>
-
-<section class="admin-card">
-<h2>Security Reminder</h2>
-<p class="admin-note">
-Only authorised school staff should have access to admission
-records. Keep the Google Sheet restricted. Never set its
-sharing permission to "Anyone with the link".
-</p>
-</section>
-
+    <p class="note">
+      Restricted access. Authorised school Google account required.
+    </p>
+  </div>
 </main>
-
-<footer class="footer">
-<div class="footer-bottom">
-<span>© <span id="year"></span> A. Kumar Saraswati Vidhya Mandir</span>
-<a href="Portal.html">Back to Portal ↑</a>
-</div>
-</footer>
-
-<script>
-document.getElementById("year").textContent =
-new Date().getFullYear();
-</script>
 
 </body>
 </html>
