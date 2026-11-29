@@ -4,67 +4,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d46">
 <title>School Portal | AKSVM</title>
 <link rel="stylesheet" href="style.css">
+
+<style>
+.portal-grid a.portal-card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.portal-grid a.portal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #0002;
+}
+
+.portal-grid .portal-card strong {
+  margin-top: 18px;
+  color: #1e3a8a;
+}
+
+.portal-grid .portal-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.portal-grid .portal-card span {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.portal-grid .portal-card b {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.portal-grid .portal-card small {
+  color: #64748b;
+  line-height: 1.6;
+  font-size: 13px;
+}
+</style>
 </head>
+
 <body>
 
 <header class="site-header">
-<a class="brand" href="index.html">
-<span class="brand-mark">AK</span>
-<span><b>A. KUMAR</b><small>SARASWATI VIDHYA MANDIR</small></span>
-</a>
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="admission.html">Admissions</a>
-<a class="active" href="portal.html">School Portal</a>
-</nav>
+  <a class="brand" href="index.html">
+    <span class="brand-mark">AK</span>
+    <span>
+      <b>A. KUMAR</b>
+      <small>SARASWATI VIDHYA MANDIR</small>
+    </span>
+  </a>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="admission.html">Admissions</a>
+    <a class="active" href="portal.html">School Portal</a>
+  </nav>
 </header>
 
 <main>
-<section class="inner-hero compact">
-<span class="eyebrow"><i></i> THE DIGITAL SCHOOL DESK</span>
-<h1>One campus.<br><em>One connected space.</em></h1>
-<p>A starting point for school administration, teachers, students and parents.</p>
-</section>
 
-<section class="portal-grid">
+  <section class="inner-hero compact">
+    <span class="eyebrow"><i></i> THE DIGITAL SCHOOL DESK</span>
+    <h1>One campus.<br><em>One connected space.</em></h1>
+    <p>A starting point for school administration, teachers, students and parents.</p>
+  </section>
 
-<a class="portal-card" href="admin.html">
-<span>01 / ADMINISTRATION</span>
-<b>Admin dashboard</b>
-<small>Notices, admissions, fee records and school operations.</small>
-<strong>Open dashboard ↗</strong>
-</a>
+  <section class="portal-grid">
 
-<a class="portal-card" href="Teacher.html" style="color:inherit;text-decoration:none;">
-<span>02 / TEACHERS</span>
-<b>Teacher workspace</b>
-<small>Assignments, attendance and student doubt responses.</small>
-<strong>Open Teacher Workspace ↗</strong>
-</a>
+    <!-- ADMIN DASHBOARD -->
+    <a class="portal-card"
+       href="/Saraswati_Vidhya_Mandir-school/admin.html">
 
-<div class="portal-card">
-<span>03 / STUDENTS & PARENTS</span>
-<b>Student corner</b>
-<small>Notices, assignments and academic updates.</small>
-<strong>Coming in next build</strong>
-</div>
+      <span>01 / ADMINISTRATION</span>
+      <b>Admin Dashboard</b>
+      <small>Notices, admissions, fee records and school operations.</small>
+      <strong>Open Dashboard ↗</strong>
+    </a>
 
-</section>
+    <!-- TEACHER WORKSPACE -->
+    <a class="portal-card"
+       href="/Saraswati_Vidhya_Mandir-school/Teacher.html">
 
-<p class="portal-warning">
-This is a visual prototype. No real login or student records are connected. We will add secure sign-in and database access before launch.
-</p>
+      <span>02 / TEACHERS</span>
+      <b>Teacher Workspace</b>
+      <small>Assignments, attendance and student doubt responses.</small>
+      <strong>Open Teacher Workspace ↗</strong>
+    </a>
+
+    <!-- STUDENT CORNER -->
+    <div class="portal-card">
+      <span>03 / STUDENTS & PARENTS</span>
+      <b>Student Corner</b>
+      <small>Notices, assignments and academic updates.</small>
+      <strong>Coming in next build</strong>
+    </div>
+
+  </section>
+
+  <p class="portal-warning">
+    This is a visual prototype. No real login or student records are connected.
+    Secure sign-in and database access will be added before launch.
+  </p>
+
 </main>
 
 <footer class="footer">
-<div class="footer-bottom">
-<span>© <span id="year"></span> A. Kumar Saraswati Vidhya Mandir</span>
-<a href="index.html">Back to home ↑</a>
-</div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> A. Kumar Saraswati Vidhya Mandir</span>
+    <a href="index.html">Back to home ↑</a>
+  </div>
 </footer>
 
 <script src="script.js"></script>
+
 </body>
 </html>
