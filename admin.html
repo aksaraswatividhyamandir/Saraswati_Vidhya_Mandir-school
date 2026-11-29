@@ -2,83 +2,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AKSVM Admin Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKSVM | Admin Portal</title>
 
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      color: #172554;
-      text-align: center;
-    }
-
-    header {
-      background: #172554;
-      color: white;
-      padding: 35px 15px;
-    }
-
-    main {
-      max-width: 500px;
-      margin: 55px auto;
-      padding: 20px;
-    }
-
-    .card {
-      background: white;
-      padding: 35px 20px;
-      border-radius: 18px;
-      box-shadow: 0 5px 20px #00000012;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 15px 24px;
-      background: #172554;
-      color: white;
-      text-decoration: none;
-      border-radius: 9px;
-      font-weight: bold;
-    }
-
-    .note {
-      color: #64748b;
-      font-size: 13px;
-      margin-top: 20px;
-    }
-  </style>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+header {
+  background: linear-gradient(135deg,#101d46,#263d79);
+  color: white;
+  padding: 35px 18px;
+  text-align: center;
+}
+.logo {
+  width: 75px;
+  height: 75px;
+  border: 2px solid white;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  font-weight: bold;
+}
+header h1 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+header p {
+  color: #dbeafe;
+  font-size: 13px;
+}
+main {
+  max-width: 850px;
+  margin: 28px auto;
+  padding: 15px;
+}
+.welcome {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.welcome h2 {
+  margin-bottom: 8px;
+}
+.welcome p {
+  color: #64748b;
+  font-size: 14px;
+}
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 23px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 20px #0f172a12;
+}
+.card h3 {
+  margin-bottom: 9px;
+}
+.card p {
+  color: #64748b;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #1e3a8a;
+  color: white;
+  padding: 14px;
+  margin-top: 17px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+.btn:hover {
+  background: #172554;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+.feature {
+  background: #eff6ff;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  font-size: 12px;
+}
+@media(max-width:500px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>AKSVM</h1>
-  <p>A. Kumar Saraswati Vidhya Mandir</p>
-  <h3>Administration Portal</h3>
+  <div class="logo">AK</div>
+  <h1>A. KUMAR SARASWATI VIDHYA MANDIR</h1>
+  <p>ISLAMPUR, NALANDA, BIHAR</p>
+  <p>OFFICIAL ADMINISTRATION PORTAL</p>
 </header>
 
 <main>
-  <div class="card">
+
+  <section class="welcome">
     <h2>Welcome, Administrator</h2>
-    <p>Access the school's secure administration dashboard.</p>
+    <p>Manage school administration from one place.</p>
+  </section>
 
-    <a class="button"
-       href="https://script.google.com/macros/s/AKfycbwafXAO3NT7K6Lo9TJpc-bK3HoGGbAzRnFPWv267QqdXDCamaB05QLo9_jtGrxbo1K_/exec"
-       target="_blank">
-       Open Secure Admin Dashboard
-    </a>
-
-    <p class="note">
-      Restricted access. Authorised school Google account required.
+  <section class="card">
+    <h3>🔐 Admin Dashboard</h3>
+    <p>
+      Access the secure school dashboard to manage admission
+      applications, update student application status and
+      manage school notices.
     </p>
-  </div>
+
+    <a class="btn"
+       href="https://script.google.com/macros/s/AKfycbwafXAO3NT7K6Lo9TJpc-bK3HoGGbAzRnFPWv267QqdXDCamaB05QLo9_jtGrxbo1K_/exec"
+       target="_blank"
+       rel="noopener">
+       OPEN ADMIN DASHBOARD →
+    </a>
+  </section>
+
+  <section class="card">
+    <h3>⚙️ Dashboard Features</h3>
+    <div class="features">
+      <div class="feature">📋 Admission Management</div>
+      <div class="feature">📢 Notice Management</div>
+      <div class="feature">📚 Notice History</div>
+      <div class="feature">📊 Application Status</div>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <p>A. Kumar Saraswati Vidhya Mandir</p>
+  <p>One Vision. One Team. One Family.</p>
+  <p>© 2026 AKSVM. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
