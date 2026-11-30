@@ -4,528 +4,598 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AKSVM Fun & Learning Zone</title>
-
+<title>AKSVM | Cartoon Gaming Zone</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{
+ --pink:#ffd6e7;--purple:#e6dcff;--blue:#d8efff;
+ --yellow:#fff0b8;--green:#d9f8df;--ink:#51456e;
+ --white:#fff;--shadow:0 8px 22px #79639b20;
+}
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f6ff;
-  color:#172554;
+ margin:0;font-family:'Nunito',sans-serif;color:var(--ink);
+ background:linear-gradient(135deg,#fff1f7,#f0eaff,#eaf8ff);
+ min-height:100vh;
 }
-header{
-  background:linear-gradient(120deg,#172554,#2563eb);
-  color:white;
-  text-align:center;
-  padding:28px 15px;
+button,select{font:inherit}
+button{cursor:pointer;border:0}
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:14px 5%;background:#ffffffd9;
+ position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);
+ box-shadow:0 3px 15px #79639b12;
 }
-header h1{margin:5px;font-size:27px}
-header p{margin:8px 0}
-.container{
-  max-width:900px;
-  margin:22px auto;
-  padding:15px;
+.brand{display:flex;align-items:center;gap:10px;font-weight:1000}
+.logo{
+ width:45px;height:45px;border-radius:16px;background:linear-gradient(135deg,#ffb7d4,#c9b6ff);
+ display:grid;place-items:center;font-size:25px;
 }
-.panel{
-  background:white;
-  padding:20px;
-  border-radius:16px;
-  box-shadow:0 4px 18px #00000010;
-  margin-bottom:18px;
+.brand small{display:block;font-size:11px;letter-spacing:1px;color:#9988b5}
+.brand-name{font-family:'Baloo 2';font-size:20px;line-height:1.1}
+.top-actions{display:flex;gap:8px;align-items:center}
+.pill{
+ padding:9px 13px;border-radius:30px;background:#f3edff;
+ color:#75639b;font-weight:900;
 }
-label{font-weight:bold}
-select,button{
-  padding:12px;
-  border-radius:9px;
-  border:1px solid #cbd5e1;
-  font-size:15px;
+main{max-width:1100px;margin:auto;padding:24px 16px 60px}
+.hero{
+ position:relative;overflow:hidden;text-align:center;
+ padding:35px 18px 32px;border-radius:30px;
+ background:linear-gradient(120deg,#ffdce9,#e6ddff 55%,#d9f1ff);
+ box-shadow:var(--shadow);
 }
-select{margin:8px 5px;max-width:100%}
+.hero:before,.hero:after{
+ content:"";position:absolute;border-radius:50%;background:#ffffff55;
+ width:130px;height:130px;
+}
+.hero:before{top:-55px;left:-25px}
+.hero:after{bottom:-75px;right:-25px;width:190px;height:190px}
+.hero h1{
+ font:800 clamp(30px,6vw,48px) 'Baloo 2';margin:0 0 4px;
+ color:#715a9f;
+}
+.hero p{margin:0;font-weight:800;color:#806e9f}
+.hero-emoji{font-size:36px;margin-bottom:4px}
+.controls{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+ gap:12px;margin:20px 0 24px;
+}
+.control-box{
+ background:white;border-radius:18px;padding:10px 14px;
+ box-shadow:var(--shadow);font-weight:900;
+}
+select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
+.section-title{
+ font:800 25px 'Baloo 2';margin:26px 0 13px;
+}
 .games{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;
 }
-.game-btn{
-  background:#eff6ff;
-  border:2px solid #dbeafe;
-  padding:18px 8px;
-  cursor:pointer;
-  font-weight:bold;
-  color:#1e3a8a;
+.game-card{
+ text-align:left;border-radius:25px;padding:18px;min-height:170px;
+ box-shadow:var(--shadow);border:3px solid transparent;
+ transition:.2s;position:relative;overflow:hidden;color:var(--ink);
 }
-.game-btn:hover{background:#dbeafe}
-.primary{
-  background:#2563eb;
-  color:white;
-  border:0;
-  cursor:pointer;
+.game-card:hover{transform:translateY(-4px)}
+.game-card.selected{border-color:#9b7be0;transform:translateY(-3px)}
+.game-card .emoji{font-size:42px}
+.game-card h3{font:800 22px 'Baloo 2';margin:4px 0 0}
+.game-card p{font-size:13px;font-weight:800;margin:2px 0 12px}
+.game-card .progress-mini{font-size:12px;font-weight:1000}
+.pink{background:#ffe0ec}.purple{background:#e8dfff}
+.blue{background:#dcefff}.yellow{background:#fff1c9}
+.game-card:after{
+ content:"✦";position:absolute;right:16px;top:10px;
+ font-size:25px;color:#ffffffb0;
 }
-.secondary{
-  background:#e2e8f0;
-  color:#172554;
-  border:0;
-  cursor:pointer;
+.level-panel{
+ margin-top:25px;background:#ffffffd9;padding:20px;
+ border-radius:26px;box-shadow:var(--shadow);
 }
-#gameArea{display:none}
-#question{
-  font-size:21px;
-  font-weight:bold;
-  margin:18px 0;
+.level-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.level-heading h2{font:800 25px 'Baloo 2';margin:0}
+.level-heading p{font-size:13px;font-weight:800;margin:3px 0}
+.level-grid{
+ display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:18px;
 }
+.level{
+ aspect-ratio:1;border-radius:13px;background:#eee9f7;
+ color:#9a8bb2;font-weight:1000;font-size:13px;
+ box-shadow:inset 0 -3px #dcd4e9;
+}
+.level.unlocked{background:#fff0b9;color:#84611b;box-shadow:inset 0 -3px #e8d48c}
+.level.done{background:#c9f3d4;color:#397a4a;box-shadow:inset 0 -3px #a5dcb2}
+.level.current{outline:3px solid #a98be8;outline-offset:1px}
+.level:disabled{cursor:not-allowed;opacity:.65}
+.legend{background:linear-gradient(135deg,#ffd36c,#ffedb5)!important;color:#80571b!important}
+.play-panel{
+ display:none;margin-top:22px;background:white;border-radius:26px;
+ padding:22px;box-shadow:var(--shadow);
+}
+.play-panel.show{display:block}
+.play-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.play-top h2{font:800 24px 'Baloo 2';margin:0}
+.progress-track{height:11px;background:#f0eafa;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ffacd0,#a98be8);transition:.3s}
+.question{
+ background:#f8f4ff;border-radius:20px;padding:22px 15px;
+ text-align:center;margin:15px 0;
+}
+.question .big{font:800 clamp(23px,5vw,34px) 'Baloo 2';margin:5px 0}
+.question .sub{font-weight:800;color:#9786b3}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .answer{
-  display:block;
-  width:100%;
-  margin:9px 0;
-  text-align:left;
-  background:#f1f5f9;
-  cursor:pointer;
-  border:1px solid #cbd5e1;
+ background:#f0eaff;border:2px solid transparent;border-radius:16px;
+ padding:14px 10px;font-weight:1000;color:#665487;min-height:52px;
 }
-.answer:hover{background:#dbeafe}
-#feedback{
-  font-weight:bold;
-  margin:15px 0;
-  min-height:24px;
+.answer:hover{border-color:#b9a2ed}
+.answer.correct{background:#d9f8df;border-color:#7dc68d;color:#347747}
+.answer.wrong{background:#ffe0e7;border-color:#ef9caf;color:#a94e66}
+.feedback{text-align:center;font-weight:1000;min-height:26px;margin:12px 0}
+.primary{
+ display:inline-block;padding:13px 23px;border-radius:30px;
+ background:linear-gradient(135deg,#a98be8,#edabd0);
+ color:white;font-weight:1000;box-shadow:0 5px 12px #a98be844;
 }
-.big{
-  font-size:35px;
-  text-align:center;
-  margin:20px 0;
+.secondary{padding:11px 18px;border-radius:25px;background:#f0eaff;color:#765e9d;font-weight:1000}
+.center{text-align:center}
+.hidden{display:none!important}
+.memory-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+ max-width:430px;margin:15px auto;
 }
-footer{
-  text-align:center;
-  padding:20px;
-  color:#64748b;
+.memory-card{
+ min-height:76px;border-radius:17px;background:#e8ddff;
+ font-size:29px;font-weight:1000;color:#72599f;
+ box-shadow:inset 0 -4px #d0c0f0;
 }
-@media(max-width:500px){
-  .games{grid-template-columns:1fr 1fr}
-  header h1{font-size:22px}
+.memory-card.open,.memory-card.matched{background:#dcf6e1}
+.memory-card.matched{opacity:.7}
+.word-input{
+ width:100%;max-width:340px;padding:14px;border-radius:14px;
+ border:2px solid #e4d8fa;font-size:20px;text-align:center;
+ font-weight:1000;color:#705a99;outline:0;
+}
+.result-emoji{font-size:58px}
+.result h2{font:800 30px 'Baloo 2';margin:4px}
+.result p{font-weight:800}
+.footer{text-align:center;margin-top:35px;font-size:12px;font-weight:800;color:#9b8bb4}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#655184;color:white;padding:12px 20px;border-radius:30px;
+ font-weight:900;display:none;z-index:20;
+}
+@media(max-width:520px){
+ .games{gap:10px}
+ .game-card{padding:13px;min-height:155px}
+ .game-card h3{font-size:19px}
+ .level-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .level{font-size:12px}
+ .memory-card{min-height:65px}
+ .brand-name{font-size:17px}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-  <h1>🎓 AKSVM Fun & Learning Zone</h1>
-  <p>Learn • Play • Grow</p>
-  <p>One Vision. One Team. One Family.</p>
+<header class="topbar">
+ <div class="brand">
+  <div class="logo">🎓</div>
+  <div><div class="brand-name">AKSVM</div><small>LEARN • PLAY • GROW</small></div>
+ </div>
+ <div class="top-actions">
+  <button class="pill" id="languageBtn" onclick="toggleLanguage()">हिंदी</button>
+  <button class="pill" onclick="showHome()">🏠 Home</button>
+ </div>
 </header>
 
-<div class="container">
+<main>
+ <section class="hero">
+  <div class="hero-emoji">🌈 ☁️ ⭐</div>
+  <h1 id="heroTitle">Welcome to Gaming Zone!</h1>
+  <p id="heroSubtitle">A magical world of learning, fun and adventure!</p>
+ </section>
 
-<section class="panel">
-  <h2 id="welcome">Welcome, Young Learner!</h2>
-
-  <label id="classLabel">Select Your Class:</label>
-  <select id="classSelect" onchange="resetGame()">
-    <option value="0">Nursery</option>
-    <option value="1">LKG</option>
-    <option value="2">UKG</option>
-    <option value="3">Class I</option>
-    <option value="4">Class II</option>
-    <option value="5">Class III</option>
-    <option value="6">Class IV</option>
-    <option value="7">Class V</option>
-    <option value="8">Class VI</option>
-    <option value="9">Class VII</option>
-    <option value="10">Class VIII</option>
-  </select>
-
-  <label id="langLabel">Language:</label>
-  <select id="language" onchange="changeLanguage()">
-    <option value="en">English</option>
-    <option value="hi">हिन्दी</option>
-  </select>
-</section>
-
-<section class="panel">
-  <h2 id="chooseGame">🎮 Choose Your Game</h2>
-
-  <div class="games">
-    <button class="game-btn" onclick="startGame('quiz')">
-      🧠<br><span id="quizName">Brain Quiz</span>
-    </button>
-    <button class="game-btn" onclick="startGame('memory')">
-      🃏<br><span id="memoryName">Memory Match</span>
-    </button>
-    <button class="game-btn" onclick="startGame('word')">
-      🔤<br><span id="wordName">Word Master</span>
-    </button>
-    <button class="game-btn" onclick="startGame('math')">
-      ➗<br><span id="mathName">Maths Challenge</span>
-    </button>
+ <div class="controls">
+  <div class="control-box">🎒 <span id="classLabel">My Class:</span>
+   <select id="classSelect" onchange="changeClass()">
+    <option>Nursery</option><option>LKG</option><option>UKG</option>
+    <option>Class I</option><option>Class II</option><option>Class III</option>
+    <option>Class IV</option><option>Class V</option><option>Class VI</option>
+    <option>Class VII</option><option>Class VIII</option>
+   </select>
   </div>
-</section>
+  <div class="control-box">⭐ <span id="totalStars">0</span> <span id="starsLabel">Stars earned</span></div>
+ </div>
 
-<section class="panel" id="gameArea">
-  <button class="secondary" onclick="backHome()" id="backBtn">← Back to Games</button>
-  <h2 id="gameTitle"></h2>
-  <div id="question"></div>
-  <div id="options"></div>
-  <div id="feedback"></div>
-  <div id="extra"></div>
-  <p><b id="scoreLabel">Score:</b> <span id="score">0</span></p>
-  <button class="primary" id="nextBtn" onclick="nextQuestion()" style="display:none">Next</button>
-</section>
+ <h2 class="section-title" id="chooseTitle">🎮 Choose your adventure!</h2>
+ <section class="games">
+  <button class="game-card pink" onclick="selectGame('quiz')" id="card-quiz">
+   <div class="emoji">🧠</div><h3>Brain Quiz</h3>
+   <p>Think, learn and become a genius!</p>
+   <div class="progress-mini" id="mini-quiz">0 / 100 levels completed</div>
+  </button>
+  <button class="game-card purple" onclick="selectGame('memory')" id="card-memory">
+   <div class="emoji">🃏</div><h3>Memory Match</h3>
+   <p>Train your amazing memory!</p>
+   <div class="progress-mini" id="mini-memory">0 / 100 levels completed</div>
+  </button>
+  <button class="game-card blue" onclick="selectGame('word')" id="card-word">
+   <div class="emoji">🔤</div><h3>Word Master</h3>
+   <p>Discover words and letters!</p>
+   <div class="progress-mini" id="mini-word">0 / 100 levels completed</div>
+  </button>
+  <button class="game-card yellow" onclick="selectGame('math')" id="card-math">
+   <div class="emoji">🔢</div><h3>Maths Challenge</h3>
+   <p>Make numbers your superpower!</p>
+   <div class="progress-mini" id="mini-math">0 / 100 levels completed</div>
+  </button>
+ </section>
 
-</div>
+ <section class="level-panel" id="levelPanel">
+  <div class="level-heading">
+   <div><h2 id="levelTitle">🏝️ Your Adventure Map</h2>
+    <p id="levelSubtitle">Choose a game to explore its 100 levels.</p></div>
+   <div class="pill" id="tierLabel">🌱 BEGINNER</div>
+  </div>
+  <div class="level-grid" id="levelGrid"></div>
+  <p class="center" style="font-size:12px;font-weight:800;color:#9b8bb4">
+   🔒 Locked &nbsp; ⭐ Unlocked &nbsp; ✅ Completed &nbsp; 👑 Level 100
+  </p>
+ </section>
 
-<footer>
-  A. Kumar Saraswati Vidhya Mandir<br>
-  Islampur, Nalanda, Bihar
-</footer>
+ <section class="play-panel" id="playPanel">
+  <div class="play-top">
+   <h2 id="playTitle">Game</h2>
+   <div class="pill" id="questionCount">Question 1 / 5</div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="playProgress"></div></div>
+  <div id="gameArea"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="center">
+   <button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Next ➜</button>
+  </div>
+ </section>
+
+ <div class="footer">
+  A. KUMAR SARASWATI VIDHYA MANDIR<br>
+  ONE VISION • ONE TEAM • ONE FAMILY ❤️
+ </div>
+</main>
+<div class="toast" id="toast"></div>
 
 <script>
-let lang="en";
-let game="";
-let score=0;
-let index=0;
-let questions=[];
-let locked=false;
-let memoryFirst=null;
-let matched=0;
-
-const translations={
-en:{
-welcome:"Welcome, Young Learner!",
-classLabel:"Select Your Class:",
-langLabel:"Language:",
-chooseGame:"🎮 Choose Your Game",
-quiz:"Brain Quiz",
-memory:"Memory Match",
-word:"Word Master",
-math:"Maths Challenge",
-back:"← Back to Games",
-score:"Score:",
-next:"Next",
-correct:"Correct! 🎉",
-wrong:"Good try! Try the next one.",
-finish:"Game completed! Your final score:",
-hint:"Hint:",
-check:"Check Answer",
-placeholder:"Type your answer",
-restart:"Play Again",
-match:"Find the matching pairs!"
-},
-hi:{
-welcome:"स्वागत है प्यारे विद्यार्थी!",
-classLabel:"अपनी कक्षा चुनें:",
-langLabel:"भाषा:",
-chooseGame:"🎮 अपना खेल चुनें",
-quiz:"दिमागी क्विज़",
-memory:"याददाश्त का खेल",
-word:"शब्द मास्टर",
-math:"गणित चुनौती",
-back:"← खेलों पर वापस जाएँ",
-score:"स्कोर:",
-next:"अगला",
-correct:"सही जवाब! 🎉",
-wrong:"अच्छी कोशिश! अगला सवाल करें।",
-finish:"खेल पूरा हुआ! आपका अंतिम स्कोर:",
-hint:"संकेत:",
-check:"जवाब जाँचें",
-placeholder:"अपना जवाब लिखें",
-restart:"फिर से खेलें",
-match:"एक जैसे जोड़े खोजें!"
-}
+const games={
+ quiz:{name:"Brain Quiz",emoji:"🧠"},
+ memory:{name:"Memory Match",emoji:"🃏"},
+ word:{name:"Word Master",emoji:"🔤"},
+ math:{name:"Maths Challenge",emoji:"🔢"}
 };
+const classes=["Nursery","LKG","UKG","Class I","Class II","Class III","Class IV","Class V","Class VI","Class VII","Class VIII"];
+let selectedGame="";
+let currentLevel=1;
+let questionIndex=0;
+let score=0;
+let questions=[];
+let answered=false;
+let memoryFirst=null;
+let memoryLock=false;
+let memoryMatched=0;
+let lang="en";
 
-function t(key){return translations[lang][key]||key;}
-
-function changeLanguage(){
-  lang=document.getElementById("language").value;
-  document.getElementById("welcome").innerText=t("welcome");
-  document.getElementById("classLabel").innerText=t("classLabel");
-  document.getElementById("langLabel").innerText=t("langLabel");
-  document.getElementById("chooseGame").innerText=t("chooseGame");
-  document.getElementById("quizName").innerText=t("quiz");
-  document.getElementById("memoryName").innerText=t("memory");
-  document.getElementById("wordName").innerText=t("word");
-  document.getElementById("mathName").innerText=t("math");
-  document.getElementById("backBtn").innerText=t("back");
-  document.getElementById("scoreLabel").innerText=t("score");
-  document.getElementById("nextBtn").innerText=t("next");
-  if(game) startGame(game);
+function key(){
+ return "aks_game_v2_"+document.getElementById("classSelect").value+"_"+selectedGame;
 }
-
-function resetGame(){
-  if(game) startGame(game);
+function getProgress(game){
+ const k="aks_game_v2_"+document.getElementById("classSelect").value+"_"+game;
+ try{return JSON.parse(localStorage.getItem(k))||{unlocked:1,completed:[],stars:0};}
+ catch(e){return {unlocked:1,completed:[],stars:0};}
 }
-
-function startGame(type){
-  game=type;
-  score=0;
-  index=0;
-  locked=false;
-  matched=0;
-  document.getElementById("score").innerText=score;
-  document.getElementById("gameArea").style.display="block";
-  document.getElementById("nextBtn").style.display="none";
-  document.getElementById("feedback").innerText="";
-  document.getElementById("extra").innerHTML="";
-  document.getElementById("options").innerHTML="";
-
-  const titles={
-    quiz:t("quiz"),
-    memory:t("memory"),
-    word:t("word"),
-    math:t("math")
-  };
-  document.getElementById("gameTitle").innerText=titles[type];
-
-  if(type==="quiz"){
-    questions=getQuiz();
-    showQuiz();
-  }
-  if(type==="memory") showMemory();
-  if(type==="word") showWord();
-  if(type==="math") showMath();
-  document.getElementById("gameArea").scrollIntoView({behavior:"smooth"});
+function saveProgress(p){
+ localStorage.setItem(key(),JSON.stringify(p));
 }
-
-function getQuiz(){
-  const c=Number(document.getElementById("classSelect").value);
-  let bank=[
-    [["Which animal says meow?","Cat","Dog","Cow",0],
-     ["How many eyes do we have?","One","Two","Three",1],
-     ["Which is a fruit?","Chair","Apple","Book",1]],
-    [["Which animal gives us milk?","Cow","Lion","Tiger",0],
-     ["What colour is the sun usually drawn?","Blue","Yellow","Black",1],
-     ["How many legs does a dog have?","Two","Four","Six",1]],
-    [["Which shape has three sides?","Circle","Triangle","Square",1],
-     ["Which bird can talk?","Parrot","Crow","Duck",0],
-     ["What comes after 9?","8","10","11",1]],
-    [["Which planet do we live on?","Mars","Earth","Venus",1],
-     ["How many days are in a week?","5","7","10",1],
-     ["Which part helps us see?","Eyes","Ears","Nose",0]],
-    [["What is 5 + 5?","8","10","12",1],
-     ["Which is the largest land animal?","Elephant","Cat","Horse",0],
-     ["How many months are in a year?","10","11","12",2]],
-    [["Which gas do humans breathe in?","Oxygen","Carbon dioxide","Helium",0],
-     ["What is 12 × 2?","22","24","26",1],
-     ["Which is a water body?","Mountain","River","Desert",1]],
-    [["Which organ pumps blood?","Lungs","Heart","Brain",1],
-     ["What is 100 ÷ 4?","20","25","40",1],
-     ["Which planet is called the Red Planet?","Mars","Jupiter","Saturn",0]],
-    [["What is the chemical formula of water?","CO2","H2O","O2",1],
-     ["How many sides does a hexagon have?","5","6","8",1],
-     ["Which is the largest ocean?","Pacific","Indian","Arctic",0]],
-    [["What is the SI unit of force?","Joule","Newton","Watt",1],
-     ["Which vitamin is produced in skin by sunlight?","Vitamin A","Vitamin C","Vitamin D",2],
-     ["What is 15% of 200?","20","30","40",1]],
-    [["What is the square root of 144?","10","12","14",1],
-     ["Which blood cells help fight infection?","White blood cells","Red blood cells","Platelets",0],
-     ["What is the chemical symbol of sodium?","So","Na","S",1]],
-    [["What is the value of pi approximately?","2.14","3.14","4.14",1],
-     ["Which is the powerhouse of the cell?","Nucleus","Mitochondria","Ribosome",1],
-     ["What is the acceleration due to gravity near Earth?","9.8 m/s²","5 m/s²","15 m/s²",0]]
-  ];
-  return bank[c].map(q=>({
-    question:q[0],
-    options:q.slice(1,4),
-    answer:q[4]
-  }));
+function totalStars(){
+ let total=0;
+ gamesList().forEach(g=>total+=getProgress(g).stars||0);
+ document.getElementById("totalStars").textContent=total;
 }
-
-function showQuiz(){
-  locked=false;
-  if(index>=questions.length){finish();return;}
-  let q=questions[index];
-  document.getElementById("question").innerText=(index+1)+". "+q.question;
-  document.getElementById("options").innerHTML="";
-  document.getElementById("feedback").innerText="";
-  document.getElementById("nextBtn").style.display="none";
-  q.options.forEach((option,i)=>{
-    let b=document.createElement("button");
-    b.className="answer";
-    b.innerText=option;
-    b.onclick=()=>checkQuiz(i);
-    document.getElementById("options").appendChild(b);
-  });
+function gamesList(){return ["quiz","memory","word","math"]}
+function changeClass(){
+ selectedGame="";
+ document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));
+ document.getElementById("levelTitle").textContent="🏝️ Your Adventure Map";
+ document.getElementById("levelSubtitle").textContent="Choose a game to explore its 100 levels.";
+ document.getElementById("levelGrid").innerHTML="";
+ document.getElementById("playPanel").classList.remove("show");
+ updateDashboard();
 }
-
-function checkQuiz(choice){
-  if(locked)return;
-  locked=true;
-  if(choice===questions[index].answer){
-    score+=10;
-    document.getElementById("feedback").innerText=t("correct");
-  }else{
-    document.getElementById("feedback").innerText=t("wrong");
-  }
-  document.getElementById("score").innerText=score;
-  document.getElementById("nextBtn").style.display="inline-block";
+function selectGame(game){
+ selectedGame=game;
+ document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));
+ document.getElementById("card-"+game).classList.add("selected");
+ document.getElementById("levelTitle").textContent=games[game].emoji+" "+games[game].name+" World";
+ document.getElementById("levelSubtitle").textContent="Complete levels to unlock your next adventure!";
+ document.getElementById("playPanel").classList.remove("show");
+ renderLevels();
 }
-
-function nextQuestion(){
-  index++;
-  if(game==="quiz")showQuiz();
-  if(game==="math")showMath();
-  if(game==="word")showWord();
+function tier(level){
+ if(level===100)return "👑 LEGEND";
+ if(level>=76)return "🏆 CHAMPION";
+ if(level>=51)return "💎 MASTER";
+ if(level>=26)return "🧠 GENIUS";
+ if(level>=11)return "📚 SCHOLAR";
+ if(level>=2)return "🧭 EXPLORER";
+ return "🌱 BEGINNER";
 }
-
-function finish(){
-  document.getElementById("question").innerText=t("finish")+" "+score;
-  document.getElementById("options").innerHTML="";
-  document.getElementById("feedback").innerText="🏆";
-  document.getElementById("nextBtn").innerText=t("restart");
-  document.getElementById("nextBtn").style.display="inline-block";
-  document.getElementById("nextBtn").onclick=()=>startGame(game);
+function renderLevels(){
+ if(!selectedGame)return;
+ const p=getProgress(selectedGame);
+ const grid=document.getElementById("levelGrid");
+ grid.innerHTML="";
+ for(let i=1;i<=100;i++){
+  const b=document.createElement("button");
+  b.className="level";
+  b.textContent=i===100?"👑":i;
+  if(p.completed.includes(i))b.classList.add("done");
+  else if(i<=p.unlocked)b.classList.add("unlocked");
+  else b.disabled=true;
+  if(i===p.unlocked&&!p.completed.includes(i))b.classList.add("current");
+  if(i===100)b.classList.add("legend");
+  b.onclick=()=>startLevel(i);
+  grid.appendChild(b);
+ }
+ document.getElementById("tierLabel").textContent=tier(p.unlocked);
+ updateDashboard();
 }
-
-function showMemory(){
-  document.getElementById("question").innerText=t("match");
-  document.getElementById("feedback").innerText="";
-  document.getElementById("nextBtn").style.display="none";
-  let cards=["🍎","🐱","⚽","🌟","🍎","🐱","⚽","🌟"];
-  cards.sort(()=>Math.random()-.5);
-  let area=document.getElementById("options");
-  area.innerHTML="";
-  area.style.display="grid";
-  area.style.gridTemplateColumns="repeat(4,1fr)";
-  area.style.gap="9px";
-  cards.forEach((emoji,i)=>{
-    let b=document.createElement("button");
-    b.className="answer";
-    b.style.textAlign="center";
-    b.style.fontSize="27px";
-    b.style.height="65px";
-    b.innerText="❔";
-    b.dataset.emoji=emoji;
-    b.onclick=()=>{
-      if(b.disabled||b.innerText!=="❔")return;
-      b.innerText=emoji;
-      if(!memoryFirst){
-        memoryFirst=b;
-      }else{
-        let first=memoryFirst;
-        memoryFirst=null;
-        if(first.dataset.emoji===emoji){
-          first.disabled=true;b.disabled=true;
-          matched++;
-          score+=10;
-          document.getElementById("score").innerText=score;
-          if(matched===4){
-            document.getElementById("feedback").innerText=t("finish")+" "+score;
-            document.getElementById("nextBtn").innerText=t("restart");
-            document.getElementById("nextBtn").onclick=()=>startGame("memory");
-            document.getElementById("nextBtn").style.display="inline-block";
-          }
-        }else{
-          setTimeout(()=>{
-            first.innerText="❔";
-            b.innerText="❔";
-          },700);
-        }
-      }
-    };
-    area.appendChild(b);
-  });
+function updateDashboard(){
+ gamesList().forEach(g=>{
+  const p=getProgress(g);
+  document.getElementById("mini-"+g).textContent=
+   p.completed.length+" / 100 levels completed";
+ });
+ totalStars();
 }
-
-const wordLists=[
- ["CAT","SUN","DOG"],
- ["APPLE","BALL","BOOK"],
- ["SCHOOL","FLOWER","PLANET"],
- ["GARDEN","FRIEND","ANIMAL"],
- ["SCIENCE","HISTORY","NATURE"],
- ["LIBRARY","COUNTRY","TEACHER"],
- ["ENERGY","CULTURE","CIRCUIT"],
- ["FRACTION","JOURNEY","CLIMATE"],
- ["GRAVITY","DENSITY","OXYGEN"],
- ["DEMOCRACY","EQUATION","BIOLOGY"],
- ["PHOTOSYNTHESIS","ATMOSPHERE","GEOMETRY"]
+function startLevel(level){
+ const p=getProgress(selectedGame);
+ if(level>p.unlocked)return;
+ currentLevel=level;questionIndex=0;score=0;answered=false;
+ document.getElementById("playPanel").classList.add("show");
+ document.getElementById("playTitle").textContent=games[selectedGame].emoji+" "+games[selectedGame].name+" • Level "+level;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ if(selectedGame==="memory"){
+  setupMemory();
+ }else{
+  questions=makeQuestions(selectedGame,level);
+  showQuestion();
+ }
+ document.getElementById("playPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function classNumber(){
+ return Math.max(0,classes.indexOf(document.getElementById("classSelect").value)-2);
+}
+function difficulty(){
+ return Math.min(8,Math.floor((currentLevel-1)/12)+classNumber());
+}
+function makeQuestions(game,level){
+ const arr=[];
+ for(let i=0;i<5;i++){
+  const seed=level*17+i*11+Math.floor(Math.random()*100);
+  if(game==="math")arr.push(makeMath(seed));
+  if(game==="quiz")arr.push(makeQuiz(seed));
+  if(game==="word")arr.push(makeWord(seed));
+ }
+ return arr;
+}
+function makeMath(seed){
+ const d=difficulty();
+ let a,b,answer,op;
+ if(d<=1){
+  a=seed%10+1;b=(seed*3)%10+1;op="+";
+ }else if(d<=3){
+  a=seed%30+5;b=(seed*3)%20+1;op=seed%2?"+":"-";
+ }else if(d<=5){
+  a=seed%12+2;b=(seed*3)%10+2;op=seed%2?"×":"÷";
+  if(op==="÷"){answer=a;a=a*b;} 
+ }else{
+  a=seed%50+10;b=(seed*7)%30+2;op=seed%2?"+":"×";
+ }
+ if(answer===undefined){
+  if(op==="+")answer=a+b;
+  if(op==="-")answer=Math.abs(a-b);
+  if(op==="×")answer=a*b;
+ }
+ const question=op==="÷"?(a+" ÷ "+b+" = ?"):(a+" "+op+" "+b+" = ?");
+ return {q:question,answer:String(answer),type:"number"};
+}
+const quizFacts=[
+ ["How many days are there in a week?","7",["5","6","8"]],
+ ["Which planet do we live on?","Earth",["Mars","Venus","Jupiter"]],
+ ["What is the colour of the sky on a clear day?","Blue",["Green","Pink","Black"]],
+ ["Which animal is known as the king of the jungle?","Lion",["Tiger","Elephant","Horse"]],
+ ["How many legs does a spider have?","8",["6","4","10"]],
+ ["Which star gives us light during the day?","Sun",["Moon","Mars","Venus"]],
+ ["What do bees make?","Honey",["Milk","Juice","Bread"]],
+ ["Which is the largest ocean?","Pacific Ocean",["Indian Ocean","Arctic Ocean","Atlantic Ocean"]],
+ ["Which gas do plants absorb?","Carbon dioxide",["Oxygen","Hydrogen","Helium"]],
+ ["How many sides does a triangle have?","3",["2","4","5"]],
+ ["Which organ helps us breathe?","Lungs",["Heart","Stomach","Kidney"]],
+ ["What is the capital of India?","New Delhi",["Mumbai","Kolkata","Chennai"]],
+ ["Which is the fastest land animal?","Cheetah",["Lion","Deer","Horse"]],
+ ["Which festival is known as the festival of lights?","Diwali",["Holi","Eid","Christmas"]],
+ ["How many colours are there in a rainbow?","7",["5","6","8"]]
 ];
-
-function shuffleWord(word){
- return word.split("").sort(()=>Math.random()-.5).join("");
+function makeQuiz(seed){
+ const item=quizFacts[seed%quizFacts.length];
+ let opts=[item[1],...item[2]];
+ opts.sort(()=>Math.random()-.5);
+ return {q:item[0],answer:item[1],options:opts,type:"choice"};
 }
-
-function showWord(){
-  if(index>=wordLists[Number(document.getElementById("classSelect").value)].length){
-    finish();return;
+const words=["CAT","DOG","SUN","PEN","BOOK","APPLE","MANGO","SCHOOL","FLOWER","PLANET","GARDEN","FRIEND","RAINBOW","SCIENCE","COMPUTER","ELEPHANT","BUTTERFLY","EDUCATION"];
+function makeWord(seed){
+ let pool=words.filter(w=>w.length<=Math.min(12,3+difficulty()));
+ if(!pool.length)pool=words;
+ const word=pool[seed%pool.length];
+ let scrambled=word.split("");
+ if(scrambled.length>1){
+  for(let i=0;i<scrambled.length*2;i++){
+   const a=Math.floor(Math.random()*scrambled.length);
+   const b=Math.floor(Math.random()*scrambled.length);
+   [scrambled[a],scrambled[b]]=[scrambled[b],scrambled[a]];
   }
-  locked=false;
-  let word=wordLists[Number(document.getElementById("classSelect").value)][index];
-  let mixed=shuffleWord(word);
-  if(mixed===word)mixed=word.slice(1)+word[0];
-  document.getElementById("question").innerText="Unscramble: "+mixed;
-  document.getElementById("options").innerHTML=
-   '<input id="wordInput" placeholder="'+t("placeholder")+'" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px">';
-  document.getElementById("feedback").innerText="";
-  document.getElementById("nextBtn").style.display="none";
-  let b=document.createElement("button");
-  b.className="primary";
-  b.innerText=t("check");
-  b.style.marginTop="12px";
-  b.onclick=()=>{
-    if(locked)return;
-    let value=document.getElementById("wordInput").value.trim().toUpperCase();
-    if(value===word){
-      locked=true;score+=10;
-      document.getElementById("score").innerText=score;
-      document.getElementById("feedback").innerText=t("correct");
-      document.getElementById("nextBtn").style.display="inline-block";
-    }else{
-      document.getElementById("feedback").innerText=t("wrong");
-    }
-  };
-  document.getElementById("options").appendChild(b);
+ }
+ if(scrambled.join("")===word&&scrambled.length>1)
+  scrambled.push(scrambled.shift());
+ return {q:"Unscramble the letters!",hint:"Hint: "+word.length+" letters",scrambled:scrambled.join(" "),answer:word,type:"word"};
 }
-
-function showMath(){
-  if(index>=5){finish();return;}
-  locked=false;
-  let c=Number(document.getElementById("classSelect").value);
-  let a,b,op,answer;
-  if(c<=2){
-    a=Math.floor(Math.random()*5)+1;
-    b=Math.floor(Math.random()*5)+1;
-    op="+";
-  }else if(c<=5){
-    a=Math.floor(Math.random()*20)+1;
-    b=Math.floor(Math.random()*10)+1;
-    op=Math.random()>.5?"+":"-";
-  }else{
-    a=Math.floor(Math.random()*20)+5;
-    b=Math.floor(Math.random()*10)+2;
-    op=["+","-","×"][Math.floor(Math.random()*3)];
+function showQuestion(){
+ answered=false;
+ const q=questions[questionIndex];
+ document.getElementById("questionCount").textContent="Question "+(questionIndex+1)+" / 5";
+ document.getElementById("playProgress").style.width=(questionIndex/5*100)+"%";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ const area=document.getElementById("gameArea");
+ if(q.type==="word"){
+  area.innerHTML=`<div class="question"><div class="sub">${q.hint}</div><div class="big">${q.scrambled}</div><p>Type the correct word</p><input class="word-input" id="wordAnswer" autocomplete="off" placeholder="Your answer"></div><div class="center"><button class="primary" onclick="checkWord()">Check Answer</button></div>`;
+  document.getElementById("wordAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")checkWord()});
+ }else if(q.type==="number"){
+  const opts=makeOptions(q.answer);
+  area.innerHTML=`<div class="question"><div class="sub">Solve this challenge!</div><div class="big">${q.q}</div></div><div class="answers">${opts.map(o=>`<button class="answer" onclick="checkAnswer(this,'${safe(o)}','${safe(q.answer)}')">${o}</button>`).join("")}</div>`;
+ }else{
+  area.innerHTML=`<div class="question"><div class="sub">Think carefully!</div><div class="big">${q.q}</div></div><div class="answers">${q.options.map(o=>`<button class="answer" onclick="checkAnswer(this,'${safe(o)}','${safe(q.answer)}')">${o}</button>`).join("")}</div>`;
+ }
+}
+function safe(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");}
+function makeOptions(answer){
+ let correct=Number(answer),set=new Set([String(correct)]);
+ while(set.size<4){
+  let n=correct+(Math.floor(Math.random()*11)-5)*(difficulty()+1);
+  if(n<0)n=Math.abs(n)+1;
+  set.add(String(n));
+ }
+ return [...set].sort(()=>Math.random()-.5);
+}
+function checkAnswer(btn,value,correct){
+ if(answered)return;
+ answered=true;
+ const buttons=document.querySelectorAll(".answer");
+ buttons.forEach(b=>{
+  b.disabled=true;
+  if(b.textContent===correct)b.classList.add("correct");
+ });
+ if(value===correct){
+  score++;document.getElementById("feedback").textContent="🌟 Brilliant! Correct answer!";
+ }else{
+  btn.classList.add("wrong");
+  document.getElementById("feedback").textContent="💛 Good try! Correct answer: "+correct;
+ }
+ document.getElementById("nextBtn").classList.remove("hidden");
+ document.getElementById("nextBtn").textContent=questionIndex===4?"Finish Level 🏆":"Next Question ➜";
+}
+function checkWord(){
+ if(answered)return;
+ const val=document.getElementById("wordAnswer").value.trim().toUpperCase();
+ if(val===questions[questionIndex].answer){
+  score++;answered=true;
+  document.getElementById("feedback").textContent="🌟 Amazing spelling!";
+ }else{
+  document.getElementById("feedback").textContent="💛 Try again! Check the letters.";
+  return;
+ }
+ document.getElementById("nextBtn").classList.remove("hidden");
+ document.getElementById("nextBtn").textContent=questionIndex===4?"Finish Level 🏆":"Next Question ➜";
+}
+function nextQuestion(){
+ if(!answered)return;
+ questionIndex++;
+ if(questionIndex>=5){finishLevel();return;}
+ showQuestion();
+}
+function finishLevel(){
+ const passed=score>=3;
+ const p=getProgress(selectedGame);
+ if(passed){
+  if(!p.completed.includes(currentLevel))p.completed.push(currentLevel);
+  p.unlocked=Math.max(p.unlocked,Math.min(100,currentLevel+1));
+  const earned=score>=5?3:score>=4?2:1;
+  p.stars=(p.stars||0)+earned;
+  saveProgress(p);
+  document.getElementById("gameArea").innerHTML=`
+   <div class="result center">
+    <div class="result-emoji">${currentLevel===100?"👑":"🏆"}</div>
+    <h2>${currentLevel===100?"YOU ARE A LEGEND!":"Level Completed!"}</h2>
+    <p>You scored ${score} out of 5</p>
+    <p>⭐ ${score>=5?3:score>=4?2:1} stars earned!</p>
+    <p>${currentLevel===100?"You conquered all 100 levels!":"Your next level is unlocked!"}</p>
+    <button class="primary" onclick="startLevel(${Math.min(100,currentLevel+1)})">${currentLevel===100?"Play Again":"Next Level ➜"}</button>
+   </div>`;
+ }else{
+  document.getElementById("gameArea").innerHTML=`
+   <div class="result center">
+    <div class="result-emoji">🌱</div><h2>Keep Growing!</h2>
+    <p>You scored ${score} out of 5. Get at least 3 correct answers to complete this level.</p>
+    <button class="primary" onclick="startLevel(${currentLevel})">Try Again 🔄</button>
+   </div>`;
+ }
+ document.getElementById("questionCount").textContent="Level "+currentLevel;
+ document.getElementById("playProgress").style.width="100%";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ renderLevels();
+}
+function setupMemory(){
+ memoryFirst=null;memoryLock=false;memoryMatched=0;
+ const emojis=["🐱","🐶","🦊","🐼"];
+ const cards=[...emojis,...emojis].sort(()=>Math.random()-.5);
+ document.getElementById("questionCount").textContent="Find all matching pairs!";
+ document.getElementById("playProgress").style.width="0%";
+ document.getElementById("feedback").textContent="Find the matching pictures!";
+ document.getElementById("nextBtn").classList.add("hidden");
+ document.getElementById("gameArea").innerHTML=
+ `<div class="memory-grid">${cards.map((e,i)=>`<button class="memory-card" data-index="${i}" data-emoji="${e}" onclick="flipMemory(this)">❔</button>`).join("")}</div><p class="center" style="font-weight:900">Matches: <span id="matchCount">0</span> / 4</p>`;
+}
+function flipMemory(card){
+ if(memoryLock||card.classList.contains("matched")||card.classList.contains("open"))return;
+ card.textContent=card.dataset.emoji;card.classList.add("open");
+ if(!memoryFirst){memoryFirst=card;return}
+ if(memoryFirst.dataset.emoji===card.dataset.emoji){
+  memoryFirst.classList.add("matched");card.classList.add("matched");
+  memoryFirst.classList.remove("open");card.classList.remove("open");
+  memoryFirst=null;memoryMatched++;
+  document.getElementById("matchCount").textContent=memoryMatched;
+  document.getElementById("playProgress").style.width=(memoryMatched/4*100)+"%";
+  if(memoryMatched===4){
+   score=5;
+   document.getElementById("feedback").textContent="🌟 Perfect memory!";
+   document.getElementById("gameArea").innerHTML+=`<div class="center"><button class="primary" onclick="finishLevel()">Complete Level 🏆</button></div>`;
   }
-  if(op==="- "||op==="-")if(b>a)[a,b]=[b,a];
-  answer=op==="+"?a+b:op==="-"?a-b: a*b;
-  document.getElementById("question").innerText=a+" "+op+" "+b+" = ?";
-  document.getElementById("options").innerHTML=
-   '<input id="mathInput" type="number" placeholder="'+t("placeholder")+'" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px">';
-  document.getElementById("feedback").innerText="";
-  document.getElementById("nextBtn").style.display="none";
-  let btn=document.createElement("button");
-  btn.className="primary";
-  btn.style.marginTop="12px";
-  btn.innerText=t("check");
-  btn.onclick=()=>{
-    if(locked)return;
-    if(Number(document.getElementById("mathInput").value)===answer){
-      locked=true;score+=10;
-      document.getElementById("score").innerText=score;
-      document.getElementById("feedback").innerText=t("correct");
-      document.getElementById("nextBtn").style.display="inline-block";
-    }else{
-      document.getElementById("feedback").innerText=t("wrong");
-    }
-  };
-  document.getElementById("options").appendChild(btn);
+ }else{
+  memoryLock=true;
+  const first=memoryFirst;memoryFirst=null;
+  setTimeout(()=>{
+   first.textContent="❔";card.textContent="❔";
+   first.classList.remove("open");card.classList.remove("open");
+   memoryLock=false;
+  },700);
+ }
 }
-
-function backHome(){
-  game="";
-  document.getElementById("gameArea").style.display="none";
-  document.getElementById("options").style.display="block";
-  document.getElementById("chooseGame").scrollIntoView({behavior:"smooth"});
+function toggleLanguage(){
+ lang=lang==="en"?"hi":"en";
+ document.getElementById("languageBtn").textContent=lang==="en"?"हिंदी":"English";
+ document.getElementById("heroTitle").textContent=lang==="en"?"Welcome to Gaming Zone!":"गेमिंग ज़ोन में आपका स्वागत है!";
+ document.getElementById("heroSubtitle").textContent=lang==="en"?"A magical world of learning, fun and adventure!":"सीखने, खेलने और रोमांच की जादुई दुनिया!";
+ document.getElementById("classLabel").textContent=lang==="en"?"My Class:":"मेरी कक्षा:";
+ document.getElementById("starsLabel").textContent=lang==="en"?"Stars earned":"अर्जित सितारे";
+ document.getElementById("chooseTitle").textContent=lang==="en"?"🎮 Choose your adventure!":"🎮 अपना गेम चुनें!";
 }
+function showHome(){
+ document.getElementById("playPanel").classList.remove("show");
+ document.getElementById("levelPanel").scrollIntoView({behavior:"smooth"});
+}
+updateDashboard();
 </script>
-
 </body>
 </html>
