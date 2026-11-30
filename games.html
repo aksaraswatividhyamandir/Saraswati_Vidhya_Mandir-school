@@ -4,79 +4,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AKSVM | Cartoon Gaming Zone</title>
+<title>AKSVM | Gaming Zone</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
 
 :root{
- --pink:#ffd6e7;--purple:#e6dcff;--blue:#d8efff;
- --yellow:#fff0b8;--green:#d9f8df;--ink:#51456e;
- --white:#fff;--shadow:0 8px 22px #79639b20;
+--pink:#ffd6e7;--purple:#e6dcff;--blue:#d8efff;
+--yellow:#fff0b8;--green:#d9f8df;--ink:#51456e;
+--white:#fff;--shadow:0 8px 22px #79639b20;
 }
 *{box-sizing:border-box}
 body{
- margin:0;font-family:'Nunito',sans-serif;color:var(--ink);
- background:linear-gradient(135deg,#fff1f7,#f0eaff,#eaf8ff);
- min-height:100vh;
+margin:0;font-family:'Nunito',sans-serif;color:var(--ink);
+background:linear-gradient(135deg,#fff1f7,#f0eaff,#eaf8ff);
+min-height:100vh;
 }
-button,select{font:inherit}
+button,select,input{font:inherit}
 button{cursor:pointer;border:0}
 .topbar{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;padding:14px 5%;background:#ffffffd9;
- position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);
- box-shadow:0 3px 15px #79639b12;
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;padding:14px 5%;background:#ffffffd9;
+position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);
+box-shadow:0 3px 15px #79639b12;
 }
 .brand{display:flex;align-items:center;gap:10px;font-weight:1000}
 .logo{
- width:45px;height:45px;border-radius:16px;background:linear-gradient(135deg,#ffb7d4,#c9b6ff);
- display:grid;place-items:center;font-size:25px;
+width:45px;height:45px;border-radius:16px;
+background:linear-gradient(135deg,#ffb7d4,#c9b6ff);
+display:grid;place-items:center;font-size:25px;
 }
 .brand small{display:block;font-size:11px;letter-spacing:1px;color:#9988b5}
 .brand-name{font-family:'Baloo 2';font-size:20px;line-height:1.1}
 .top-actions{display:flex;gap:8px;align-items:center}
 .pill{
- padding:9px 13px;border-radius:30px;background:#f3edff;
- color:#75639b;font-weight:900;
+padding:9px 13px;border-radius:30px;background:#f3edff;
+color:#75639b;font-weight:900;
 }
 main{max-width:1100px;margin:auto;padding:24px 16px 60px}
 .hero{
- position:relative;overflow:hidden;text-align:center;
- padding:35px 18px 32px;border-radius:30px;
- background:linear-gradient(120deg,#ffdce9,#e6ddff 55%,#d9f1ff);
- box-shadow:var(--shadow);
+position:relative;overflow:hidden;text-align:center;
+padding:35px 18px 32px;border-radius:30px;
+background:linear-gradient(120deg,#ffdce9,#e6ddff 55%,#d9f1ff);
+box-shadow:var(--shadow);
 }
 .hero:before,.hero:after{
- content:"";position:absolute;border-radius:50%;background:#ffffff55;
- width:130px;height:130px;
+content:"";position:absolute;border-radius:50%;background:#ffffff55;
+width:130px;height:130px;
 }
 .hero:before{top:-55px;left:-25px}
 .hero:after{bottom:-75px;right:-25px;width:190px;height:190px}
 .hero h1{
- font:800 clamp(30px,6vw,48px) 'Baloo 2';margin:0 0 4px;
- color:#715a9f;
+font:800 clamp(30px,6vw,48px) 'Baloo 2';
+margin:0 0 4px;color:#715a9f;
 }
 .hero p{margin:0;font-weight:800;color:#806e9f}
 .hero-emoji{font-size:36px;margin-bottom:4px}
 .controls{
- display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
- gap:12px;margin:20px 0 24px;
+display:flex;flex-wrap:wrap;align-items:center;
+justify-content:center;gap:12px;margin:20px 0 24px;
 }
 .control-box{
- background:white;border-radius:18px;padding:10px 14px;
- box-shadow:var(--shadow);font-weight:900;
+background:white;border-radius:18px;padding:10px 14px;
+box-shadow:var(--shadow);font-weight:900;
 }
 select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
-.section-title{
- font:800 25px 'Baloo 2';margin:26px 0 13px;
-}
-.games{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;
-}
+.section-title{font:800 25px 'Baloo 2';margin:26px 0 13px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .game-card{
- text-align:left;border-radius:25px;padding:18px;min-height:170px;
- box-shadow:var(--shadow);border:3px solid transparent;
- transition:.2s;position:relative;overflow:hidden;color:var(--ink);
+text-align:left;border-radius:25px;padding:18px;min-height:170px;
+box-shadow:var(--shadow);border:3px solid transparent;
+transition:.2s;position:relative;overflow:hidden;color:var(--ink);
 }
 .game-card:hover{transform:translateY(-4px)}
 .game-card.selected{border-color:#9b7be0;transform:translateY(-3px)}
@@ -87,23 +85,27 @@ select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
 .pink{background:#ffe0ec}.purple{background:#e8dfff}
 .blue{background:#dcefff}.yellow{background:#fff1c9}
 .game-card:after{
- content:"✦";position:absolute;right:16px;top:10px;
- font-size:25px;color:#ffffffb0;
+content:"✦";position:absolute;right:16px;top:10px;
+font-size:25px;color:#ffffffb0;
 }
 .level-panel{
- margin-top:25px;background:#ffffffd9;padding:20px;
- border-radius:26px;box-shadow:var(--shadow);
+margin-top:25px;background:#ffffffd9;padding:20px;
+border-radius:26px;box-shadow:var(--shadow);
 }
-.level-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.level-heading{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap;
+}
 .level-heading h2{font:800 25px 'Baloo 2';margin:0}
 .level-heading p{font-size:13px;font-weight:800;margin:3px 0}
 .level-grid{
- display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:18px;
+display:grid;grid-template-columns:repeat(10,minmax(0,1fr));
+gap:7px;margin-top:18px;
 }
 .level{
- aspect-ratio:1;border-radius:13px;background:#eee9f7;
- color:#9a8bb2;font-weight:1000;font-size:13px;
- box-shadow:inset 0 -3px #dcd4e9;
+aspect-ratio:1;border-radius:13px;background:#eee9f7;
+color:#9a8bb2;font-weight:1000;font-size:13px;
+box-shadow:inset 0 -3px #dcd4e9;
 }
 .level.unlocked{background:#fff0b9;color:#84611b;box-shadow:inset 0 -3px #e8d48c}
 .level.done{background:#c9f3d4;color:#397a4a;box-shadow:inset 0 -3px #a5dcb2}
@@ -111,169 +113,235 @@ select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
 .level:disabled{cursor:not-allowed;opacity:.65}
 .legend{background:linear-gradient(135deg,#ffd36c,#ffedb5)!important;color:#80571b!important}
 .play-panel{
- display:none;margin-top:22px;background:white;border-radius:26px;
- padding:22px;box-shadow:var(--shadow);
+display:none;margin-top:22px;background:white;border-radius:26px;
+padding:22px;box-shadow:var(--shadow);
 }
 .play-panel.show{display:block}
-.play-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.play-top{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap;
+}
 .play-top h2{font:800 24px 'Baloo 2';margin:0}
 .progress-track{height:11px;background:#f0eafa;border-radius:20px;overflow:hidden;margin:15px 0}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ffacd0,#a98be8);transition:.3s}
 .question{
- background:#f8f4ff;border-radius:20px;padding:22px 15px;
- text-align:center;margin:15px 0;
+background:#f8f4ff;border-radius:20px;padding:22px 15px;
+text-align:center;margin:15px 0;
 }
 .question .big{font:800 clamp(23px,5vw,34px) 'Baloo 2';margin:5px 0}
 .question .sub{font-weight:800;color:#9786b3}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .answer{
- background:#f0eaff;border:2px solid transparent;border-radius:16px;
- padding:14px 10px;font-weight:1000;color:#665487;min-height:52px;
+background:#f0eaff;border:2px solid transparent;border-radius:16px;
+padding:14px 10px;font-weight:1000;color:#665487;min-height:52px;
 }
 .answer:hover{border-color:#b9a2ed}
 .answer.correct{background:#d9f8df;border-color:#7dc68d;color:#347747}
 .answer.wrong{background:#ffe0e7;border-color:#ef9caf;color:#a94e66}
 .feedback{text-align:center;font-weight:1000;min-height:26px;margin:12px 0}
 .primary{
- display:inline-block;padding:13px 23px;border-radius:30px;
- background:linear-gradient(135deg,#a98be8,#edabd0);
- color:white;font-weight:1000;box-shadow:0 5px 12px #a98be844;
+display:inline-block;padding:13px 23px;border-radius:30px;
+background:linear-gradient(135deg,#a98be8,#edabd0);
+color:white;font-weight:1000;box-shadow:0 5px 12px #a98be844;
 }
 .secondary{padding:11px 18px;border-radius:25px;background:#f0eaff;color:#765e9d;font-weight:1000}
 .center{text-align:center}
 .hidden{display:none!important}
 .memory-grid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
- max-width:430px;margin:15px auto;
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+gap:9px;max-width:430px;margin:15px auto;
 }
 .memory-card{
- min-height:76px;border-radius:17px;background:#e8ddff;
- font-size:29px;font-weight:1000;color:#72599f;
- box-shadow:inset 0 -4px #d0c0f0;
+min-height:76px;border-radius:17px;background:#e8ddff;
+font-size:29px;font-weight:1000;color:#72599f;
+box-shadow:inset 0 -4px #d0c0f0;
 }
 .memory-card.open,.memory-card.matched{background:#dcf6e1}
 .memory-card.matched{opacity:.7}
 .word-input{
- width:100%;max-width:340px;padding:14px;border-radius:14px;
- border:2px solid #e4d8fa;font-size:20px;text-align:center;
- font-weight:1000;color:#705a99;outline:0;
+width:100%;max-width:340px;padding:14px;border-radius:14px;
+border:2px solid #e4d8fa;font-size:18px;text-align:center;
+font-weight:1000;color:#705a99;outline:0;
 }
 .result-emoji{font-size:58px}
 .result h2{font:800 30px 'Baloo 2';margin:4px}
 .result p{font-weight:800}
 .footer{text-align:center;margin-top:35px;font-size:12px;font-weight:800;color:#9b8bb4}
+.login-panel{
+margin-top:20px;background:#ffffffd9;padding:20px;
+border-radius:24px;box-shadow:var(--shadow);text-align:center;
+}
+.login-panel h2{font:800 24px 'Baloo 2';margin:0 0 8px}
+.login-panel input{display:block;margin:10px auto}
+.login-status{font-size:13px;font-weight:900;min-height:22px}
 .toast{
- position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
- background:#655184;color:white;padding:12px 20px;border-radius:30px;
- font-weight:900;display:none;z-index:20;
+position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:#655184;color:white;padding:12px 20px;
+border-radius:30px;font-weight:900;display:none;z-index:20;
 }
 @media(max-width:520px){
- .games{gap:10px}
- .game-card{padding:13px;min-height:155px}
- .game-card h3{font-size:19px}
- .level-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
- .level{font-size:12px}
- .memory-card{min-height:65px}
- .brand-name{font-size:17px}
+.games{gap:10px}
+.game-card{padding:13px;min-height:155px}
+.game-card h3{font-size:19px}
+.level-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+.level{font-size:12px}
+.memory-card{min-height:65px}
+.brand-name{font-size:17px}
 }
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
- <div class="brand">
-  <div class="logo">🎓</div>
-  <div><div class="brand-name">AKSVM</div><small>LEARN • PLAY • GROW</small></div>
- </div>
- <div class="top-actions">
-  <button class="pill" id="languageBtn" onclick="toggleLanguage()">हिंदी</button>
-  <button class="pill" onclick="showHome()">🏠 Home</button>
- </div>
+<div class="brand">
+<div class="logo">🎓</div>
+<div>
+<div class="brand-name">AKSVM</div>
+<small>LEARN • PLAY • GROW</small>
+</div>
+</div>
+<div class="top-actions">
+<button class="pill" id="languageBtn" onclick="toggleLanguage()">हिंदी</button>
+<button class="pill" onclick="showHome()">🏠 Home</button>
+</div>
 </header>
 
 <main>
- <section class="hero">
-  <div class="hero-emoji">🌈 ☁️ ⭐</div>
-  <h1 id="heroTitle">Welcome to Gaming Zone!</h1>
-  <p id="heroSubtitle">A magical world of learning, fun and adventure!</p>
- </section>
 
- <div class="controls">
-  <div class="control-box">🎒 <span id="classLabel">My Class:</span>
-   <select id="classSelect" onchange="changeClass()">
-    <option>Nursery</option><option>LKG</option><option>UKG</option>
-    <option>Class I</option><option>Class II</option><option>Class III</option>
-    <option>Class IV</option><option>Class V</option><option>Class VI</option>
-    <option>Class VII</option><option>Class VIII</option>
-   </select>
-  </div>
-  <div class="control-box">⭐ <span id="totalStars">0</span> <span id="starsLabel">Stars earned</span></div>
- </div>
+<section class="hero">
+<div class="hero-emoji">🌈 ☁️ ⭐</div>
+<h1 id="heroTitle">Welcome to Gaming Zone!</h1>
+<p id="heroSubtitle">A magical world of learning, fun and adventure!</p>
+</section>
 
- <h2 class="section-title" id="chooseTitle">🎮 Choose your adventure!</h2>
- <section class="games">
-  <button class="game-card pink" onclick="selectGame('quiz')" id="card-quiz">
-   <div class="emoji">🧠</div><h3>Brain Quiz</h3>
-   <p>Think, learn and become a genius!</p>
-   <div class="progress-mini" id="mini-quiz">0 / 100 levels completed</div>
-  </button>
-  <button class="game-card purple" onclick="selectGame('memory')" id="card-memory">
-   <div class="emoji">🃏</div><h3>Memory Match</h3>
-   <p>Train your amazing memory!</p>
-   <div class="progress-mini" id="mini-memory">0 / 100 levels completed</div>
-  </button>
-  <button class="game-card blue" onclick="selectGame('word')" id="card-word">
-   <div class="emoji">🔤</div><h3>Word Master</h3>
-   <p>Discover words and letters!</p>
-   <div class="progress-mini" id="mini-word">0 / 100 levels completed</div>
-  </button>
-  <button class="game-card yellow" onclick="selectGame('math')" id="card-math">
-   <div class="emoji">🔢</div><h3>Maths Challenge</h3>
-   <p>Make numbers your superpower!</p>
-   <div class="progress-mini" id="mini-math">0 / 100 levels completed</div>
-  </button>
- </section>
+<!-- STUDENT LOGIN -->
+<section class="login-panel">
+<h2>🔐 Student Login</h2>
+<p>Login to save your game progress across devices.</p>
 
- <section class="level-panel" id="levelPanel">
-  <div class="level-heading">
-   <div><h2 id="levelTitle">🏝️ Your Adventure Map</h2>
-    <p id="levelSubtitle">Choose a game to explore its 100 levels.</p></div>
-   <div class="pill" id="tierLabel">🌱 BEGINNER</div>
-  </div>
-  <div class="level-grid" id="levelGrid"></div>
-  <p class="center" style="font-size:12px;font-weight:800;color:#9b8bb4">
-   🔒 Locked &nbsp; ⭐ Unlocked &nbsp; ✅ Completed &nbsp; 👑 Level 100
-  </p>
- </section>
+<input class="word-input" id="loginEmail"
+type="email" placeholder="Student email">
 
- <section class="play-panel" id="playPanel">
-  <div class="play-top">
-   <h2 id="playTitle">Game</h2>
-   <div class="pill" id="questionCount">Question 1 / 5</div>
-  </div>
-  <div class="progress-track"><div class="progress-fill" id="playProgress"></div></div>
-  <div id="gameArea"></div>
-  <div class="feedback" id="feedback"></div>
-  <div class="center">
-   <button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Next ➜</button>
-  </div>
- </section>
+<input class="word-input" id="loginPassword"
+type="password" placeholder="Password">
 
- <div class="footer">
-  A. KUMAR SARASWATI VIDHYA MANDIR<br>
-  ONE VISION • ONE TEAM • ONE FAMILY ❤️
- </div>
+<button class="primary" id="loginBtn" onclick="studentLogin()">Login</button>
+<button class="secondary" onclick="studentLogout()">Logout</button>
+
+<p class="login-status" id="loginStatus">
+Please login to enable cloud saving.
+</p>
+</section>
+
+<div class="controls">
+<div class="control-box">
+🎒 <span id="classLabel">My Class:</span>
+<select id="classSelect" onchange="changeClass()">
+<option>Nursery</option><option>LKG</option><option>UKG</option>
+<option>Class I</option><option>Class II</option>
+<option>Class III</option><option>Class IV</option>
+<option>Class V</option><option>Class VI</option>
+<option>Class VII</option><option>Class VIII</option>
+</select>
+</div>
+
+<div class="control-box">
+⭐ <span id="totalStars">0</span>
+<span id="starsLabel">Stars earned</span>
+</div>
+</div>
+
+<h2 class="section-title" id="chooseTitle">🎮 Choose your adventure!</h2>
+
+<section class="games">
+
+<button class="game-card pink" onclick="selectGame('quiz')" id="card-quiz">
+<div class="emoji">🧠</div>
+<h3>Brain Quiz</h3>
+<p>Think, learn and become a genius!</p>
+<div class="progress-mini" id="mini-quiz">0 / 100 levels completed</div>
+</button>
+
+<button class="game-card purple" onclick="selectGame('memory')" id="card-memory">
+<div class="emoji">🃏</div>
+<h3>Memory Match</h3>
+<p>Train your amazing memory!</p>
+<div class="progress-mini" id="mini-memory">0 / 100 levels completed</div>
+</button>
+
+<button class="game-card blue" onclick="selectGame('word')" id="card-word">
+<div class="emoji">🔤</div>
+<h3>Word Master</h3>
+<p>Discover words and letters!</p>
+<div class="progress-mini" id="mini-word">0 / 100 levels completed</div>
+</button>
+
+<button class="game-card yellow" onclick="selectGame('math')" id="card-math">
+<div class="emoji">🔢</div>
+<h3>Maths Challenge</h3>
+<p>Make numbers your superpower!</p>
+<div class="progress-mini" id="mini-math">0 / 100 levels completed</div>
+</button>
+
+</section>
+
+<section class="level-panel" id="levelPanel">
+<div class="level-heading">
+<div>
+<h2 id="levelTitle">🏝️ Your Adventure Map</h2>
+<p id="levelSubtitle">Choose a game to explore its 100 levels.</p>
+</div>
+<div class="pill" id="tierLabel">🌱 BEGINNER</div>
+</div>
+
+<div class="level-grid" id="levelGrid"></div>
+
+<p class="center" style="font-size:12px;font-weight:800;color:#9b8bb4">
+🔒 Locked &nbsp; ⭐ Unlocked &nbsp; ✅ Completed &nbsp; 👑 Level 100
+</p>
+</section>
+
+<section class="play-panel" id="playPanel">
+<div class="play-top">
+<h2 id="playTitle">Game</h2>
+<div class="pill" id="questionCount">Question 1 / 5</div>
+</div>
+
+<div class="progress-track">
+<div class="progress-fill" id="playProgress"></div>
+</div>
+
+<div id="gameArea"></div>
+<div class="feedback" id="feedback"></div>
+
+<div class="center">
+<button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Next ➜</button>
+</div>
+</section>
+
+<div class="footer">
+A. KUMAR SARASWATI VIDHYA MANDIR<br>
+ONE VISION • ONE TEAM • ONE FAMILY ❤️
+</div>
+
 </main>
+
 <div class="toast" id="toast"></div>
 
 <script>
 const games={
- quiz:{name:"Brain Quiz",emoji:"🧠"},
- memory:{name:"Memory Match",emoji:"🃏"},
- word:{name:"Word Master",emoji:"🔤"},
- math:{name:"Maths Challenge",emoji:"🔢"}
+quiz:{name:"Brain Quiz",emoji:"🧠"},
+memory:{name:"Memory Match",emoji:"🃏"},
+word:{name:"Word Master",emoji:"🔤"},
+math:{name:"Maths Challenge",emoji:"🔢"}
 };
-const classes=["Nursery","LKG","UKG","Class I","Class II","Class III","Class IV","Class V","Class VI","Class VII","Class VIII"];
+
+const classes=[
+"Nursery","LKG","UKG","Class I","Class II","Class III",
+"Class IV","Class V","Class VI","Class VII","Class VIII"
+];
+
 let selectedGame="";
 let currentLevel=1;
 let questionIndex=0;
@@ -285,317 +353,701 @@ let memoryLock=false;
 let memoryMatched=0;
 let lang="en";
 
+function userPrefix(){
+return window.currentStudentUid
+? "aks_game_v3_"+window.currentStudentUid+"_"
+: "aks_game_v2_";
+}
+
 function key(){
- return "aks_game_v2_"+document.getElementById("classSelect").value+"_"+selectedGame;
+return userPrefix()+
+encodeURIComponent(document.getElementById("classSelect").value)+
+"_"+selectedGame;
 }
+
 function getProgress(game){
- const k="aks_game_v2_"+document.getElementById("classSelect").value+"_"+game;
- try{return JSON.parse(localStorage.getItem(k))||{unlocked:1,completed:[],stars:0};}
- catch(e){return {unlocked:1,completed:[],stars:0};}
+const k=userPrefix()+
+encodeURIComponent(document.getElementById("classSelect").value)+
+"_"+game;
+
+try{
+return JSON.parse(localStorage.getItem(k))||
+{unlocked:1,completed:[],stars:0};
+}catch(e){
+return {unlocked:1,completed:[],stars:0};
 }
+}
+
 function saveProgress(p){
- localStorage.setItem(key(),JSON.stringify(p));
+const storageKey=key();
+localStorage.setItem(storageKey,JSON.stringify(p));
+
+if(window.saveCloudProgress){
+window.saveCloudProgress(
+document.getElementById("classSelect").value,
+selectedGame,
+p
+);
 }
+}
+
 function totalStars(){
- let total=0;
- gamesList().forEach(g=>total+=getProgress(g).stars||0);
- document.getElementById("totalStars").textContent=total;
+let total=0;
+gamesList().forEach(g=>{
+total+=getProgress(g).stars||0;
+});
+document.getElementById("totalStars").textContent=total;
 }
-function gamesList(){return ["quiz","memory","word","math"]}
+
+function gamesList(){
+return ["quiz","memory","word","math"];
+}
+
 function changeClass(){
- selectedGame="";
- document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));
- document.getElementById("levelTitle").textContent="🏝️ Your Adventure Map";
- document.getElementById("levelSubtitle").textContent="Choose a game to explore its 100 levels.";
- document.getElementById("levelGrid").innerHTML="";
- document.getElementById("playPanel").classList.remove("show");
- updateDashboard();
+selectedGame="";
+document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));
+document.getElementById("levelTitle").textContent="🏝️ Your Adventure Map";
+document.getElementById("levelSubtitle").textContent="Choose a game to explore its 100 levels.";
+document.getElementById("levelGrid").innerHTML="";
+document.getElementById("playPanel").classList.remove("show");
+updateDashboard();
 }
+
 function selectGame(game){
- selectedGame=game;
- document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));
- document.getElementById("card-"+game).classList.add("selected");
- document.getElementById("levelTitle").textContent=games[game].emoji+" "+games[game].name+" World";
- document.getElementById("levelSubtitle").textContent="Complete levels to unlock your next adventure!";
- document.getElementById("playPanel").classList.remove("show");
- renderLevels();
+selectedGame=game;
+document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));
+document.getElementById("card-"+game).classList.add("selected");
+document.getElementById("levelTitle").textContent=games[game].emoji+" "+games[game].name+" World";
+document.getElementById("levelSubtitle").textContent="Complete levels to unlock your next adventure!";
+document.getElementById("playPanel").classList.remove("show");
+renderLevels();
 }
+
 function tier(level){
- if(level===100)return "👑 LEGEND";
- if(level>=76)return "🏆 CHAMPION";
- if(level>=51)return "💎 MASTER";
- if(level>=26)return "🧠 GENIUS";
- if(level>=11)return "📚 SCHOLAR";
- if(level>=2)return "🧭 EXPLORER";
- return "🌱 BEGINNER";
+if(level===100)return "👑 LEGEND";
+if(level>=76)return "🏆 CHAMPION";
+if(level>=51)return "💎 MASTER";
+if(level>=26)return "🧠 GENIUS";
+if(level>=11)return "📚 SCHOLAR";
+if(level>=2)return "🧭 EXPLORER";
+return "🌱 BEGINNER";
 }
+
 function renderLevels(){
- if(!selectedGame)return;
- const p=getProgress(selectedGame);
- const grid=document.getElementById("levelGrid");
- grid.innerHTML="";
- for(let i=1;i<=100;i++){
-  const b=document.createElement("button");
-  b.className="level";
-  b.textContent=i===100?"👑":i;
-  if(p.completed.includes(i))b.classList.add("done");
-  else if(i<=p.unlocked)b.classList.add("unlocked");
-  else b.disabled=true;
-  if(i===p.unlocked&&!p.completed.includes(i))b.classList.add("current");
-  if(i===100)b.classList.add("legend");
-  b.onclick=()=>startLevel(i);
-  grid.appendChild(b);
- }
- document.getElementById("tierLabel").textContent=tier(p.unlocked);
- updateDashboard();
+if(!selectedGame)return;
+
+const p=getProgress(selectedGame);
+const grid=document.getElementById("levelGrid");
+grid.innerHTML="";
+
+for(let i=1;i<=100;i++){
+const b=document.createElement("button");
+b.className="level";
+b.textContent=i===100?"👑":i;
+
+if(p.completed.includes(i))b.classList.add("done");
+else if(i<=p.unlocked)b.classList.add("unlocked");
+else b.disabled=true;
+
+if(i===p.unlocked&&!p.completed.includes(i))b.classList.add("current");
+if(i===100)b.classList.add("legend");
+
+b.onclick=()=>startLevel(i);
+grid.appendChild(b);
 }
+
+document.getElementById("tierLabel").textContent=tier(p.unlocked);
+updateDashboard();
+}
+
 function updateDashboard(){
- gamesList().forEach(g=>{
-  const p=getProgress(g);
-  document.getElementById("mini-"+g).textContent=
-   p.completed.length+" / 100 levels completed";
- });
- totalStars();
+gamesList().forEach(g=>{
+const p=getProgress(g);
+document.getElementById("mini-"+g).textContent=
+p.completed.length+" / 100 levels completed";
+});
+totalStars();
 }
+
 function startLevel(level){
- const p=getProgress(selectedGame);
- if(level>p.unlocked)return;
- currentLevel=level;questionIndex=0;score=0;answered=false;
- document.getElementById("playPanel").classList.add("show");
- document.getElementById("playTitle").textContent=games[selectedGame].emoji+" "+games[selectedGame].name+" • Level "+level;
- document.getElementById("feedback").textContent="";
- document.getElementById("nextBtn").classList.add("hidden");
- if(selectedGame==="memory"){
-  setupMemory();
- }else{
-  questions=makeQuestions(selectedGame,level);
-  showQuestion();
- }
- document.getElementById("playPanel").scrollIntoView({behavior:"smooth",block:"start"});
+const p=getProgress(selectedGame);
+if(level>p.unlocked)return;
+
+currentLevel=level;
+questionIndex=0;
+score=0;
+answered=false;
+
+document.getElementById("playPanel").classList.add("show");
+document.getElementById("playTitle").textContent=
+games[selectedGame].emoji+" "+games[selectedGame].name+" • Level "+level;
+
+document.getElementById("feedback").textContent="";
+document.getElementById("nextBtn").classList.add("hidden");
+
+if(selectedGame==="memory"){
+setupMemory();
+}else{
+questions=makeQuestions(selectedGame,level);
+showQuestion();
 }
+
+document.getElementById("playPanel").scrollIntoView({
+behavior:"smooth",block:"start"
+});
+}
+
 function classNumber(){
- return Math.max(0,classes.indexOf(document.getElementById("classSelect").value)-2);
+return Math.max(0,classes.indexOf(
+document.getElementById("classSelect").value
+)-2);
 }
+
 function difficulty(){
- return Math.min(8,Math.floor((currentLevel-1)/12)+classNumber());
+return Math.min(8,Math.floor((currentLevel-1)/12)+classNumber());
 }
+
 function makeQuestions(game,level){
- const arr=[];
- for(let i=0;i<5;i++){
-  const seed=level*17+i*11+Math.floor(Math.random()*100);
-  if(game==="math")arr.push(makeMath(seed));
-  if(game==="quiz")arr.push(makeQuiz(seed));
-  if(game==="word")arr.push(makeWord(seed));
- }
- return arr;
+const arr=[];
+for(let i=0;i<5;i++){
+const seed=level*17+i*11+Math.floor(Math.random()*100);
+if(game==="math")arr.push(makeMath(seed));
+if(game==="quiz")arr.push(makeQuiz(seed));
+if(game==="word")arr.push(makeWord(seed));
 }
+return arr;
+}
+
 function makeMath(seed){
- const d=difficulty();
- let a,b,answer,op;
- if(d<=1){
-  a=seed%10+1;b=(seed*3)%10+1;op="+";
- }else if(d<=3){
-  a=seed%30+5;b=(seed*3)%20+1;op=seed%2?"+":"-";
- }else if(d<=5){
-  a=seed%12+2;b=(seed*3)%10+2;op=seed%2?"×":"÷";
-  if(op==="÷"){answer=a;a=a*b;} 
- }else{
-  a=seed%50+10;b=(seed*7)%30+2;op=seed%2?"+":"×";
- }
- if(answer===undefined){
-  if(op==="+")answer=a+b;
-  if(op==="-")answer=Math.abs(a-b);
-  if(op==="×")answer=a*b;
- }
- const question=op==="÷"?(a+" ÷ "+b+" = ?"):(a+" "+op+" "+b+" = ?");
- return {q:question,answer:String(answer),type:"number"};
+const d=difficulty();
+let a,b,answer,op;
+
+if(d<=1){
+a=seed%10+1;
+b=(seed*3)%10+1;
+op="+";
+}else if(d<=3){
+a=seed%30+5;
+b=(seed*3)%20+1;
+op=seed%2?"+":"-";
+}else if(d<=5){
+a=seed%12+2;
+b=(seed*3)%10+2;
+op=seed%2?"×":"÷";
+if(op==="÷"){answer=a;a=a*b;}
+}else{
+a=seed%50+10;
+b=(seed*7)%30+2;
+op=seed%2?"+":"×";
 }
+
+if(answer===undefined){
+if(op==="+")answer=a+b;
+if(op==="-")answer=Math.abs(a-b);
+if(op==="×")answer=a*b;
+}
+
+const question=op==="÷"?
+(a+" ÷ "+b+" = ?"):(a+" "+op+" "+b+" = ?");
+
+return {q:question,answer:String(answer),type:"number"};
+}
+
 const quizFacts=[
- ["How many days are there in a week?","7",["5","6","8"]],
- ["Which planet do we live on?","Earth",["Mars","Venus","Jupiter"]],
- ["What is the colour of the sky on a clear day?","Blue",["Green","Pink","Black"]],
- ["Which animal is known as the king of the jungle?","Lion",["Tiger","Elephant","Horse"]],
- ["How many legs does a spider have?","8",["6","4","10"]],
- ["Which star gives us light during the day?","Sun",["Moon","Mars","Venus"]],
- ["What do bees make?","Honey",["Milk","Juice","Bread"]],
- ["Which is the largest ocean?","Pacific Ocean",["Indian Ocean","Arctic Ocean","Atlantic Ocean"]],
- ["Which gas do plants absorb?","Carbon dioxide",["Oxygen","Hydrogen","Helium"]],
- ["How many sides does a triangle have?","3",["2","4","5"]],
- ["Which organ helps us breathe?","Lungs",["Heart","Stomach","Kidney"]],
- ["What is the capital of India?","New Delhi",["Mumbai","Kolkata","Chennai"]],
- ["Which is the fastest land animal?","Cheetah",["Lion","Deer","Horse"]],
- ["Which festival is known as the festival of lights?","Diwali",["Holi","Eid","Christmas"]],
- ["How many colours are there in a rainbow?","7",["5","6","8"]]
+["How many days are there in a week?","7",["5","6","8"]],
+["Which planet do we live on?","Earth",["Mars","Venus","Jupiter"]],
+["What is the colour of the sky on a clear day?","Blue",["Green","Pink","Black"]],
+["Which animal is known as the king of the jungle?","Lion",["Tiger","Elephant","Horse"]],
+["How many legs does a spider have?","8",["6","4","10"]],
+["Which star gives us light during the day?","Sun",["Moon","Mars","Venus"]],
+["What do bees make?","Honey",["Milk","Juice","Bread"]],
+["Which is the largest ocean?","Pacific Ocean",["Indian Ocean","Arctic Ocean","Atlantic Ocean"]],
+["Which gas do plants absorb?","Carbon dioxide",["Oxygen","Hydrogen","Helium"]],
+["How many sides does a triangle have?","3",["2","4","5"]],
+["Which organ helps us breathe?","Lungs",["Heart","Stomach","Kidney"]],
+["What is the capital of India?","New Delhi",["Mumbai","Kolkata","Chennai"]],
+["Which is the fastest land animal?","Cheetah",["Lion","Deer","Horse"]],
+["Which festival is known as the festival of lights?","Diwali",["Holi","Eid","Christmas"]],
+["How many colours are there in a rainbow?","7",["5","6","8"]]
 ];
+
 function makeQuiz(seed){
- const item=quizFacts[seed%quizFacts.length];
- let opts=[item[1],...item[2]];
- opts.sort(()=>Math.random()-.5);
- return {q:item[0],answer:item[1],options:opts,type:"choice"};
+const item=quizFacts[seed%quizFacts.length];
+let opts=[item[1],...item[2]];
+opts.sort(()=>Math.random()-.5);
+return {q:item[0],answer:item[1],options:opts,type:"choice"};
 }
-const words=["CAT","DOG","SUN","PEN","BOOK","APPLE","MANGO","SCHOOL","FLOWER","PLANET","GARDEN","FRIEND","RAINBOW","SCIENCE","COMPUTER","ELEPHANT","BUTTERFLY","EDUCATION"];
+
+const words=[
+"CAT","DOG","SUN","PEN","BOOK","APPLE","MANGO",
+"SCHOOL","FLOWER","PLANET","GARDEN","FRIEND",
+"RAINBOW","SCIENCE","COMPUTER","ELEPHANT",
+"BUTTERFLY","EDUCATION"
+];
+
 function makeWord(seed){
- let pool=words.filter(w=>w.length<=Math.min(12,3+difficulty()));
- if(!pool.length)pool=words;
- const word=pool[seed%pool.length];
- let scrambled=word.split("");
- if(scrambled.length>1){
-  for(let i=0;i<scrambled.length*2;i++){
-   const a=Math.floor(Math.random()*scrambled.length);
-   const b=Math.floor(Math.random()*scrambled.length);
-   [scrambled[a],scrambled[b]]=[scrambled[b],scrambled[a]];
-  }
- }
- if(scrambled.join("")===word&&scrambled.length>1)
-  scrambled.push(scrambled.shift());
- return {q:"Unscramble the letters!",hint:"Hint: "+word.length+" letters",scrambled:scrambled.join(" "),answer:word,type:"word"};
+let pool=words.filter(w=>w.length<=Math.min(12,3+difficulty()));
+if(!pool.length)pool=words;
+
+const word=pool[seed%pool.length];
+let scrambled=word.split("");
+
+if(scrambled.length>1){
+for(let i=0;i<scrambled.length*2;i++){
+const a=Math.floor(Math.random()*scrambled.length);
+const b=Math.floor(Math.random()*scrambled.length);
+[scrambled[a],scrambled[b]]=[scrambled[b],scrambled[a]];
 }
+}
+
+if(scrambled.join("")===word&&scrambled.length>1)
+scrambled.push(scrambled.shift());
+
+return {
+q:"Unscramble the letters!",
+hint:"Hint: "+word.length+" letters",
+scrambled:scrambled.join(" "),
+answer:word,
+type:"word"
+};
+}
+
 function showQuestion(){
- answered=false;
- const q=questions[questionIndex];
- document.getElementById("questionCount").textContent="Question "+(questionIndex+1)+" / 5";
- document.getElementById("playProgress").style.width=(questionIndex/5*100)+"%";
- document.getElementById("feedback").textContent="";
- document.getElementById("nextBtn").classList.add("hidden");
- const area=document.getElementById("gameArea");
- if(q.type==="word"){
-  area.innerHTML=`<div class="question"><div class="sub">${q.hint}</div><div class="big">${q.scrambled}</div><p>Type the correct word</p><input class="word-input" id="wordAnswer" autocomplete="off" placeholder="Your answer"></div><div class="center"><button class="primary" onclick="checkWord()">Check Answer</button></div>`;
-  document.getElementById("wordAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")checkWord()});
- }else if(q.type==="number"){
-  const opts=makeOptions(q.answer);
-  area.innerHTML=`<div class="question"><div class="sub">Solve this challenge!</div><div class="big">${q.q}</div></div><div class="answers">${opts.map(o=>`<button class="answer" onclick="checkAnswer(this,'${safe(o)}','${safe(q.answer)}')">${o}</button>`).join("")}</div>`;
- }else{
-  area.innerHTML=`<div class="question"><div class="sub">Think carefully!</div><div class="big">${q.q}</div></div><div class="answers">${q.options.map(o=>`<button class="answer" onclick="checkAnswer(this,'${safe(o)}','${safe(q.answer)}')">${o}</button>`).join("")}</div>`;
- }
+answered=false;
+const q=questions[questionIndex];
+
+document.getElementById("questionCount").textContent=
+"Question "+(questionIndex+1)+" / 5";
+
+document.getElementById("playProgress").style.width=
+(questionIndex/5*100)+"%";
+
+document.getElementById("feedback").textContent="";
+document.getElementById("nextBtn").classList.add("hidden");
+
+const area=document.getElementById("gameArea");
+
+if(q.type==="word"){
+area.innerHTML=`
+<div class="question">
+<div class="sub">${q.hint}</div>
+<div class="big">${q.scrambled}</div>
+<p>Type the correct word</p>
+<input class="word-input" id="wordAnswer"
+autocomplete="off" placeholder="Your answer">
+</div>
+<div class="center">
+<button class="primary" onclick="checkWord()">Check Answer</button>
+</div>`;
+
+document.getElementById("wordAnswer").addEventListener("keydown",e=>{
+if(e.key==="Enter")checkWord();
+});
+
+}else if(q.type==="number"){
+const opts=makeOptions(q.answer);
+area.innerHTML=`
+<div class="question">
+<div class="sub">Solve this challenge!</div>
+<div class="big">${q.q}</div>
+</div>
+<div class="answers">
+${opts.map(o=>`<button class="answer" onclick="checkAnswer(this,'${safe(o)}','${safe(q.answer)}')">${o}</button>`).join("")}
+</div>`;
+
+}else{
+area.innerHTML=`
+<div class="question">
+<div class="sub">Think carefully!</div>
+<div class="big">${q.q}</div>
+</div>
+<div class="answers">
+${q.options.map(o=>`<button class="answer" onclick="checkAnswer(this,'${safe(o)}','${safe(q.answer)}')">${o}</button>`).join("")}
+</div>`;
 }
-function safe(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");}
+}
+
+function safe(s){
+return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+}
+
 function makeOptions(answer){
- let correct=Number(answer),set=new Set([String(correct)]);
- while(set.size<4){
-  let n=correct+(Math.floor(Math.random()*11)-5)*(difficulty()+1);
-  if(n<0)n=Math.abs(n)+1;
-  set.add(String(n));
- }
- return [...set].sort(()=>Math.random()-.5);
+let correct=Number(answer);
+let set=new Set([String(correct)]);
+
+while(set.size<4){
+let n=correct+(Math.floor(Math.random()*11)-5)*(difficulty()+1);
+if(n<0)n=Math.abs(n)+1;
+set.add(String(n));
 }
+
+return [...set].sort(()=>Math.random()-.5);
+}
+
 function checkAnswer(btn,value,correct){
- if(answered)return;
- answered=true;
- const buttons=document.querySelectorAll(".answer");
- buttons.forEach(b=>{
-  b.disabled=true;
-  if(b.textContent===correct)b.classList.add("correct");
- });
- if(value===correct){
-  score++;document.getElementById("feedback").textContent="🌟 Brilliant! Correct answer!";
- }else{
-  btn.classList.add("wrong");
-  document.getElementById("feedback").textContent="💛 Good try! Correct answer: "+correct;
- }
- document.getElementById("nextBtn").classList.remove("hidden");
- document.getElementById("nextBtn").textContent=questionIndex===4?"Finish Level 🏆":"Next Question ➜";
+if(answered)return;
+answered=true;
+
+const buttons=document.querySelectorAll(".answer");
+
+buttons.forEach(b=>{
+b.disabled=true;
+if(b.textContent===correct)b.classList.add("correct");
+});
+
+if(value===correct){
+score++;
+document.getElementById("feedback").textContent="🌟 Brilliant! Correct answer!";
+}else{
+btn.classList.add("wrong");
+document.getElementById("feedback").textContent=
+"💛 Good try! Correct answer: "+correct;
 }
+
+document.getElementById("nextBtn").classList.remove("hidden");
+document.getElementById("nextBtn").textContent=
+questionIndex===4?"Finish Level 🏆":"Next Question ➜";
+}
+
 function checkWord(){
- if(answered)return;
- const val=document.getElementById("wordAnswer").value.trim().toUpperCase();
- if(val===questions[questionIndex].answer){
-  score++;answered=true;
-  document.getElementById("feedback").textContent="🌟 Amazing spelling!";
- }else{
-  document.getElementById("feedback").textContent="💛 Try again! Check the letters.";
-  return;
- }
- document.getElementById("nextBtn").classList.remove("hidden");
- document.getElementById("nextBtn").textContent=questionIndex===4?"Finish Level 🏆":"Next Question ➜";
+if(answered)return;
+
+const val=document.getElementById("wordAnswer").value.trim().toUpperCase();
+
+if(val===questions[questionIndex].answer){
+score++;
+answered=true;
+document.getElementById("feedback").textContent="🌟 Amazing spelling!";
+}else{
+document.getElementById("feedback").textContent="💛 Try again! Check the letters.";
+return;
 }
+
+document.getElementById("nextBtn").classList.remove("hidden");
+document.getElementById("nextBtn").textContent=
+questionIndex===4?"Finish Level 🏆":"Next Question ➜";
+}
+
 function nextQuestion(){
- if(!answered)return;
- questionIndex++;
- if(questionIndex>=5){finishLevel();return;}
- showQuestion();
+if(!answered)return;
+questionIndex++;
+if(questionIndex>=5){finishLevel();return;}
+showQuestion();
 }
+
 function finishLevel(){
- const passed=score>=3;
- const p=getProgress(selectedGame);
- if(passed){
-  if(!p.completed.includes(currentLevel))p.completed.push(currentLevel);
-  p.unlocked=Math.max(p.unlocked,Math.min(100,currentLevel+1));
-  const earned=score>=5?3:score>=4?2:1;
-  p.stars=(p.stars||0)+earned;
-  saveProgress(p);
-  document.getElementById("gameArea").innerHTML=`
-   <div class="result center">
-    <div class="result-emoji">${currentLevel===100?"👑":"🏆"}</div>
-    <h2>${currentLevel===100?"YOU ARE A LEGEND!":"Level Completed!"}</h2>
-    <p>You scored ${score} out of 5</p>
-    <p>⭐ ${score>=5?3:score>=4?2:1} stars earned!</p>
-    <p>${currentLevel===100?"You conquered all 100 levels!":"Your next level is unlocked!"}</p>
-    <button class="primary" onclick="startLevel(${Math.min(100,currentLevel+1)})">${currentLevel===100?"Play Again":"Next Level ➜"}</button>
-   </div>`;
- }else{
-  document.getElementById("gameArea").innerHTML=`
-   <div class="result center">
-    <div class="result-emoji">🌱</div><h2>Keep Growing!</h2>
-    <p>You scored ${score} out of 5. Get at least 3 correct answers to complete this level.</p>
-    <button class="primary" onclick="startLevel(${currentLevel})">Try Again 🔄</button>
-   </div>`;
- }
- document.getElementById("questionCount").textContent="Level "+currentLevel;
- document.getElementById("playProgress").style.width="100%";
- document.getElementById("feedback").textContent="";
- document.getElementById("nextBtn").classList.add("hidden");
- renderLevels();
+const passed=score>=3;
+const p=getProgress(selectedGame);
+
+if(passed){
+if(!p.completed.includes(currentLevel))p.completed.push(currentLevel);
+
+p.unlocked=Math.max(p.unlocked,Math.min(100,currentLevel+1));
+
+const earned=score>=5?3:score>=4?2:1;
+p.stars=(p.stars||0)+earned;
+
+saveProgress(p);
+
+document.getElementById("gameArea").innerHTML=`
+<div class="result center">
+<div class="result-emoji">${currentLevel===100?"👑":"🏆"}</div>
+<h2>${currentLevel===100?"YOU ARE A LEGEND!":"Level Completed!"}</h2>
+<p>You scored ${score} out of 5</p>
+<p>⭐ ${earned} stars earned!</p>
+<p>${currentLevel===100?"You conquered all 100 levels!":"Your next level is unlocked!"}</p>
+<button class="primary" onclick="startLevel(${Math.min(100,currentLevel+1)})">
+${currentLevel===100?"Play Again":"Next Level ➜"}
+</button>
+</div>`;
+
+}else{
+document.getElementById("gameArea").innerHTML=`
+<div class="result center">
+<div class="result-emoji">🌱</div>
+<h2>Keep Growing!</h2>
+<p>You scored ${score} out of 5. Get at least 3 correct answers to complete this level.</p>
+<button class="primary" onclick="startLevel(${currentLevel})">Try Again 🔄</button>
+</div>`;
 }
+
+document.getElementById("questionCount").textContent="Level "+currentLevel;
+document.getElementById("playProgress").style.width="100%";
+document.getElementById("feedback").textContent="";
+document.getElementById("nextBtn").classList.add("hidden");
+
+renderLevels();
+}
+
 function setupMemory(){
- memoryFirst=null;memoryLock=false;memoryMatched=0;
- const emojis=["🐱","🐶","🦊","🐼"];
- const cards=[...emojis,...emojis].sort(()=>Math.random()-.5);
- document.getElementById("questionCount").textContent="Find all matching pairs!";
- document.getElementById("playProgress").style.width="0%";
- document.getElementById("feedback").textContent="Find the matching pictures!";
- document.getElementById("nextBtn").classList.add("hidden");
- document.getElementById("gameArea").innerHTML=
- `<div class="memory-grid">${cards.map((e,i)=>`<button class="memory-card" data-index="${i}" data-emoji="${e}" onclick="flipMemory(this)">❔</button>`).join("")}</div><p class="center" style="font-weight:900">Matches: <span id="matchCount">0</span> / 4</p>`;
+memoryFirst=null;
+memoryLock=false;
+memoryMatched=0;
+
+const emojis=["🐱","🐶","🦊","🐼"];
+const cards=[...emojis,...emojis].sort(()=>Math.random()-.5);
+
+document.getElementById("questionCount").textContent="Find all matching pairs!";
+document.getElementById("playProgress").style.width="0%";
+document.getElementById("feedback").textContent="Find the matching pictures!";
+document.getElementById("nextBtn").classList.add("hidden");
+
+document.getElementById("gameArea").innerHTML=
+`<div class="memory-grid">
+${cards.map((e,i)=>`
+<button class="memory-card" data-index="${i}"
+data-emoji="${e}" onclick="flipMemory(this)">❔</button>
+`).join("")}
+</div>
+<p class="center" style="font-weight:900">
+Matches: <span id="matchCount">0</span> / 4
+</p>`;
 }
+
 function flipMemory(card){
- if(memoryLock||card.classList.contains("matched")||card.classList.contains("open"))return;
- card.textContent=card.dataset.emoji;card.classList.add("open");
- if(!memoryFirst){memoryFirst=card;return}
- if(memoryFirst.dataset.emoji===card.dataset.emoji){
-  memoryFirst.classList.add("matched");card.classList.add("matched");
-  memoryFirst.classList.remove("open");card.classList.remove("open");
-  memoryFirst=null;memoryMatched++;
-  document.getElementById("matchCount").textContent=memoryMatched;
-  document.getElementById("playProgress").style.width=(memoryMatched/4*100)+"%";
-  if(memoryMatched===4){
-   score=5;
-   document.getElementById("feedback").textContent="🌟 Perfect memory!";
-   document.getElementById("gameArea").innerHTML+=`<div class="center"><button class="primary" onclick="finishLevel()">Complete Level 🏆</button></div>`;
-  }
- }else{
-  memoryLock=true;
-  const first=memoryFirst;memoryFirst=null;
-  setTimeout(()=>{
-   first.textContent="❔";card.textContent="❔";
-   first.classList.remove("open");card.classList.remove("open");
-   memoryLock=false;
-  },700);
- }
+if(memoryLock||card.classList.contains("matched")||card.classList.contains("open"))return;
+
+card.textContent=card.dataset.emoji;
+card.classList.add("open");
+
+if(!memoryFirst){
+memoryFirst=card;
+return;
 }
+
+if(memoryFirst.dataset.emoji===card.dataset.emoji){
+memoryFirst.classList.add("matched");
+card.classList.add("matched");
+memoryFirst.classList.remove("open");
+card.classList.remove("open");
+memoryFirst=null;
+memoryMatched++;
+
+document.getElementById("matchCount").textContent=memoryMatched;
+document.getElementById("playProgress").style.width=(memoryMatched/4*100)+"%";
+
+if(memoryMatched===4){
+score=5;
+document.getElementById("feedback").textContent="🌟 Perfect memory!";
+document.getElementById("gameArea").innerHTML+=
+`<div class="center">
+<button class="primary" onclick="finishLevel()">Complete Level 🏆</button>
+</div>`;
+}
+
+}else{
+memoryLock=true;
+const first=memoryFirst;
+memoryFirst=null;
+
+setTimeout(()=>{
+first.textContent="❔";
+card.textContent="❔";
+first.classList.remove("open");
+card.classList.remove("open");
+memoryLock=false;
+},700);
+}
+}
+
 function toggleLanguage(){
- lang=lang==="en"?"hi":"en";
- document.getElementById("languageBtn").textContent=lang==="en"?"हिंदी":"English";
- document.getElementById("heroTitle").textContent=lang==="en"?"Welcome to Gaming Zone!":"गेमिंग ज़ोन में आपका स्वागत है!";
- document.getElementById("heroSubtitle").textContent=lang==="en"?"A magical world of learning, fun and adventure!":"सीखने, खेलने और रोमांच की जादुई दुनिया!";
- document.getElementById("classLabel").textContent=lang==="en"?"My Class:":"मेरी कक्षा:";
- document.getElementById("starsLabel").textContent=lang==="en"?"Stars earned":"अर्जित सितारे";
- document.getElementById("chooseTitle").textContent=lang==="en"?"🎮 Choose your adventure!":"🎮 अपना गेम चुनें!";
+lang=lang==="en"?"hi":"en";
+
+document.getElementById("languageBtn").textContent=
+lang==="en"?"हिंदी":"English";
+
+document.getElementById("heroTitle").textContent=
+lang==="en"?"Welcome to Gaming Zone!":"गेमिंग ज़ोन में आपका स्वागत है!";
+
+document.getElementById("heroSubtitle").textContent=
+lang==="en"?"A magical world of learning, fun and adventure!":"सीखने, खेलने और रोमांच की जादुई दुनिया!";
+
+document.getElementById("classLabel").textContent=
+lang==="en"?"My Class:":"मेरी कक्षा:";
+
+document.getElementById("starsLabel").textContent=
+lang==="en"?"Stars earned":"अर्जित सितारे";
+
+document.getElementById("chooseTitle").textContent=
+lang==="en"?"🎮 Choose your adventure!":"🎮 अपना गेम चुनें!";
 }
+
 function showHome(){
- document.getElementById("playPanel").classList.remove("show");
- document.getElementById("levelPanel").scrollIntoView({behavior:"smooth"});
+document.getElementById("playPanel").classList.remove("show");
+document.getElementById("levelPanel").scrollIntoView({behavior:"smooth"});
 }
+
 updateDashboard();
 </script>
+
+<!-- FIREBASE AUTHENTICATION AND CLOUD SAVE -->
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+signOut,
+onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+setDoc,
+getDocs,
+collection
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyBI1vqBnKmSybPSg8-4Wn2u0bwbaTaQzb4",
+authDomain:"aksvm-school-portal.firebaseapp.com",
+projectId:"aksvm-school-portal",
+storageBucket:"aksvm-school-portal.firebasestorage.app",
+messagingSenderId:"1057270917240",
+appId:"1:1057270917240:web:cb3c0c8a74aef1ef5d258d",
+measurementId:"G-PM3PYLWQP1"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let currentStudent=null;
+let savingQueue=Promise.resolve();
+
+function cloudStatus(message){
+document.getElementById("loginStatus").textContent=message;
+}
+
+function localKey(className,game){
+return "aks_game_v3_"+currentStudent.uid+"_"+
+encodeURIComponent(className)+"_"+game;
+}
+
+async function loadCloudProgress(user){
+const ref=collection(db,"users",user.uid,"gameProgress");
+const snapshot=await getDocs(ref);
+
+snapshot.forEach(item=>{
+const parts=item.id.split("__");
+
+if(parts.length!==2)return;
+
+const className=parts[0];
+const game=parts[1];
+
+if(!["quiz","memory","word","math"].includes(game))return;
+
+localStorage.setItem(
+localKey(className,game),
+JSON.stringify(item.data())
+);
+});
+}
+
+window.saveCloudProgress=function(className,game,progress){
+
+if(!currentStudent)return Promise.resolve();
+
+const user=currentStudent;
+const documentId=encodeURIComponent(className)+"__"+game;
+
+const safeProgress={
+unlocked:Number(progress.unlocked)||1,
+completed:Array.isArray(progress.completed)
+?progress.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100)
+:[ ],
+stars:Number(progress.stars)||0
+};
+
+savingQueue=savingQueue.then(async()=>{
+if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
+
+await setDoc(
+doc(db,"users",user.uid,"gameProgress",documentId),
+safeProgress
+);
+}).catch(error=>{
+console.error("Cloud save error:",error);
+cloudStatus("Cloud save failed. Please try again.");
+});
+
+return savingQueue;
+};
+
+window.studentLogin=async function(){
+
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+const loginBtn=document.getElementById("loginBtn");
+
+if(!email||!password){
+cloudStatus("Please enter your email and password.");
+return;
+}
+
+loginBtn.disabled=true;
+cloudStatus("Logging in...");
+
+try{
+await signInWithEmailAndPassword(auth,email,password);
+}catch(error){
+console.error(error);
+cloudStatus("Login failed. Check your details and try again.");
+}finally{
+loginBtn.disabled=false;
+}
+};
+
+window.studentLogout=async function(){
+try{
+await signOut(auth);
+}catch(error){
+console.error(error);
+cloudStatus("Logout failed. Please try again.");
+}
+};
+
+onAuthStateChanged(auth,async user=>{
+
+currentStudent=user;
+window.currentStudentUid=user?user.uid:null;
+
+if(user){
+
+cloudStatus("Loading your saved progress...");
+
+try{
+await loadCloudProgress(user);
+
+cloudStatus("☁️ Login successful! Progress sync is ready.");
+
+updateDashboard();
+
+if(selectedGame)renderLevels();
+
+}catch(error){
+console.error(error);
+cloudStatus("Could not load cloud progress. Please refresh.");
+}
+
+}else{
+
+cloudStatus("Logged out. Progress will stay on this device only.");
+
+updateDashboard();
+
+if(selectedGame)renderLevels();
+}
+
+});
+
+</script>
+
 </body>
 </html>
