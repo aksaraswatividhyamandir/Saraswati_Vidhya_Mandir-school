@@ -5,105 +5,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A. Kumar Saraswati Vidhya Mandir, Islampur, Nalanda, Bihar.">
-
 <title>A. Kumar Saraswati Vidhya Mandir | Islampur</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="style.css">
 
 <style>
-.brand-logo {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-  flex-shrink: 0;
+.brand-logo{width:65px;height:65px;object-fit:contain;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-footer .brand-logo{width:75px;height:75px}
+.language-select{padding:10px 12px;border:1px solid #ddd;border-radius:9px;background:white;color:#24344d;font-weight:700;font-family:inherit;cursor:pointer;outline:none}
+.gallery-section{background:#f8f7f4}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.gallery-card{overflow:hidden;border-radius:16px;background:white;box-shadow:0 8px 25px rgba(0,0,0,.06)}
+.gallery-card img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .4s}
+.gallery-card:hover img{transform:scale(1.04)}
+.gallery-caption{padding:15px;font-weight:700;color:#24344d}
+
+/* GAMING ZONE */
+.gaming-section{
+ padding:75px 7%;
+ background:linear-gradient(130deg,#fff0f6,#eee8ff,#e7f7ff);
+ text-align:center;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.gaming-card{
+ max-width:1000px;margin:30px auto 0;padding:35px 20px;
+ border-radius:28px;background:#ffffffd9;
+ box-shadow:0 15px 40px rgba(75,55,110,.12);
 }
-
-.brand-footer .brand-logo {
-  width: 75px;
-  height: 75px;
+.gaming-icon{font-size:65px}
+.gaming-card h2{font-size:clamp(27px,5vw,42px);color:#715a9f;margin:12px 0}
+.gaming-card p{color:#776b91;line-height:1.8;max-width:600px;margin:10px auto 22px}
+.game-features{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0}
+.game-features span{background:#f1eaff;padding:10px 15px;border-radius:25px;font-weight:700;color:#705b96;font-size:13px}
+.game-button{
+ display:inline-block;text-decoration:none;padding:15px 28px;
+ border-radius:30px;background:linear-gradient(120deg,#a88ae7,#edacd0);
+ color:white;font-weight:800;box-shadow:0 7px 20px #c4a4e655;
+ transition:.2s;
 }
+.game-button:hover{transform:translateY(-3px);box-shadow:0 10px 24px #c4a4e677}
+.footer-gaming{display:inline-block;margin-top:8px}
 
-/* LANGUAGE DROPDOWN */
-
-.language-select {
-  padding: 10px 12px;
-  border: 1px solid #ddd;
-  border-radius: 9px;
-  background: white;
-  color: #24344d;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  outline: none;
-}
-
-/* GALLERY */
-
-.gallery-section {
-  background: #f8f7f4;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 35px;
-}
-
-.gallery-card {
-  overflow: hidden;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
-}
-
-.gallery-card img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-
-.gallery-card:hover img {
-  transform: scale(1.04);
-}
-
-.gallery-caption {
-  padding: 15px;
-  font-weight: 700;
-  color: #24344d;
-}
-
-@media (max-width: 700px) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .gallery-card img {
-    height: 150px;
-  }
-
-  .gallery-caption {
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  .language-select {
-    padding: 8px;
-    font-size: 12px;
-  }
+@media(max-width:700px){
+ .gallery-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .gallery-card img{height:150px}
+ .gallery-caption{padding:10px;font-size:13px}
+ .language-select{padding:8px;font-size:12px}
+ .gaming-section{padding:50px 16px}
+ .gaming-card{padding:25px 16px}
 }
 </style>
 </head>
@@ -111,20 +63,12 @@
 <body>
 
 <header class="site-header">
-
 <a class="brand" href="index.html">
-<img class="brand-logo"
-src="file_000000007b1082089bb588f06b7615e9.png"
-alt="AKSVM School Logo">
-
-<span>
-<b>A. KUMAR</b>
-<small>SARASWATI VIDHYA MANDIR</small>
-</span>
+<img class="brand-logo" src="file_000000007b1082089bb588f06b7615e9.png" alt="AKSVM School Logo">
+<span><b>A. KUMAR</b><small>SARASWATI VIDHYA MANDIR</small></span>
 </a>
 
-<button class="menu-toggle" aria-label="Open menu"
-onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+<button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
 
 <nav class="nav">
 <a class="active" href="index.html" data-i18n="Home">Home</a>
@@ -132,508 +76,214 @@ onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
 <a href="#programmes" data-i18n="Programmes">Programmes</a>
 <a href="#updates" data-i18n="Updates">Updates</a>
 <a href="admission.html" data-i18n="Admissions">Admissions</a>
+<a href="games.html" class="gaming-nav">🎮 Gaming Zone</a>
 <a class="nav-cta" href="portal.html" data-i18n="School Portal ↗">School Portal ↗</a>
-
 <select id="languageSelector" class="language-select" aria-label="Select language">
 <option value="en">🇬🇧 English</option>
 <option value="hi">🇮🇳 हिन्दी</option>
 </select>
 </nav>
-
 </header>
 
 <main>
 
-<!-- HERO -->
-
 <section class="hero">
-
 <div class="hero-copy">
-
-<span class="eyebrow">
-<i></i>
-<span data-i18n="ISLAMPUR · NALANDA · BIHAR">ISLAMPUR · NALANDA · BIHAR</span>
-</span>
-
-<h1>
-<span data-i18n="Where young minds">Where young minds</span><br>
-<em data-i18n="find their purpose.">find their purpose.</em>
-</h1>
-
+<span class="eyebrow"><i></i><span data-i18n="ISLAMPUR · NALANDA · BIHAR">ISLAMPUR · NALANDA · BIHAR</span></span>
+<h1><span data-i18n="Where young minds">Where young minds</span><br><em data-i18n="find their purpose.">find their purpose.</em></h1>
 <p>
 <span data-i18n="hero1">A nurturing place to learn, grow and build the confidence to shape tomorrow.</span>
 <span data-i18n="hero2">Strong foundations, meaningful values and learning that goes beyond the classroom.</span>
 </p>
-
 <div class="hero-actions">
-<a class="btn btn-light" href="admission.html">
-<span data-i18n="Explore Admissions">Explore Admissions</span> <span>↗</span>
-</a>
-
-<a class="text-link" href="#about">
-<span data-i18n="Discover our school">Discover our school</span> <span>↓</span>
-</a>
+<a class="btn btn-light" href="admission.html"><span data-i18n="Explore Admissions">Explore Admissions</span> <span>↗</span></a>
+<a class="text-link" href="#about"><span data-i18n="Discover our school">Discover our school</span> <span>↓</span></a>
 </div>
-
 <div class="hero-note">
 <span class="note-icon">✦</span>
-<span>
-<b data-i18n="One Vision. One Team. One Family.">One Vision. One Team. One Family.</b>
-<small data-i18n="A community committed to every child's growth.">A community committed to every child's growth.</small>
-</span>
+<span><b data-i18n="One Vision. One Team. One Family.">One Vision. One Team. One Family.</b><small data-i18n="A community committed to every child's growth.">A community committed to every child's growth.</small></span>
 </div>
-
 </div>
 
 <div class="hero-art">
-
-<div class="art-orbit orbit-one"></div>
-<div class="art-orbit orbit-two"></div>
-
+<div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
 <div class="art-card">
-
-<div class="art-top">
-<span data-i18n="THE JOURNEY OF LEARNING">THE JOURNEY OF LEARNING</span>
-<span>✳</span>
+<div class="art-top"><span data-i18n="THE JOURNEY OF LEARNING">THE JOURNEY OF LEARNING</span><span>✳</span></div>
+<div class="book-illustration"><div class="sun"></div><div class="book book-left"></div><div class="book book-right"></div><div class="sprout">✦</div></div>
+<div class="art-bottom"><b data-i18n="Curiosity today.">Curiosity today.</b><b data-i18n="Possibility tomorrow.">Possibility tomorrow.</b></div>
 </div>
-
-<div class="book-illustration">
-<div class="sun"></div>
-<div class="book book-left"></div>
-<div class="book book-right"></div>
-<div class="sprout">✦</div>
-</div>
-
-<div class="art-bottom">
-<b data-i18n="Curiosity today.">Curiosity today.</b>
-<b data-i18n="Possibility tomorrow.">Possibility tomorrow.</b>
-</div>
-
-</div>
-
 <div class="floating-tag tag-top">✦ <span data-i18n="Learn with purpose">Learn with purpose</span></div>
-<div class="floating-tag tag-bottom">
-<span data-i18n="Since 1992">Since 1992</span> <span>•</span>
-<span data-i18n="Growing together">Growing together</span>
-</div>
-
+<div class="floating-tag tag-bottom"><span data-i18n="Since 1992">Since 1992</span> <span>•</span><span data-i18n="Growing together">Growing together</span></div>
 </div>
 </section>
-
-<!-- TRUST STRIP -->
 
 <div class="trust-strip">
-<div>
-<b>Nursery – VIII</b>
-<span data-i18n="Learning journey">Learning journey</span>
+<div><b>Nursery – VIII</b><span data-i18n="Learning journey">Learning journey</span></div>
+<div><b data-i18n="CBSE Pattern">CBSE Pattern</b><span data-i18n="Academic approach">Academic approach</span></div>
+<div><b data-i18n="32+ Years">32+ Years</b><span data-i18n="Educational experience">Educational experience</span></div>
+<div><b data-i18n="Beyond Books">Beyond Books</b><span data-i18n="Values & confidence">Values & confidence</span></div>
 </div>
-
-<div>
-<b data-i18n="CBSE Pattern">CBSE Pattern</b>
-<span data-i18n="Academic approach">Academic approach</span>
-</div>
-
-<div>
-<b data-i18n="32+ Years">32+ Years</b>
-<span data-i18n="Educational experience">Educational experience</span>
-</div>
-
-<div>
-<b data-i18n="Beyond Books">Beyond Books</b>
-<span data-i18n="Values & confidence">Values & confidence</span>
-</div>
-</div>
-
-<!-- ABOUT -->
 
 <section class="section about-section" id="about">
-
 <div class="section-kicker" data-i18n="01 / WHO WE ARE">01 / WHO WE ARE</div>
-
 <div class="two-col">
-
+<div><h2><span data-i18n="Education is more">Education is more</span><br><span data-i18n="than a destination.">than a destination.</span></h2></div>
 <div>
-<h2>
-<span data-i18n="Education is more">Education is more</span><br>
-<span data-i18n="than a destination.">than a destination.</span>
-</h2>
+<p class="lead" data-i18n="aboutLead">It is the foundation on which a child builds a lifetime.</p>
+<p class="muted" data-i18n="aboutText">At A. Kumar Saraswati Vidhya Mandir, we believe every student deserves an encouraging environment, attentive guidance and opportunities to discover their strengths. Our focus is on clear concepts, disciplined learning and all-round development.</p>
+<a class="under-link" href="about.html" data-i18n="More about our school ↗">More about our school ↗</a>
 </div>
-
-<div>
-<p class="lead" data-i18n="aboutLead">
-It is the foundation on which a child builds a lifetime.
-</p>
-
-<p class="muted" data-i18n="aboutText">
-At A. Kumar Saraswati Vidhya Mandir, we believe every student deserves an encouraging environment, attentive guidance and opportunities to discover their strengths. Our focus is on clear concepts, disciplined learning and all-round development.
-</p>
-
-<a class="under-link" href="about.html" data-i18n="More about our school ↗">
-More about our school ↗
-</a>
-</div>
-
 </div>
 </section>
-
-<!-- PROGRAMMES -->
 
 <section class="section programme-section" id="programmes">
-
 <div class="section-kicker" data-i18n="02 / LEARNING AT AKSVM">02 / LEARNING AT AKSVM</div>
-
 <div class="section-heading">
-<h2>
-<span data-i18n="Room to learn.">Room to learn.</span><br>
-<em data-i18n="Space to become.">Space to become.</em>
-</h2>
-<p data-i18n="programmeIntro">
-Thoughtful learning experiences for every stage of a child's school journey.
-</p>
+<h2><span data-i18n="Room to learn.">Room to learn.</span><br><em data-i18n="Space to become.">Space to become.</em></h2>
+<p data-i18n="programmeIntro">Thoughtful learning experiences for every stage of a child's school journey.</p>
 </div>
-
 <div class="programme-grid">
-
-<article class="programme-card peach">
-<span class="card-number">01</span>
-<div class="programme-icon">✿</div>
-<h3 data-i18n="Early Years">Early Years</h3>
-<p data-i18n="Nursery to UKG">Nursery to UKG</p>
-<small data-i18n="earlyDesc">
-A warm start through curiosity, play and foundational skills.
-</small>
-</article>
-
-<article class="programme-card blue">
-<span class="card-number">02</span>
-<div class="programme-icon">⌁</div>
-<h3 data-i18n="Primary School">Primary School</h3>
-<p data-i18n="Classes I – V">Classes I – V</p>
-<small data-i18n="primaryDesc">
-Building strong concepts, communication and confidence.
-</small>
-</article>
-
-<article class="programme-card lilac">
-<span class="card-number">03</span>
-<div class="programme-icon">✧</div>
-<h3 data-i18n="Middle School">Middle School</h3>
-<p data-i18n="Classes VI – VIII">Classes VI – VIII</p>
-<small data-i18n="middleDesc">
-Encouraging independent thought and deeper understanding.
-</small>
-</article>
-
+<article class="programme-card peach"><span class="card-number">01</span><div class="programme-icon">✿</div><h3 data-i18n="Early Years">Early Years</h3><p data-i18n="Nursery to UKG">Nursery to UKG</p><small data-i18n="earlyDesc">A warm start through curiosity, play and foundational skills.</small></article>
+<article class="programme-card blue"><span class="card-number">02</span><div class="programme-icon">⌁</div><h3 data-i18n="Primary School">Primary School</h3><p data-i18n="Classes I – V">Classes I – V</p><small data-i18n="primaryDesc">Building strong concepts, communication and confidence.</small></article>
+<article class="programme-card lilac"><span class="card-number">03</span><div class="programme-icon">✧</div><h3 data-i18n="Middle School">Middle School</h3><p data-i18n="Classes VI – VIII">Classes VI – VIII</p><small data-i18n="middleDesc">Encouraging independent thought and deeper understanding.</small></article>
 </div>
 </section>
-
-<!-- OUR APPROACH -->
 
 <section class="feature-band">
-
-<div>
-<span class="section-kicker" data-i18n="03 / OUR APPROACH">03 / OUR APPROACH</span>
-<h2>
-<span data-i18n="Strong roots.">Strong roots.</span><br>
-<em data-i18n="Brighter horizons.">Brighter horizons.</em>
-</h2>
-</div>
-
+<div><span class="section-kicker" data-i18n="03 / OUR APPROACH">03 / OUR APPROACH</span><h2><span data-i18n="Strong roots.">Strong roots.</span><br><em data-i18n="Brighter horizons.">Brighter horizons.</em></h2></div>
 <div class="feature-list">
-
-<div>
-<span>01</span>
-<p>
-<b data-i18n="Concept-led teaching">Concept-led teaching</b>
-<small data-i18n="ConceptDesc">Understanding first, memorisation second.</small>
-</p>
-</div>
-
-<div>
-<span>02</span>
-<p>
-<b data-i18n="Individual encouragement">Individual encouragement</b>
-<small data-i18n="IndividualDesc">Every learner deserves to be seen and supported.</small>
-</p>
-</div>
-
-<div>
-<span>03</span>
-<p>
-<b data-i18n="Future-ready preparation">Future-ready preparation</b>
-<small data-i18n="FutureDesc">Guidance for academic goals and entrance preparation.</small>
-</p>
-</div>
-
+<div><span>01</span><p><b data-i18n="Concept-led teaching">Concept-led teaching</b><small data-i18n="ConceptDesc">Understanding first, memorisation second.</small></p></div>
+<div><span>02</span><p><b data-i18n="Individual encouragement">Individual encouragement</b><small data-i18n="IndividualDesc">Every learner deserves to be seen and supported.</small></p></div>
+<div><span>03</span><p><b data-i18n="Future-ready preparation">Future-ready preparation</b><small data-i18n="FutureDesc">Guidance for academic goals and entrance preparation.</small></p></div>
 </div>
 </section>
-
-<!-- UPDATES -->
 
 <section class="section updates-section" id="updates">
-
 <div class="section-kicker" data-i18n="04 / SCHOOL DESK">04 / SCHOOL DESK</div>
-
 <div class="section-heading">
-<h2>
-<span data-i18n="What's happening">What's happening</span><br>
-<em data-i18n="at our school.">at our school.</em>
-</h2>
+<h2><span data-i18n="What's happening">What's happening</span><br><em data-i18n="at our school.">at our school.</em></h2>
 <p data-i18n="updatesIntro">Important announcements and school information.</p>
 </div>
-
 <div class="update-placeholder">
-
 <span>✦</span>
-
-<div>
-<b data-i18n="School updates will appear here">School updates will appear here</b>
-<p data-i18n="updatesText">
-Visit this space for notices, events, holidays and announcements.
-</p>
-</div>
-
+<div><b data-i18n="School updates will appear here">School updates will appear here</b><p data-i18n="updatesText">Visit this space for notices, events, holidays and announcements.</p></div>
 <a href="portal.html" data-i18n="Open school portal ↗">Open school portal ↗</a>
-
 </div>
 </section>
 
-<!-- GALLERY -->
+<!-- NEW GAMING ZONE SECTION -->
+<section class="gaming-section" id="gaming">
+<div class="section-kicker">05 / LEARN THROUGH PLAY</div>
+<div class="gaming-card">
+<div class="gaming-icon">🎮🌈🧸</div>
+<h2 data-i18n="Gaming Zone Title">Welcome to AKSVM Gaming Zone!</h2>
+<p data-i18n="Gaming Zone Description">A colourful world of quizzes, memory games, word puzzles and maths challenges. Learn, play and unlock new adventures!</p>
+<div class="game-features">
+<span>🧠 Brain Quiz</span>
+<span>🃏 Memory Match</span>
+<span>🔤 Word Master</span>
+<span>🔢 Maths Challenge</span>
+</div>
+<a class="game-button" href="games.html" data-i18n="Play Now ↗">🎮 Play Now ↗</a>
+</div>
+</section>
 
 <section class="section gallery-section">
-
-<div class="section-kicker" data-i18n="05 / LIFE AT AKSVM">05 / LIFE AT AKSVM</div>
-
+<div class="section-kicker" data-i18n="06 / LIFE AT AKSVM">06 / LIFE AT AKSVM</div>
 <div class="section-heading">
-<h2>
-<span data-i18n="Learning in">Learning in</span><br>
-<em data-i18n="Action.">Action.</em>
-</h2>
-<p data-i18n="galleryIntro">
-Little moments, meaningful activities and memories that make learning special.
-</p>
+<h2><span data-i18n="Learning in">Learning in</span><br><em data-i18n="Action.">Action.</em></h2>
+<p data-i18n="galleryIntro">Little moments, meaningful activities and memories that make learning special.</p>
 </div>
-
 <div class="gallery-grid">
-
-<div class="gallery-card">
-<img src="20261128_114331.jpg" alt="Classroom activity 1" loading="lazy">
-<div class="gallery-caption" data-i18n="Learning Together">Learning Together</div>
-</div>
-
-<div class="gallery-card">
-<img src="20261128_114605.jpg" alt="Classroom activity 2" loading="lazy">
-<div class="gallery-caption" data-i18n="Creative Learning">Creative Learning</div>
-</div>
-
-<div class="gallery-card">
-<img src="20261128_114618.jpg" alt="Classroom activity 3" loading="lazy">
-<div class="gallery-caption" data-i18n="Young Minds">Young Minds</div>
-</div>
-
-<div class="gallery-card">
-<img src="20261128_114712.jpg" alt="Classroom activity 4" loading="lazy">
-<div class="gallery-caption" data-i18n="Learning by Doing">Learning by Doing</div>
-</div>
-
-<div class="gallery-card">
-<img src="20261128_114919.jpg" alt="Classroom activity 5" loading="lazy">
-<div class="gallery-caption" data-i18n="School Moments">School Moments</div>
-</div>
-
-<div class="gallery-card">
-<img src="20261128_115454.jpg" alt="Classroom activity 6" loading="lazy">
-<div class="gallery-caption" data-i18n="Growing Together">Growing Together</div>
-</div>
-
+<div class="gallery-card"><img src="20261128_114331.jpg" alt="Classroom activity 1" loading="lazy"><div class="gallery-caption" data-i18n="Learning Together">Learning Together</div></div>
+<div class="gallery-card"><img src="20261128_114605.jpg" alt="Classroom activity 2" loading="lazy"><div class="gallery-caption" data-i18n="Creative Learning">Creative Learning</div></div>
+<div class="gallery-card"><img src="20261128_114618.jpg" alt="Classroom activity 3" loading="lazy"><div class="gallery-caption" data-i18n="Young Minds">Young Minds</div></div>
+<div class="gallery-card"><img src="20261128_114712.jpg" alt="Classroom activity 4" loading="lazy"><div class="gallery-caption" data-i18n="Learning by Doing">Learning by Doing</div></div>
+<div class="gallery-card"><img src="20261128_114919.jpg" alt="Classroom activity 5" loading="lazy"><div class="gallery-caption" data-i18n="School Moments">School Moments</div></div>
+<div class="gallery-card"><img src="20261128_115454.jpg" alt="Classroom activity 6" loading="lazy"><div class="gallery-caption" data-i18n="Growing Together">Growing Together</div></div>
 </div>
 </section>
 
-<!-- ADMISSIONS -->
-
 <section class="admission-cta">
-
 <div>
 <span class="section-kicker" data-i18n="ADMISSIONS">ADMISSIONS</span>
-<h2>
-<span data-i18n="Every big journey">Every big journey</span><br>
-<em data-i18n="begins with a first step.">begins with a first step.</em>
-</h2>
+<h2><span data-i18n="Every big journey">Every big journey</span><br><em data-i18n="begins with a first step.">begins with a first step.</em></h2>
 </div>
-
-<a class="btn btn-dark" href="admission.html" data-i18n="Enquire for Admission ↗">
-Enquire for Admission ↗
-</a>
-
+<a class="btn btn-dark" href="admission.html" data-i18n="Enquire for Admission ↗">Enquire for Admission ↗</a>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer class="footer">
-
 <div class="footer-main">
-
 <a class="brand brand-footer" href="index.html">
-
-<img class="brand-logo"
-src="file_000000007b1082089bb588f06b7615e9.png"
-alt="AKSVM School Logo">
-
-<span>
-<b>A. KUMAR</b>
-<small>SARASWATI VIDHYA MANDIR</small>
-</span>
-
+<img class="brand-logo" src="file_000000007b1082089bb588f06b7615e9.png" alt="AKSVM School Logo">
+<span><b>A. KUMAR</b><small>SARASWATI VIDHYA MANDIR</small></span>
 </a>
-
 <p data-i18n="One Vision. One Team. One Family.">One Vision. One Team. One Family.</p>
-
-<div>
-<b data-i18n="Find us">Find us</b>
-<span data-i18n="Islampur, Nalanda, Bihar, India">Islampur, Nalanda, Bihar, India</span>
-</div>
-
+<div><b data-i18n="Find us">Find us</b><span data-i18n="Islampur, Nalanda, Bihar, India">Islampur, Nalanda, Bihar, India</span></div>
 <div>
 <b data-i18n="Explore">Explore</b>
 <a href="admission.html" data-i18n="Admissions">Admissions</a>
 <a href="portal.html" data-i18n="School Portal">School Portal</a>
+<a href="games.html">🎮 Gaming Zone</a>
 </div>
-
 </div>
-
 <div class="footer-bottom">
-
-<span>
-© <span id="year"></span> A. Kumar Saraswati Vidhya Mandir
-</span>
-
-<span data-i18n="Made for learning. Built for tomorrow.">
-Made for learning. Built for tomorrow.
-</span>
-
+<span>© <span id="year"></span> A. Kumar Saraswati Vidhya Mandir</span>
+<span data-i18n="Made for learning. Built for tomorrow.">Made for learning. Built for tomorrow.</span>
 </div>
-
 </footer>
 
 <script>
-const hindi = {
-"Home":"होम",
-"About":"हमारे बारे में",
-"Programmes":"शिक्षा कार्यक्रम",
-"Updates":"सूचनाएँ",
-"Admissions":"प्रवेश",
-"School Portal ↗":"स्कूल पोर्टल ↗",
-"School Portal":"स्कूल पोर्टल",
+const hindi={
+"Home":"होम","About":"हमारे बारे में","Programmes":"शिक्षा कार्यक्रम","Updates":"सूचनाएँ","Admissions":"प्रवेश","School Portal ↗":"स्कूल पोर्टल ↗","School Portal":"स्कूल पोर्टल",
 "ISLAMPUR · NALANDA · BIHAR":"इस्लामपुर · नालंदा · बिहार",
-"Where young minds":"जहाँ नन्हे मन",
-"find their purpose.":"अपना उद्देश्य पाते हैं।",
+"Where young minds":"जहाँ नन्हे मन","find their purpose.":"अपना उद्देश्य पाते हैं।",
 "hero1":"सीखने, आगे बढ़ने और उज्ज्वल भविष्य के लिए आत्मविश्वास विकसित करने का प्रेरणादायक स्थान।",
 "hero2":"मजबूत नींव, सार्थक मूल्य और कक्षा से आगे बढ़कर सीखने का अवसर।",
-"Explore Admissions":"प्रवेश की जानकारी",
-"Discover our school":"हमारे विद्यालय को जानें",
+"Explore Admissions":"प्रवेश की जानकारी","Discover our school":"हमारे विद्यालय को जानें",
 "One Vision. One Team. One Family.":"एक दृष्टि। एक टीम। एक परिवार।",
 "A community committed to every child's growth.":"हर बच्चे के विकास के लिए समर्पित एक परिवार।",
-"THE JOURNEY OF LEARNING":"सीखने का सफर",
-"Curiosity today.":"आज की जिज्ञासा।",
-"Possibility tomorrow.":"कल की संभावनाएँ।",
-"Learn with purpose":"उद्देश्य के साथ सीखें",
-"Since 1992":"1992 से",
-"Growing together":"साथ-साथ आगे बढ़ते हुए",
-"Learning journey":"शिक्षा का सफर",
-"CBSE Pattern":"सीबीएसई पैटर्न",
-"Academic approach":"शैक्षणिक दृष्टिकोण",
-"32+ Years":"32+ वर्ष",
-"Educational experience":"शैक्षणिक अनुभव",
-"Beyond Books":"किताबों से आगे",
-"Values & confidence":"संस्कार और आत्मविश्वास",
-"01 / WHO WE ARE":"01 / हमारा परिचय",
-"Education is more":"शिक्षा केवल",
-"than a destination.":"एक मंज़िल नहीं है।",
+"THE JOURNEY OF LEARNING":"सीखने का सफर","Curiosity today.":"आज की जिज्ञासा।","Possibility tomorrow.":"कल की संभावनाएँ।","Learn with purpose":"उद्देश्य के साथ सीखें","Since 1992":"1992 से","Growing together":"साथ-साथ आगे बढ़ते हुए",
+"Learning journey":"शिक्षा का सफर","CBSE Pattern":"सीबीएसई पैटर्न","Academic approach":"शैक्षणिक दृष्टिकोण","32+ Years":"32+ वर्ष","Educational experience":"शैक्षणिक अनुभव","Beyond Books":"किताबों से आगे","Values & confidence":"संस्कार और आत्मविश्वास",
+"01 / WHO WE ARE":"01 / हमारा परिचय","Education is more":"शिक्षा केवल","than a destination.":"एक मंज़िल नहीं है।",
 "aboutLead":"यह वह नींव है जिस पर बच्चा अपना पूरा जीवन बनाता है।",
 "aboutText":"ए. कुमार सरस्वती विद्या मंदिर में हमारा विश्वास है कि हर विद्यार्थी को प्रोत्साहनपूर्ण वातावरण, उचित मार्गदर्शन और अपनी प्रतिभा पहचानने के अवसर मिलने चाहिए। हमारा ध्यान स्पष्ट अवधारणाओं, अनुशासित शिक्षा और सर्वांगीण विकास पर है।",
 "More about our school ↗":"हमारे विद्यालय के बारे में ↗",
-"02 / LEARNING AT AKSVM":"02 / AKSVM में शिक्षा",
-"Room to learn.":"सीखने का अवसर।",
-"Space to become.":"आगे बढ़ने का अवसर।",
-"programmeIntro":"बच्चे की शिक्षा के हर चरण के लिए सार्थक सीखने के अनुभव।",
-"Early Years":"प्रारंभिक शिक्षा",
-"Nursery to UKG":"नर्सरी से यूकेजी",
-"earlyDesc":"जिज्ञासा, खेल और बुनियादी कौशल के माध्यम से शिक्षा की शुरुआत।",
-"Primary School":"प्राथमिक विद्यालय",
-"Classes I – V":"कक्षा 1 – 5",
-"primaryDesc":"मजबूत अवधारणाओं, संवाद और आत्मविश्वास का विकास।",
-"Middle School":"मध्य विद्यालय",
-"Classes VI – VIII":"कक्षा 6 – 8",
-"middleDesc":"स्वतंत्र सोच और गहरी समझ को प्रोत्साहित करना।",
-"03 / OUR APPROACH":"03 / हमारी शिक्षण पद्धति",
-"Strong roots.":"मजबूत नींव।",
-"Brighter horizons.":"उज्ज्वल भविष्य।",
-"Concept-led teaching":"अवधारणाओं पर आधारित शिक्षा",
-"ConceptDesc":"पहले समझना, फिर याद करना।",
-"Individual encouragement":"व्यक्तिगत प्रोत्साहन",
-"IndividualDesc":"हर विद्यार्थी को पहचान और सहयोग मिलना चाहिए।",
-"Future-ready preparation":"भविष्य के लिए तैयारी",
-"FutureDesc":"शैक्षणिक लक्ष्यों और प्रवेश परीक्षाओं के लिए मार्गदर्शन।",
-"04 / SCHOOL DESK":"04 / विद्यालय सूचना केंद्र",
-"What's happening":"क्या हो रहा है",
-"at our school.":"हमारे विद्यालय में।",
-"updatesIntro":"महत्वपूर्ण घोषणाएँ और विद्यालय की जानकारी।",
-"School updates will appear here":"विद्यालय की सूचनाएँ यहाँ दिखाई जाएँगी",
-"updatesText":"सूचनाओं, कार्यक्रमों, छुट्टियों और घोषणाओं के लिए यहाँ देखें।",
-"Open school portal ↗":"स्कूल पोर्टल खोलें ↗",
-"05 / LIFE AT AKSVM":"05 / AKSVM में विद्यालय जीवन",
-"Learning in":"सीखने का",
-"Action.":"अनुभव।",
-"galleryIntro":"छोटे-छोटे पल, सार्थक गतिविधियाँ और यादें जो सीखने को खास बनाती हैं।",
-"Learning Together":"साथ मिलकर सीखना",
-"Creative Learning":"रचनात्मक शिक्षा",
-"Young Minds":"नन्हे विचार",
-"Learning by Doing":"करके सीखना",
-"School Moments":"विद्यालय के यादगार पल",
-"Growing Together":"साथ-साथ विकास",
-"ADMISSIONS":"प्रवेश",
-"Every big journey":"हर बड़ी यात्रा",
-"begins with a first step.":"की शुरुआत पहले कदम से होती है।",
-"Enquire for Admission ↗":"प्रवेश के लिए पूछताछ करें ↗",
-"Find us":"हमारा पता",
-"Islampur, Nalanda, Bihar, India":"इस्लामपुर, नालंदा, बिहार, भारत",
-"Explore":"और जानें",
-"Made for learning. Built for tomorrow.":"शिक्षा के लिए समर्पित। भविष्य के लिए तैयार।"
+"02 / LEARNING AT AKSVM":"02 / AKSVM में शिक्षा","Room to learn.":"सीखने का अवसर।","Space to become.":"आगे बढ़ने का अवसर।",
+"programmeIntro":"बच्चे की शिक्षा के हर चरण के लिए सार्थक सीखने के अनुभव।","Early Years":"प्रारंभिक शिक्षा","Nursery to UKG":"नर्सरी से यूकेजी","earlyDesc":"जिज्ञासा, खेल और बुनियादी कौशल के माध्यम से शिक्षा की शुरुआत।",
+"Primary School":"प्राथमिक विद्यालय","Classes I – V":"कक्षा 1 – 5","primaryDesc":"मजबूत अवधारणाओं, संवाद और आत्मविश्वास का विकास।","Middle School":"मध्य विद्यालय","Classes VI – VIII":"कक्षा 6 – 8","middleDesc":"स्वतंत्र सोच और गहरी समझ को प्रोत्साहित करना।",
+"03 / OUR APPROACH":"03 / हमारी शिक्षण पद्धति","Strong roots.":"मजबूत नींव।","Brighter horizons.":"उज्ज्वल भविष्य।",
+"Concept-led teaching":"अवधारणाओं पर आधारित शिक्षा","ConceptDesc":"पहले समझना, फिर याद करना।","Individual encouragement":"व्यक्तिगत प्रोत्साहन","IndividualDesc":"हर विद्यार्थी को पहचान और सहयोग मिलना चाहिए।","Future-ready preparation":"भविष्य के लिए तैयारी","FutureDesc":"शैक्षणिक लक्ष्यों और प्रवेश परीक्षाओं के लिए मार्गदर्शन।",
+"04 / SCHOOL DESK":"04 / विद्यालय सूचना केंद्र","What's happening":"क्या हो रहा है","at our school.":"हमारे विद्यालय में।","updatesIntro":"महत्वपूर्ण घोषणाएँ और विद्यालय की जानकारी।","School updates will appear here":"विद्यालय की सूचनाएँ यहाँ दिखाई जाएँगी","updatesText":"सूचनाओं, कार्यक्रमों, छुट्टियों और घोषणाओं के लिए यहाँ देखें।","Open school portal ↗":"स्कूल पोर्टल खोलें ↗",
+"06 / LIFE AT AKSVM":"06 / AKSVM में विद्यालय जीवन","Learning in":"सीखने का","Action.":"अनुभव।","galleryIntro":"छोटे-छोटे पल, सार्थक गतिविधियाँ और यादें जो सीखने को खास बनाती हैं।",
+"Learning Together":"साथ मिलकर सीखना","Creative Learning":"रचनात्मक शिक्षा","Young Minds":"नन्हे विचार","Learning by Doing":"करके सीखना","School Moments":"विद्यालय के यादगार पल","Growing Together":"साथ-साथ विकास",
+"ADMISSIONS":"प्रवेश","Every big journey":"हर बड़ी यात्रा","begins with a first step.":"की शुरुआत पहले कदम से होती है।","Enquire for Admission ↗":"प्रवेश के लिए पूछताछ करें ↗",
+"Find us":"हमारा पता","Islampur, Nalanda, Bihar, India":"इस्लामपुर, नालंदा, बिहार, भारत","Explore":"और जानें","Made for learning. Built for tomorrow.":"शिक्षा के लिए समर्पित। भविष्य के लिए तैयार।",
+"Gaming Zone Title":"AKSVM गेमिंग ज़ोन में आपका स्वागत है!","Gaming Zone Description":"क्विज़, मेमोरी गेम, शब्द पहेलियों और गणित की चुनौतियों की रंगीन दुनिया। सीखें, खेलें और नए रोमांच अनलॉक करें!","Play Now ↗":"🎮 अभी खेलें ↗"
 };
 
-const selector = document.getElementById("languageSelector");
-const originalText = new Map();
+const selector=document.getElementById("languageSelector");
+const originalText=new Map();
+document.querySelectorAll("[data-i18n]").forEach(el=>originalText.set(el,el.textContent));
 
-document.querySelectorAll("[data-i18n]").forEach(element => {
-  originalText.set(element, element.textContent);
-});
-
-function changeLanguage(language) {
-  document.documentElement.lang = language;
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const englishText = originalText.get(element);
-    element.textContent =
-      language === "hi"
-        ? (hindi[englishText] || englishText)
-        : englishText;
-  });
-
-  localStorage.setItem("aksvm-language", language);
+function changeLanguage(language){
+ document.documentElement.lang=language;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const english=originalText.get(el);
+  el.textContent=language==="hi"?(hindi[english]||english):english;
+ });
+ localStorage.setItem("aksvm-language",language);
 }
-
-selector.addEventListener("change", function() {
-  changeLanguage(this.value);
-});
-
-const savedLanguage = localStorage.getItem("aksvm-language") || "en";
-selector.value = savedLanguage;
+selector.addEventListener("change",function(){changeLanguage(this.value)});
+const savedLanguage=localStorage.getItem("aksvm-language")||"en";
+selector.value=savedLanguage;
 changeLanguage(savedLanguage);
+
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 
 <script src="script.js"></script>
-
 </body>
-  </html>
+</html>
