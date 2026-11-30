@@ -1,1 +1,531 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKSVM Fun & Learning Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6ff;
+  color:#172554;
+}
+header{
+  background:linear-gradient(120deg,#172554,#2563eb);
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+}
+header h1{margin:5px;font-size:27px}
+header p{margin:8px 0}
+.container{
+  max-width:900px;
+  margin:22px auto;
+  padding:15px;
+}
+.panel{
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  box-shadow:0 4px 18px #00000010;
+  margin-bottom:18px;
+}
+label{font-weight:bold}
+select,button{
+  padding:12px;
+  border-radius:9px;
+  border:1px solid #cbd5e1;
+  font-size:15px;
+}
+select{margin:8px 5px;max-width:100%}
+.games{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.game-btn{
+  background:#eff6ff;
+  border:2px solid #dbeafe;
+  padding:18px 8px;
+  cursor:pointer;
+  font-weight:bold;
+  color:#1e3a8a;
+}
+.game-btn:hover{background:#dbeafe}
+.primary{
+  background:#2563eb;
+  color:white;
+  border:0;
+  cursor:pointer;
+}
+.secondary{
+  background:#e2e8f0;
+  color:#172554;
+  border:0;
+  cursor:pointer;
+}
+#gameArea{display:none}
+#question{
+  font-size:21px;
+  font-weight:bold;
+  margin:18px 0;
+}
+.answer{
+  display:block;
+  width:100%;
+  margin:9px 0;
+  text-align:left;
+  background:#f1f5f9;
+  cursor:pointer;
+  border:1px solid #cbd5e1;
+}
+.answer:hover{background:#dbeafe}
+#feedback{
+  font-weight:bold;
+  margin:15px 0;
+  min-height:24px;
+}
+.big{
+  font-size:35px;
+  text-align:center;
+  margin:20px 0;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#64748b;
+}
+@media(max-width:500px){
+  .games{grid-template-columns:1fr 1fr}
+  header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎓 AKSVM Fun & Learning Zone</h1>
+  <p>Learn • Play • Grow</p>
+  <p>One Vision. One Team. One Family.</p>
+</header>
+
+<div class="container">
+
+<section class="panel">
+  <h2 id="welcome">Welcome, Young Learner!</h2>
+
+  <label id="classLabel">Select Your Class:</label>
+  <select id="classSelect" onchange="resetGame()">
+    <option value="0">Nursery</option>
+    <option value="1">LKG</option>
+    <option value="2">UKG</option>
+    <option value="3">Class I</option>
+    <option value="4">Class II</option>
+    <option value="5">Class III</option>
+    <option value="6">Class IV</option>
+    <option value="7">Class V</option>
+    <option value="8">Class VI</option>
+    <option value="9">Class VII</option>
+    <option value="10">Class VIII</option>
+  </select>
+
+  <label id="langLabel">Language:</label>
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+</section>
+
+<section class="panel">
+  <h2 id="chooseGame">🎮 Choose Your Game</h2>
+
+  <div class="games">
+    <button class="game-btn" onclick="startGame('quiz')">
+      🧠<br><span id="quizName">Brain Quiz</span>
+    </button>
+    <button class="game-btn" onclick="startGame('memory')">
+      🃏<br><span id="memoryName">Memory Match</span>
+    </button>
+    <button class="game-btn" onclick="startGame('word')">
+      🔤<br><span id="wordName">Word Master</span>
+    </button>
+    <button class="game-btn" onclick="startGame('math')">
+      ➗<br><span id="mathName">Maths Challenge</span>
+    </button>
+  </div>
+</section>
+
+<section class="panel" id="gameArea">
+  <button class="secondary" onclick="backHome()" id="backBtn">← Back to Games</button>
+  <h2 id="gameTitle"></h2>
+  <div id="question"></div>
+  <div id="options"></div>
+  <div id="feedback"></div>
+  <div id="extra"></div>
+  <p><b id="scoreLabel">Score:</b> <span id="score">0</span></p>
+  <button class="primary" id="nextBtn" onclick="nextQuestion()" style="display:none">Next</button>
+</section>
+
+</div>
+
+<footer>
+  A. Kumar Saraswati Vidhya Mandir<br>
+  Islampur, Nalanda, Bihar
+</footer>
+
+<script>
+let lang="en";
+let game="";
+let score=0;
+let index=0;
+let questions=[];
+let locked=false;
+let memoryFirst=null;
+let matched=0;
+
+const translations={
+en:{
+welcome:"Welcome, Young Learner!",
+classLabel:"Select Your Class:",
+langLabel:"Language:",
+chooseGame:"🎮 Choose Your Game",
+quiz:"Brain Quiz",
+memory:"Memory Match",
+word:"Word Master",
+math:"Maths Challenge",
+back:"← Back to Games",
+score:"Score:",
+next:"Next",
+correct:"Correct! 🎉",
+wrong:"Good try! Try the next one.",
+finish:"Game completed! Your final score:",
+hint:"Hint:",
+check:"Check Answer",
+placeholder:"Type your answer",
+restart:"Play Again",
+match:"Find the matching pairs!"
+},
+hi:{
+welcome:"स्वागत है प्यारे विद्यार्थी!",
+classLabel:"अपनी कक्षा चुनें:",
+langLabel:"भाषा:",
+chooseGame:"🎮 अपना खेल चुनें",
+quiz:"दिमागी क्विज़",
+memory:"याददाश्त का खेल",
+word:"शब्द मास्टर",
+math:"गणित चुनौती",
+back:"← खेलों पर वापस जाएँ",
+score:"स्कोर:",
+next:"अगला",
+correct:"सही जवाब! 🎉",
+wrong:"अच्छी कोशिश! अगला सवाल करें।",
+finish:"खेल पूरा हुआ! आपका अंतिम स्कोर:",
+hint:"संकेत:",
+check:"जवाब जाँचें",
+placeholder:"अपना जवाब लिखें",
+restart:"फिर से खेलें",
+match:"एक जैसे जोड़े खोजें!"
+}
+};
+
+function t(key){return translations[lang][key]||key;}
+
+function changeLanguage(){
+  lang=document.getElementById("language").value;
+  document.getElementById("welcome").innerText=t("welcome");
+  document.getElementById("classLabel").innerText=t("classLabel");
+  document.getElementById("langLabel").innerText=t("langLabel");
+  document.getElementById("chooseGame").innerText=t("chooseGame");
+  document.getElementById("quizName").innerText=t("quiz");
+  document.getElementById("memoryName").innerText=t("memory");
+  document.getElementById("wordName").innerText=t("word");
+  document.getElementById("mathName").innerText=t("math");
+  document.getElementById("backBtn").innerText=t("back");
+  document.getElementById("scoreLabel").innerText=t("score");
+  document.getElementById("nextBtn").innerText=t("next");
+  if(game) startGame(game);
+}
+
+function resetGame(){
+  if(game) startGame(game);
+}
+
+function startGame(type){
+  game=type;
+  score=0;
+  index=0;
+  locked=false;
+  matched=0;
+  document.getElementById("score").innerText=score;
+  document.getElementById("gameArea").style.display="block";
+  document.getElementById("nextBtn").style.display="none";
+  document.getElementById("feedback").innerText="";
+  document.getElementById("extra").innerHTML="";
+  document.getElementById("options").innerHTML="";
+
+  const titles={
+    quiz:t("quiz"),
+    memory:t("memory"),
+    word:t("word"),
+    math:t("math")
+  };
+  document.getElementById("gameTitle").innerText=titles[type];
+
+  if(type==="quiz"){
+    questions=getQuiz();
+    showQuiz();
+  }
+  if(type==="memory") showMemory();
+  if(type==="word") showWord();
+  if(type==="math") showMath();
+  document.getElementById("gameArea").scrollIntoView({behavior:"smooth"});
+}
+
+function getQuiz(){
+  const c=Number(document.getElementById("classSelect").value);
+  let bank=[
+    [["Which animal says meow?","Cat","Dog","Cow",0],
+     ["How many eyes do we have?","One","Two","Three",1],
+     ["Which is a fruit?","Chair","Apple","Book",1]],
+    [["Which animal gives us milk?","Cow","Lion","Tiger",0],
+     ["What colour is the sun usually drawn?","Blue","Yellow","Black",1],
+     ["How many legs does a dog have?","Two","Four","Six",1]],
+    [["Which shape has three sides?","Circle","Triangle","Square",1],
+     ["Which bird can talk?","Parrot","Crow","Duck",0],
+     ["What comes after 9?","8","10","11",1]],
+    [["Which planet do we live on?","Mars","Earth","Venus",1],
+     ["How many days are in a week?","5","7","10",1],
+     ["Which part helps us see?","Eyes","Ears","Nose",0]],
+    [["What is 5 + 5?","8","10","12",1],
+     ["Which is the largest land animal?","Elephant","Cat","Horse",0],
+     ["How many months are in a year?","10","11","12",2]],
+    [["Which gas do humans breathe in?","Oxygen","Carbon dioxide","Helium",0],
+     ["What is 12 × 2?","22","24","26",1],
+     ["Which is a water body?","Mountain","River","Desert",1]],
+    [["Which organ pumps blood?","Lungs","Heart","Brain",1],
+     ["What is 100 ÷ 4?","20","25","40",1],
+     ["Which planet is called the Red Planet?","Mars","Jupiter","Saturn",0]],
+    [["What is the chemical formula of water?","CO2","H2O","O2",1],
+     ["How many sides does a hexagon have?","5","6","8",1],
+     ["Which is the largest ocean?","Pacific","Indian","Arctic",0]],
+    [["What is the SI unit of force?","Joule","Newton","Watt",1],
+     ["Which vitamin is produced in skin by sunlight?","Vitamin A","Vitamin C","Vitamin D",2],
+     ["What is 15% of 200?","20","30","40",1]],
+    [["What is the square root of 144?","10","12","14",1],
+     ["Which blood cells help fight infection?","White blood cells","Red blood cells","Platelets",0],
+     ["What is the chemical symbol of sodium?","So","Na","S",1]],
+    [["What is the value of pi approximately?","2.14","3.14","4.14",1],
+     ["Which is the powerhouse of the cell?","Nucleus","Mitochondria","Ribosome",1],
+     ["What is the acceleration due to gravity near Earth?","9.8 m/s²","5 m/s²","15 m/s²",0]]
+  ];
+  return bank[c].map(q=>({
+    question:q[0],
+    options:q.slice(1,4),
+    answer:q[4]
+  }));
+}
+
+function showQuiz(){
+  locked=false;
+  if(index>=questions.length){finish();return;}
+  let q=questions[index];
+  document.getElementById("question").innerText=(index+1)+". "+q.question;
+  document.getElementById("options").innerHTML="";
+  document.getElementById("feedback").innerText="";
+  document.getElementById("nextBtn").style.display="none";
+  q.options.forEach((option,i)=>{
+    let b=document.createElement("button");
+    b.className="answer";
+    b.innerText=option;
+    b.onclick=()=>checkQuiz(i);
+    document.getElementById("options").appendChild(b);
+  });
+}
+
+function checkQuiz(choice){
+  if(locked)return;
+  locked=true;
+  if(choice===questions[index].answer){
+    score+=10;
+    document.getElementById("feedback").innerText=t("correct");
+  }else{
+    document.getElementById("feedback").innerText=t("wrong");
+  }
+  document.getElementById("score").innerText=score;
+  document.getElementById("nextBtn").style.display="inline-block";
+}
+
+function nextQuestion(){
+  index++;
+  if(game==="quiz")showQuiz();
+  if(game==="math")showMath();
+  if(game==="word")showWord();
+}
+
+function finish(){
+  document.getElementById("question").innerText=t("finish")+" "+score;
+  document.getElementById("options").innerHTML="";
+  document.getElementById("feedback").innerText="🏆";
+  document.getElementById("nextBtn").innerText=t("restart");
+  document.getElementById("nextBtn").style.display="inline-block";
+  document.getElementById("nextBtn").onclick=()=>startGame(game);
+}
+
+function showMemory(){
+  document.getElementById("question").innerText=t("match");
+  document.getElementById("feedback").innerText="";
+  document.getElementById("nextBtn").style.display="none";
+  let cards=["🍎","🐱","⚽","🌟","🍎","🐱","⚽","🌟"];
+  cards.sort(()=>Math.random()-.5);
+  let area=document.getElementById("options");
+  area.innerHTML="";
+  area.style.display="grid";
+  area.style.gridTemplateColumns="repeat(4,1fr)";
+  area.style.gap="9px";
+  cards.forEach((emoji,i)=>{
+    let b=document.createElement("button");
+    b.className="answer";
+    b.style.textAlign="center";
+    b.style.fontSize="27px";
+    b.style.height="65px";
+    b.innerText="❔";
+    b.dataset.emoji=emoji;
+    b.onclick=()=>{
+      if(b.disabled||b.innerText!=="❔")return;
+      b.innerText=emoji;
+      if(!memoryFirst){
+        memoryFirst=b;
+      }else{
+        let first=memoryFirst;
+        memoryFirst=null;
+        if(first.dataset.emoji===emoji){
+          first.disabled=true;b.disabled=true;
+          matched++;
+          score+=10;
+          document.getElementById("score").innerText=score;
+          if(matched===4){
+            document.getElementById("feedback").innerText=t("finish")+" "+score;
+            document.getElementById("nextBtn").innerText=t("restart");
+            document.getElementById("nextBtn").onclick=()=>startGame("memory");
+            document.getElementById("nextBtn").style.display="inline-block";
+          }
+        }else{
+          setTimeout(()=>{
+            first.innerText="❔";
+            b.innerText="❔";
+          },700);
+        }
+      }
+    };
+    area.appendChild(b);
+  });
+}
+
+const wordLists=[
+ ["CAT","SUN","DOG"],
+ ["APPLE","BALL","BOOK"],
+ ["SCHOOL","FLOWER","PLANET"],
+ ["GARDEN","FRIEND","ANIMAL"],
+ ["SCIENCE","HISTORY","NATURE"],
+ ["LIBRARY","COUNTRY","TEACHER"],
+ ["ENERGY","CULTURE","CIRCUIT"],
+ ["FRACTION","JOURNEY","CLIMATE"],
+ ["GRAVITY","DENSITY","OXYGEN"],
+ ["DEMOCRACY","EQUATION","BIOLOGY"],
+ ["PHOTOSYNTHESIS","ATMOSPHERE","GEOMETRY"]
+];
+
+function shuffleWord(word){
+ return word.split("").sort(()=>Math.random()-.5).join("");
+}
+
+function showWord(){
+  if(index>=wordLists[Number(document.getElementById("classSelect").value)].length){
+    finish();return;
+  }
+  locked=false;
+  let word=wordLists[Number(document.getElementById("classSelect").value)][index];
+  let mixed=shuffleWord(word);
+  if(mixed===word)mixed=word.slice(1)+word[0];
+  document.getElementById("question").innerText="Unscramble: "+mixed;
+  document.getElementById("options").innerHTML=
+   '<input id="wordInput" placeholder="'+t("placeholder")+'" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px">';
+  document.getElementById("feedback").innerText="";
+  document.getElementById("nextBtn").style.display="none";
+  let b=document.createElement("button");
+  b.className="primary";
+  b.innerText=t("check");
+  b.style.marginTop="12px";
+  b.onclick=()=>{
+    if(locked)return;
+    let value=document.getElementById("wordInput").value.trim().toUpperCase();
+    if(value===word){
+      locked=true;score+=10;
+      document.getElementById("score").innerText=score;
+      document.getElementById("feedback").innerText=t("correct");
+      document.getElementById("nextBtn").style.display="inline-block";
+    }else{
+      document.getElementById("feedback").innerText=t("wrong");
+    }
+  };
+  document.getElementById("options").appendChild(b);
+}
+
+function showMath(){
+  if(index>=5){finish();return;}
+  locked=false;
+  let c=Number(document.getElementById("classSelect").value);
+  let a,b,op,answer;
+  if(c<=2){
+    a=Math.floor(Math.random()*5)+1;
+    b=Math.floor(Math.random()*5)+1;
+    op="+";
+  }else if(c<=5){
+    a=Math.floor(Math.random()*20)+1;
+    b=Math.floor(Math.random()*10)+1;
+    op=Math.random()>.5?"+":"-";
+  }else{
+    a=Math.floor(Math.random()*20)+5;
+    b=Math.floor(Math.random()*10)+2;
+    op=["+","-","×"][Math.floor(Math.random()*3)];
+  }
+  if(op==="- "||op==="-")if(b>a)[a,b]=[b,a];
+  answer=op==="+"?a+b:op==="-"?a-b: a*b;
+  document.getElementById("question").innerText=a+" "+op+" "+b+" = ?";
+  document.getElementById("options").innerHTML=
+   '<input id="mathInput" type="number" placeholder="'+t("placeholder")+'" style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px">';
+  document.getElementById("feedback").innerText="";
+  document.getElementById("nextBtn").style.display="none";
+  let btn=document.createElement("button");
+  btn.className="primary";
+  btn.style.marginTop="12px";
+  btn.innerText=t("check");
+  btn.onclick=()=>{
+    if(locked)return;
+    if(Number(document.getElementById("mathInput").value)===answer){
+      locked=true;score+=10;
+      document.getElementById("score").innerText=score;
+      document.getElementById("feedback").innerText=t("correct");
+      document.getElementById("nextBtn").style.display="inline-block";
+    }else{
+      document.getElementById("feedback").innerText=t("wrong");
+    }
+  };
+  document.getElementById("options").appendChild(btn);
+}
+
+function backHome(){
+  game="";
+  document.getElementById("gameArea").style.display="none";
+  document.getElementById("options").style.display="block";
+  document.getElementById("chooseGame").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
