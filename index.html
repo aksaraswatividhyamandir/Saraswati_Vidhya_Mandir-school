@@ -32,6 +32,60 @@
   width: 75px;
   height: 75px;
 }
+
+/* LEARNING IN ACTION GALLERY */
+
+.gallery-section {
+  background: #f8f7f4;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.gallery-card {
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-caption {
+  padding: 15px;
+  font-weight: 700;
+  color: #24344d;
+}
+
+@media (max-width: 700px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .gallery-card img {
+    height: 150px;
+  }
+
+  .gallery-caption {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
 </style>
 </head>
 
@@ -291,6 +345,54 @@ Visit this space for notices, events, holidays and announcements.
 </div>
 
 <a href="portal.html">Open school portal ↗</a>
+
+</div>
+</section>
+
+<!-- LEARNING IN ACTION GALLERY -->
+<section class="section gallery-section">
+
+<div class="section-kicker">05 / LIFE AT AKSVM</div>
+
+<div class="section-heading">
+<h2>Learning in<br><em>Action.</em></h2>
+<p>
+Little moments, meaningful activities and memories
+that make learning special.
+</p>
+</div>
+
+<div class="gallery-grid">
+
+<div class="gallery-card">
+<img src="20261128_114331.jpg" alt="Classroom activity 1" loading="lazy">
+<div class="gallery-caption">Learning Together</div>
+</div>
+
+<div class="gallery-card">
+<img src="20261128_114605.jpg" alt="Classroom activity 2" loading="lazy">
+<div class="gallery-caption">Creative Learning</div>
+</div>
+
+<div class="gallery-card">
+<img src="20261128_114618.jpg" alt="Classroom activity 3" loading="lazy">
+<div class="gallery-caption">Young Minds</div>
+</div>
+
+<div class="gallery-card">
+<img src="20261128_114712.jpg" alt="Classroom activity 4" loading="lazy">
+<div class="gallery-caption">Learning by Doing</div>
+</div>
+
+<div class="gallery-card">
+<img src="20261128_114919.jpg" alt="Classroom activity 5" loading="lazy">
+<div class="gallery-caption">School Moments</div>
+</div>
+
+<div class="gallery-card">
+<img src="20261128_115454.jpg" alt="Classroom activity 6" loading="lazy">
+<div class="gallery-caption">Growing Together</div>
+</div>
 
 </div>
 </section>
