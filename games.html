@@ -215,24 +215,31 @@ border-radius:30px;font-weight:900;display:none;z-index:20;
 <p id="heroSubtitle">A magical world of learning, fun and adventure!</p>
 </section>
 
-<!-- STUDENT LOGIN -->
-<section class="login-panel">
+<!-- LOGIN PANEL -->
+<section class="login-panel" id="loginPanel">
 <h2>🔐 Student Login</h2>
-<p>Login to save your game progress across devices.</p>
+<p>Enter your Student ID and password to continue.</p>
 
-<input class="word-input" id="loginEmail"
-type="email" placeholder="Student email">
+<input class="word-input" id="loginStudentId"
+type="text" placeholder="Student ID"
+autocomplete="username" autocapitalize="characters">
 
 <input class="word-input" id="loginPassword"
-type="password" placeholder="Password">
+type="password" placeholder="Password"
+autocomplete="current-password">
 
 <button class="primary" id="loginBtn" onclick="studentLogin()">Login</button>
-<button class="secondary" onclick="studentLogout()">Logout</button>
+
+<button class="secondary hidden" id="loginLogoutBtn"
+onclick="studentLogout()">Logout</button>
 
 <p class="login-status" id="loginStatus">
-Please login to enable cloud saving.
+Please login to access the Gaming Zone.
 </p>
 </section>
+
+<!-- ALL GAMES ARE HIDDEN UNTIL LOGIN -->
+<div id="studentApp" class="hidden">
 
 <div class="controls">
 <div class="control-box">
@@ -250,6 +257,8 @@ Please login to enable cloud saving.
 ⭐ <span id="totalStars">0</span>
 <span id="starsLabel">Stars earned</span>
 </div>
+
+<button class="secondary" onclick="studentLogout()">Logout ↗</button>
 </div>
 
 <h2 class="section-title" id="chooseTitle">🎮 Choose your adventure!</h2>
@@ -325,6 +334,7 @@ A. KUMAR SARASWATI VIDHYA MANDIR<br>
 ONE VISION • ONE TEAM • ONE FAMILY ❤️
 </div>
 
+</div>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -356,7 +366,7 @@ let lang="en";
 function userPrefix(){
 return window.currentStudentUid
 ? "aks_game_v3_"+window.currentStudentUid+"_"
-: "aks_game_v2_";
+: "aks_game_guest_";
 }
 
 function key(){
@@ -371,14 +381,23 @@ encodeURIComponent(document.getElementById("classSelect").value)+
 "_"+game;
 
 try{
-return JSON.parse(localStorage.getItem(k))||
-{unlocked:1,completed:[],stars:0};
+const p=JSON.parse(localStorage.getItem(k));
+if(!p)return {unlocked:1,completed:[],stars:0};
+
+return {
+unlocked:Math.max(1,Math.min(100,Number(p.unlocked)||1)),
+completed:Array.isArray(p.completed)
+?p.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100):[],
+stars:Math.max(0,Number(p.stars)||0)
+};
 }catch(e){
 return {unlocked:1,completed:[],stars:0};
 }
 }
 
 function saveProgress(p){
+if(!window.currentStudentUid)return;
+
 const storageKey=key();
 localStorage.setItem(storageKey,JSON.stringify(p));
 
@@ -470,6 +489,8 @@ totalStars();
 }
 
 function startLevel(level){
+if(!window.currentStudentUid)return;
+
 const p=getProgress(selectedGame);
 if(level>p.unlocked)return;
 
@@ -543,7 +564,10 @@ op=seed%2?"+":"×";
 
 if(answer===undefined){
 if(op==="+")answer=a+b;
-if(op==="-")answer=Math.abs(a-b);
+if(op==="-"){
+if(b>a)[a,b]=[b,a];
+answer=a-b;
+}
 if(op==="×")answer=a*b;
 }
 
@@ -740,13 +764,17 @@ const passed=score>=3;
 const p=getProgress(selectedGame);
 
 if(passed){
-if(!p.completed.includes(currentLevel))p.completed.push(currentLevel);
+const firstCompletion=!p.completed.includes(currentLevel);
 
-p.unlocked=Math.max(p.unlocked,Math.min(100,currentLevel+1));
-
+if(firstCompletion){
+p.completed.push(currentLevel);
 const earned=score>=5?3:score>=4?2:1;
 p.stars=(p.stars||0)+earned;
+}else{
+var earned=0;
+}
 
+p.unlocked=Math.max(p.unlocked,Math.min(100,currentLevel+1));
 saveProgress(p);
 
 document.getElementById("gameArea").innerHTML=`
@@ -754,7 +782,7 @@ document.getElementById("gameArea").innerHTML=`
 <div class="result-emoji">${currentLevel===100?"👑":"🏆"}</div>
 <h2>${currentLevel===100?"YOU ARE A LEGEND!":"Level Completed!"}</h2>
 <p>You scored ${score} out of 5</p>
-<p>⭐ ${earned} stars earned!</p>
+<p>${firstCompletion?"⭐ "+earned+" stars earned!":"⭐ This level was already completed. No extra stars."}</p>
 <p>${currentLevel===100?"You conquered all 100 levels!":"Your next level is unlocked!"}</p>
 <button class="primary" onclick="startLevel(${Math.min(100,currentLevel+1)})">
 ${currentLevel===100?"Play Again":"Next Level ➜"}
@@ -873,11 +901,8 @@ lang==="en"?"🎮 Choose your adventure!":"🎮 अपना गेम चुन
 }
 
 function showHome(){
-document.getElementById("playPanel").classList.remove("show");
-document.getElementById("levelPanel").scrollIntoView({behavior:"smooth"});
+window.location.href="index.html";
 }
-
-updateDashboard();
 </script>
 
 <!-- FIREBASE AUTHENTICATION AND CLOUD SAVE -->
@@ -938,14 +963,30 @@ const parts=item.id.split("__");
 
 if(parts.length!==2)return;
 
-const className=parts[0];
+let className;
+try{
+className=decodeURIComponent(parts[0]);
+}catch(e){
+return;
+}
+
 const game=parts[1];
 
 if(!["quiz","memory","word","math"].includes(game))return;
 
+const data=item.data();
+
+const progress={
+unlocked:Math.max(1,Math.min(100,Number(data.unlocked)||1)),
+completed:Array.isArray(data.completed)
+? [...new Set(data.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100))]
+:[],
+stars:Math.max(0,Number(data.stars)||0)
+};
+
 localStorage.setItem(
 localKey(className,game),
-JSON.stringify(item.data())
+JSON.stringify(progress)
 );
 });
 }
@@ -958,11 +999,11 @@ const user=currentStudent;
 const documentId=encodeURIComponent(className)+"__"+game;
 
 const safeProgress={
-unlocked:Number(progress.unlocked)||1,
+unlocked:Math.max(1,Math.min(100,Number(progress.unlocked)||1)),
 completed:Array.isArray(progress.completed)
-?progress.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100)
-:[ ],
-stars:Number(progress.stars)||0
+? [...new Set(progress.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100))]
+:[],
+stars:Math.max(0,Number(progress.stars)||0)
 };
 
 savingQueue=savingQueue.then(async()=>{
@@ -974,7 +1015,7 @@ safeProgress
 );
 }).catch(error=>{
 console.error("Cloud save error:",error);
-cloudStatus("Cloud save failed. Please try again.");
+cloudStatus("Cloud save failed. Check your internet or Firebase rules.");
 });
 
 return savingQueue;
@@ -982,14 +1023,21 @@ return savingQueue;
 
 window.studentLogin=async function(){
 
-const email=document.getElementById("loginEmail").value.trim();
+const studentId=document.getElementById("loginStudentId").value.trim();
 const password=document.getElementById("loginPassword").value;
 const loginBtn=document.getElementById("loginBtn");
 
-if(!email||!password){
-cloudStatus("Please enter your email and password.");
+if(!studentId||!password){
+cloudStatus("Please enter your Student ID and password.");
 return;
 }
+
+if(!/^[a-zA-Z0-9._-]+$/.test(studentId)){
+cloudStatus("Please enter a valid Student ID.");
+return;
+}
+
+const email=studentId.toLowerCase()+"@aksvm-school-portal.firebaseapp.com";
 
 loginBtn.disabled=true;
 cloudStatus("Logging in...");
@@ -997,8 +1045,8 @@ cloudStatus("Logging in...");
 try{
 await signInWithEmailAndPassword(auth,email,password);
 }catch(error){
-console.error(error);
-cloudStatus("Login failed. Check your details and try again.");
+console.error("Login error:",error);
+cloudStatus("Login failed. Check your Student ID and password.");
 }finally{
 loginBtn.disabled=false;
 }
@@ -1018,31 +1066,46 @@ onAuthStateChanged(auth,async user=>{
 currentStudent=user;
 window.currentStudentUid=user?user.uid:null;
 
+const loginPanel=document.getElementById("loginPanel");
+const studentApp=document.getElementById("studentApp");
+const loginLogoutBtn=document.getElementById("loginLogoutBtn");
+
+studentApp.classList.add("hidden");
+loginPanel.classList.remove("hidden");
+
 if(user){
 
 cloudStatus("Loading your saved progress...");
+loginLogoutBtn.classList.remove("hidden");
 
 try{
 await loadCloudProgress(user);
 
-cloudStatus("☁️ Login successful! Progress sync is ready.");
+if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
+
+cloudStatus("☁️ Login successful! Your progress is synced.");
+
+loginPanel.classList.add("hidden");
+studentApp.classList.remove("hidden");
 
 updateDashboard();
 
 if(selectedGame)renderLevels();
 
 }catch(error){
-console.error(error);
-cloudStatus("Could not load cloud progress. Please refresh.");
+console.error("Cloud load error:",error);
+cloudStatus("Could not load cloud progress. Please check your internet and Firebase rules.");
 }
 
 }else{
 
-cloudStatus("Logged out. Progress will stay on this device only.");
+loginLogoutBtn.classList.add("hidden");
+cloudStatus("Logged out. Please login to access the Gaming Zone.");
 
-updateDashboard();
-
-if(selectedGame)renderLevels();
+selectedGame="";
+document.getElementById("levelGrid").innerHTML="";
+document.getElementById("playPanel").classList.remove("show");
+document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));
 }
 
 });
