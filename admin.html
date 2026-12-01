@@ -87,6 +87,12 @@ main {
 .btn:hover {
   background: #172554;
 }
+.student-btn {
+  background: #087e8b;
+}
+.student-btn:hover {
+  background: #075c66;
+}
 .features {
   display: grid;
   grid-template-columns: repeat(2,1fr);
@@ -109,6 +115,9 @@ footer {
 @media(max-width:500px) {
   .features {
     grid-template-columns: 1fr;
+  }
+  header h1 {
+    font-size: 19px;
   }
 }
 </style>
@@ -143,6 +152,19 @@ footer {
        target="_blank"
        rel="noopener">
        OPEN ADMIN DASHBOARD →
+    </a>
+  </section>
+
+  <section class="card">
+    <h3>🎓 Student Management</h3>
+    <p>
+      Create student accounts, assign unique Student IDs,
+      set passwords and manage student access to the AKSVM
+      Gaming Zone.
+    </p>
+
+    <a class="btn student-btn" href="Student-Management.html">
+      MANAGE STUDENTS →
     </a>
   </section>
 
