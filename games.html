@@ -168,11 +168,11 @@ font-weight:1000;color:#705a99;outline:0;
 .result p{font-weight:800}
 .footer{text-align:center;margin-top:35px;font-size:12px;font-weight:800;color:#9b8bb4}
 .login-panel{
-margin-top:20px;background:#ffffffd9;padding:20px;
+margin-top:20px;background:#ffffffd9;padding:24px;
 border-radius:24px;box-shadow:var(--shadow);text-align:center;
 }
 .login-panel h2{font:800 24px 'Baloo 2';margin:0 0 8px}
-.login-panel input{display:block;margin:10px auto}
+.login-panel input{display:block;margin:12px auto}
 .login-status{font-size:13px;font-weight:900;min-height:22px}
 .toast{
 position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
@@ -215,30 +215,27 @@ border-radius:30px;font-weight:900;display:none;z-index:20;
 <p id="heroSubtitle">A magical world of learning, fun and adventure!</p>
 </section>
 
-<!-- LOGIN PANEL -->
+<!-- STUDENT LOGIN -->
 <section class="login-panel" id="loginPanel">
 <h2>🔐 Student Login</h2>
 <p>Enter your Student ID and password to continue.</p>
 
-<input class="word-input" id="loginStudentId"
-type="text" placeholder="Student ID"
-autocomplete="username" autocapitalize="characters">
+<input class="word-input" id="loginEmail"
+type="text" autocomplete="username"
+placeholder="Student ID">
 
 <input class="word-input" id="loginPassword"
-type="password" placeholder="Password"
-autocomplete="current-password">
+type="password" autocomplete="current-password"
+placeholder="Password">
 
 <button class="primary" id="loginBtn" onclick="studentLogin()">Login</button>
 
-<button class="secondary hidden" id="loginLogoutBtn"
-onclick="studentLogout()">Logout</button>
-
 <p class="login-status" id="loginStatus">
-Please login to access the Gaming Zone.
+Please login to access Gaming Zone.
 </p>
 </section>
 
-<!-- ALL GAMES ARE HIDDEN UNTIL LOGIN -->
+<!-- EVERYTHING BELOW IS HIDDEN UNTIL LOGIN -->
 <div id="studentApp" class="hidden">
 
 <div class="controls">
@@ -257,8 +254,7 @@ Please login to access the Gaming Zone.
 ⭐ <span id="totalStars">0</span>
 <span id="starsLabel">Stars earned</span>
 </div>
-
-<button class="secondary" onclick="studentLogout()">Logout ↗</button>
+<button class="secondary" onclick="studentLogout()">Logout</button>
 </div>
 
 <h2 class="section-title" id="chooseTitle">🎮 Choose your adventure!</h2>
@@ -303,9 +299,7 @@ Please login to access the Gaming Zone.
 </div>
 <div class="pill" id="tierLabel">🌱 BEGINNER</div>
 </div>
-
 <div class="level-grid" id="levelGrid"></div>
-
 <p class="center" style="font-size:12px;font-weight:800;color:#9b8bb4">
 🔒 Locked &nbsp; ⭐ Unlocked &nbsp; ✅ Completed &nbsp; 👑 Level 100
 </p>
@@ -316,14 +310,11 @@ Please login to access the Gaming Zone.
 <h2 id="playTitle">Game</h2>
 <div class="pill" id="questionCount">Question 1 / 5</div>
 </div>
-
 <div class="progress-track">
 <div class="progress-fill" id="playProgress"></div>
 </div>
-
 <div id="gameArea"></div>
 <div class="feedback" id="feedback"></div>
-
 <div class="center">
 <button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Next ➜</button>
 </div>
@@ -379,33 +370,20 @@ function getProgress(game){
 const k=userPrefix()+
 encodeURIComponent(document.getElementById("classSelect").value)+
 "_"+game;
-
 try{
-const p=JSON.parse(localStorage.getItem(k));
-if(!p)return {unlocked:1,completed:[],stars:0};
-
-return {
-unlocked:Math.max(1,Math.min(100,Number(p.unlocked)||1)),
-completed:Array.isArray(p.completed)
-?p.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100):[],
-stars:Math.max(0,Number(p.stars)||0)
-};
+return JSON.parse(localStorage.getItem(k))||
+{unlocked:1,completed:[],stars:0};
 }catch(e){
 return {unlocked:1,completed:[],stars:0};
 }
 }
 
 function saveProgress(p){
-if(!window.currentStudentUid)return;
-
-const storageKey=key();
-localStorage.setItem(storageKey,JSON.stringify(p));
-
+localStorage.setItem(key(),JSON.stringify(p));
 if(window.saveCloudProgress){
 window.saveCloudProgress(
 document.getElementById("classSelect").value,
-selectedGame,
-p
+selectedGame,p
 );
 }
 }
@@ -418,9 +396,7 @@ total+=getProgress(g).stars||0;
 document.getElementById("totalStars").textContent=total;
 }
 
-function gamesList(){
-return ["quiz","memory","word","math"];
-}
+function gamesList(){return ["quiz","memory","word","math"];}
 
 function changeClass(){
 selectedGame="";
@@ -454,27 +430,21 @@ return "🌱 BEGINNER";
 
 function renderLevels(){
 if(!selectedGame)return;
-
 const p=getProgress(selectedGame);
 const grid=document.getElementById("levelGrid");
 grid.innerHTML="";
-
 for(let i=1;i<=100;i++){
 const b=document.createElement("button");
 b.className="level";
 b.textContent=i===100?"👑":i;
-
 if(p.completed.includes(i))b.classList.add("done");
 else if(i<=p.unlocked)b.classList.add("unlocked");
 else b.disabled=true;
-
 if(i===p.unlocked&&!p.completed.includes(i))b.classList.add("current");
 if(i===100)b.classList.add("legend");
-
 b.onclick=()=>startLevel(i);
 grid.appendChild(b);
 }
-
 document.getElementById("tierLabel").textContent=tier(p.unlocked);
 updateDashboard();
 }
@@ -489,33 +459,23 @@ totalStars();
 }
 
 function startLevel(level){
-if(!window.currentStudentUid)return;
-
 const p=getProgress(selectedGame);
 if(level>p.unlocked)return;
-
 currentLevel=level;
 questionIndex=0;
 score=0;
 answered=false;
-
 document.getElementById("playPanel").classList.add("show");
 document.getElementById("playTitle").textContent=
 games[selectedGame].emoji+" "+games[selectedGame].name+" • Level "+level;
-
 document.getElementById("feedback").textContent="";
 document.getElementById("nextBtn").classList.add("hidden");
-
-if(selectedGame==="memory"){
-setupMemory();
-}else{
+if(selectedGame==="memory")setupMemory();
+else{
 questions=makeQuestions(selectedGame,level);
 showQuestion();
 }
-
-document.getElementById("playPanel").scrollIntoView({
-behavior:"smooth",block:"start"
-});
+document.getElementById("playPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function classNumber(){
@@ -542,38 +502,23 @@ return arr;
 function makeMath(seed){
 const d=difficulty();
 let a,b,answer,op;
-
 if(d<=1){
-a=seed%10+1;
-b=(seed*3)%10+1;
-op="+";
+a=seed%10+1;b=(seed*3)%10+1;op="+";
 }else if(d<=3){
-a=seed%30+5;
-b=(seed*3)%20+1;
-op=seed%2?"+":"-";
+a=seed%30+5;b=(seed*3)%20+1;op=seed%2?"+":"-";
 }else if(d<=5){
-a=seed%12+2;
-b=(seed*3)%10+2;
-op=seed%2?"×":"÷";
+a=seed%12+2;b=(seed*3)%10+2;op=seed%2?"×":"÷";
 if(op==="÷"){answer=a;a=a*b;}
 }else{
-a=seed%50+10;
-b=(seed*7)%30+2;
-op=seed%2?"+":"×";
+a=seed%50+10;b=(seed*7)%30+2;op=seed%2?"+":"×";
 }
-
+if(op==="-"&&b>a)[a,b]=[b,a];
 if(answer===undefined){
 if(op==="+")answer=a+b;
-if(op==="-"){
-if(b>a)[a,b]=[b,a];
-answer=a-b;
-}
+if(op==="-")answer=a-b;
 if(op==="×")answer=a*b;
 }
-
-const question=op==="÷"?
-(a+" ÷ "+b+" = ?"):(a+" "+op+" "+b+" = ?");
-
+const question=op==="÷"?(a+" ÷ "+b+" = ?"):(a+" "+op+" "+b+" = ?");
 return {q:question,answer:String(answer),type:"number"};
 }
 
@@ -612,10 +557,8 @@ const words=[
 function makeWord(seed){
 let pool=words.filter(w=>w.length<=Math.min(12,3+difficulty()));
 if(!pool.length)pool=words;
-
 const word=pool[seed%pool.length];
 let scrambled=word.split("");
-
 if(scrambled.length>1){
 for(let i=0;i<scrambled.length*2;i++){
 const a=Math.floor(Math.random()*scrambled.length);
@@ -623,32 +566,24 @@ const b=Math.floor(Math.random()*scrambled.length);
 [scrambled[a],scrambled[b]]=[scrambled[b],scrambled[a]];
 }
 }
-
 if(scrambled.join("")===word&&scrambled.length>1)
 scrambled.push(scrambled.shift());
-
 return {
 q:"Unscramble the letters!",
 hint:"Hint: "+word.length+" letters",
 scrambled:scrambled.join(" "),
-answer:word,
-type:"word"
+answer:word,type:"word"
 };
 }
 
 function showQuestion(){
 answered=false;
 const q=questions[questionIndex];
-
 document.getElementById("questionCount").textContent=
 "Question "+(questionIndex+1)+" / 5";
-
-document.getElementById("playProgress").style.width=
-(questionIndex/5*100)+"%";
-
+document.getElementById("playProgress").style.width=(questionIndex/5*100)+"%";
 document.getElementById("feedback").textContent="";
 document.getElementById("nextBtn").classList.add("hidden");
-
 const area=document.getElementById("gameArea");
 
 if(q.type==="word"){
@@ -657,17 +592,14 @@ area.innerHTML=`
 <div class="sub">${q.hint}</div>
 <div class="big">${q.scrambled}</div>
 <p>Type the correct word</p>
-<input class="word-input" id="wordAnswer"
-autocomplete="off" placeholder="Your answer">
+<input class="word-input" id="wordAnswer" autocomplete="off" placeholder="Your answer">
 </div>
 <div class="center">
 <button class="primary" onclick="checkWord()">Check Answer</button>
 </div>`;
-
 document.getElementById("wordAnswer").addEventListener("keydown",e=>{
 if(e.key==="Enter")checkWord();
 });
-
 }else if(q.type==="number"){
 const opts=makeOptions(q.answer);
 area.innerHTML=`
@@ -678,7 +610,6 @@ area.innerHTML=`
 <div class="answers">
 ${opts.map(o=>`<button class="answer" onclick="checkAnswer(this,'${safe(o)}','${safe(q.answer)}')">${o}</button>`).join("")}
 </div>`;
-
 }else{
 area.innerHTML=`
 <div class="question">
@@ -698,36 +629,29 @@ return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
 function makeOptions(answer){
 let correct=Number(answer);
 let set=new Set([String(correct)]);
-
 while(set.size<4){
 let n=correct+(Math.floor(Math.random()*11)-5)*(difficulty()+1);
 if(n<0)n=Math.abs(n)+1;
 set.add(String(n));
 }
-
 return [...set].sort(()=>Math.random()-.5);
 }
 
 function checkAnswer(btn,value,correct){
 if(answered)return;
 answered=true;
-
 const buttons=document.querySelectorAll(".answer");
-
 buttons.forEach(b=>{
 b.disabled=true;
 if(b.textContent===correct)b.classList.add("correct");
 });
-
 if(value===correct){
 score++;
 document.getElementById("feedback").textContent="🌟 Brilliant! Correct answer!";
 }else{
 btn.classList.add("wrong");
-document.getElementById("feedback").textContent=
-"💛 Good try! Correct answer: "+correct;
+document.getElementById("feedback").textContent="💛 Good try! Correct answer: "+correct;
 }
-
 document.getElementById("nextBtn").classList.remove("hidden");
 document.getElementById("nextBtn").textContent=
 questionIndex===4?"Finish Level 🏆":"Next Question ➜";
@@ -735,9 +659,7 @@ questionIndex===4?"Finish Level 🏆":"Next Question ➜";
 
 function checkWord(){
 if(answered)return;
-
 const val=document.getElementById("wordAnswer").value.trim().toUpperCase();
-
 if(val===questions[questionIndex].answer){
 score++;
 answered=true;
@@ -746,7 +668,6 @@ document.getElementById("feedback").textContent="🌟 Amazing spelling!";
 document.getElementById("feedback").textContent="💛 Try again! Check the letters.";
 return;
 }
-
 document.getElementById("nextBtn").classList.remove("hidden");
 document.getElementById("nextBtn").textContent=
 questionIndex===4?"Finish Level 🏆":"Next Question ➜";
@@ -762,33 +683,28 @@ showQuestion();
 function finishLevel(){
 const passed=score>=3;
 const p=getProgress(selectedGame);
-
 if(passed){
-const firstCompletion=!p.completed.includes(currentLevel);
-
-if(firstCompletion){
+const alreadyCompleted=p.completed.includes(currentLevel);
+if(!alreadyCompleted){
 p.completed.push(currentLevel);
 const earned=score>=5?3:score>=4?2:1;
 p.stars=(p.stars||0)+earned;
 }else{
 var earned=0;
 }
-
 p.unlocked=Math.max(p.unlocked,Math.min(100,currentLevel+1));
 saveProgress(p);
-
 document.getElementById("gameArea").innerHTML=`
 <div class="result center">
 <div class="result-emoji">${currentLevel===100?"👑":"🏆"}</div>
 <h2>${currentLevel===100?"YOU ARE A LEGEND!":"Level Completed!"}</h2>
 <p>You scored ${score} out of 5</p>
-<p>${firstCompletion?"⭐ "+earned+" stars earned!":"⭐ This level was already completed. No extra stars."}</p>
+<p>${earned?("⭐ "+earned+" stars earned!"):"⭐ Level already completed!"}</p>
 <p>${currentLevel===100?"You conquered all 100 levels!":"Your next level is unlocked!"}</p>
 <button class="primary" onclick="startLevel(${Math.min(100,currentLevel+1)})">
 ${currentLevel===100?"Play Again":"Next Level ➜"}
 </button>
 </div>`;
-
 }else{
 document.getElementById("gameArea").innerHTML=`
 <div class="result center">
@@ -798,51 +714,35 @@ document.getElementById("gameArea").innerHTML=`
 <button class="primary" onclick="startLevel(${currentLevel})">Try Again 🔄</button>
 </div>`;
 }
-
 document.getElementById("questionCount").textContent="Level "+currentLevel;
 document.getElementById("playProgress").style.width="100%";
 document.getElementById("feedback").textContent="";
 document.getElementById("nextBtn").classList.add("hidden");
-
 renderLevels();
 }
 
 function setupMemory(){
-memoryFirst=null;
-memoryLock=false;
-memoryMatched=0;
-
+memoryFirst=null;memoryLock=false;memoryMatched=0;
 const emojis=["🐱","🐶","🦊","🐼"];
 const cards=[...emojis,...emojis].sort(()=>Math.random()-.5);
-
 document.getElementById("questionCount").textContent="Find all matching pairs!";
 document.getElementById("playProgress").style.width="0%";
 document.getElementById("feedback").textContent="Find the matching pictures!";
 document.getElementById("nextBtn").classList.add("hidden");
-
 document.getElementById("gameArea").innerHTML=
 `<div class="memory-grid">
 ${cards.map((e,i)=>`
-<button class="memory-card" data-index="${i}"
-data-emoji="${e}" onclick="flipMemory(this)">❔</button>
+<button class="memory-card" data-index="${i}" data-emoji="${e}" onclick="flipMemory(this)">❔</button>
 `).join("")}
 </div>
-<p class="center" style="font-weight:900">
-Matches: <span id="matchCount">0</span> / 4
-</p>`;
+<p class="center" style="font-weight:900">Matches: <span id="matchCount">0</span> / 4</p>`;
 }
 
 function flipMemory(card){
 if(memoryLock||card.classList.contains("matched")||card.classList.contains("open"))return;
-
 card.textContent=card.dataset.emoji;
 card.classList.add("open");
-
-if(!memoryFirst){
-memoryFirst=card;
-return;
-}
-
+if(!memoryFirst){memoryFirst=card;return;}
 if(memoryFirst.dataset.emoji===card.dataset.emoji){
 memoryFirst.classList.add("matched");
 card.classList.add("matched");
@@ -850,29 +750,21 @@ memoryFirst.classList.remove("open");
 card.classList.remove("open");
 memoryFirst=null;
 memoryMatched++;
-
 document.getElementById("matchCount").textContent=memoryMatched;
 document.getElementById("playProgress").style.width=(memoryMatched/4*100)+"%";
-
 if(memoryMatched===4){
 score=5;
 document.getElementById("feedback").textContent="🌟 Perfect memory!";
 document.getElementById("gameArea").innerHTML+=
-`<div class="center">
-<button class="primary" onclick="finishLevel()">Complete Level 🏆</button>
-</div>`;
+`<div class="center"><button class="primary" onclick="finishLevel()">Complete Level 🏆</button></div>`;
 }
-
 }else{
 memoryLock=true;
 const first=memoryFirst;
 memoryFirst=null;
-
 setTimeout(()=>{
-first.textContent="❔";
-card.textContent="❔";
-first.classList.remove("open");
-card.classList.remove("open");
+first.textContent="❔";card.textContent="❔";
+first.classList.remove("open");card.classList.remove("open");
 memoryLock=false;
 },700);
 }
@@ -880,28 +772,35 @@ memoryLock=false;
 
 function toggleLanguage(){
 lang=lang==="en"?"hi":"en";
-
-document.getElementById("languageBtn").textContent=
-lang==="en"?"हिंदी":"English";
-
+document.getElementById("languageBtn").textContent=lang==="en"?"हिंदी":"English";
 document.getElementById("heroTitle").textContent=
 lang==="en"?"Welcome to Gaming Zone!":"गेमिंग ज़ोन में आपका स्वागत है!";
-
 document.getElementById("heroSubtitle").textContent=
 lang==="en"?"A magical world of learning, fun and adventure!":"सीखने, खेलने और रोमांच की जादुई दुनिया!";
-
-document.getElementById("classLabel").textContent=
-lang==="en"?"My Class:":"मेरी कक्षा:";
-
-document.getElementById("starsLabel").textContent=
-lang==="en"?"Stars earned":"अर्जित सितारे";
-
+document.getElementById("classLabel").textContent=lang==="en"?"My Class:":"मेरी कक्षा:";
+document.getElementById("starsLabel").textContent=lang==="en"?"Stars earned":"अर्जित सितारे";
 document.getElementById("chooseTitle").textContent=
 lang==="en"?"🎮 Choose your adventure!":"🎮 अपना गेम चुनें!";
 }
 
 function showHome(){
-window.location.href="index.html";
+if(document.getElementById("studentApp").classList.contains("hidden"))return;
+document.getElementById("playPanel").classList.remove("show");
+document.getElementById("levelPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function showStudentApp(){
+document.getElementById("loginPanel").classList.add("hidden");
+document.getElementById("studentApp").classList.remove("hidden");
+updateDashboard();
+}
+
+function hideStudentApp(){
+document.getElementById("studentApp").classList.add("hidden");
+document.getElementById("loginPanel").classList.remove("hidden");
+document.getElementById("playPanel").classList.remove("show");
+document.getElementById("levelGrid").innerHTML="";
+selectedGame="";
 }
 </script>
 
@@ -949,8 +848,8 @@ function cloudStatus(message){
 document.getElementById("loginStatus").textContent=message;
 }
 
-function localKey(className,game){
-return "aks_game_v3_"+currentStudent.uid+"_"+
+function localKey(uid,className,game){
+return "aks_game_v3_"+uid+"_"+
 encodeURIComponent(className)+"_"+game;
 }
 
@@ -960,39 +859,28 @@ const snapshot=await getDocs(ref);
 
 snapshot.forEach(item=>{
 const parts=item.id.split("__");
-
 if(parts.length!==2)return;
 
 let className;
-try{
-className=decodeURIComponent(parts[0]);
-}catch(e){
-return;
-}
+try{className=decodeURIComponent(parts[0]);}
+catch(e){return;}
 
 const game=parts[1];
-
 if(!["quiz","memory","word","math"].includes(game))return;
 
 const data=item.data();
-
-const progress={
+const clean={
 unlocked:Math.max(1,Math.min(100,Number(data.unlocked)||1)),
 completed:Array.isArray(data.completed)
-? [...new Set(data.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100))]
-:[],
+?data.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100):[],
 stars:Math.max(0,Number(data.stars)||0)
 };
 
-localStorage.setItem(
-localKey(className,game),
-JSON.stringify(progress)
-);
+localStorage.setItem(localKey(user.uid,className,game),JSON.stringify(clean));
 });
 }
 
 window.saveCloudProgress=function(className,game,progress){
-
 if(!currentStudent)return Promise.resolve();
 
 const user=currentStudent;
@@ -1001,52 +889,56 @@ const documentId=encodeURIComponent(className)+"__"+game;
 const safeProgress={
 unlocked:Math.max(1,Math.min(100,Number(progress.unlocked)||1)),
 completed:Array.isArray(progress.completed)
-? [...new Set(progress.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100))]
-:[],
+?progress.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=100):[],
 stars:Math.max(0,Number(progress.stars)||0)
 };
 
 savingQueue=savingQueue.then(async()=>{
 if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
-
 await setDoc(
 doc(db,"users",user.uid,"gameProgress",documentId),
 safeProgress
 );
 }).catch(error=>{
 console.error("Cloud save error:",error);
-cloudStatus("Cloud save failed. Check your internet or Firebase rules.");
+cloudStatus("Cloud save failed. Check your internet connection.");
 });
 
 return savingQueue;
 };
 
 window.studentLogin=async function(){
-
-const studentId=document.getElementById("loginStudentId").value.trim();
+const studentId=document.getElementById("loginEmail").value.trim();
 const password=document.getElementById("loginPassword").value;
 const loginBtn=document.getElementById("loginBtn");
 
 if(!studentId||!password){
-cloudStatus("Please enter your Student ID and password.");
+cloudStatus("Please enter Student ID and password.");
 return;
 }
 
-if(!/^[a-zA-Z0-9._-]+$/.test(studentId)){
-cloudStatus("Please enter a valid Student ID.");
-return;
-}
-
-const email=studentId.toLowerCase()+"@aksvm-school-portal.firebaseapp.com";
+const email=studentId.toLowerCase()+
+"@aksvm-school-portal.firebaseapp.com";
 
 loginBtn.disabled=true;
 cloudStatus("Logging in...");
 
 try{
 await signInWithEmailAndPassword(auth,email,password);
+document.getElementById("loginPassword").value="";
 }catch(error){
-console.error("Login error:",error);
-cloudStatus("Login failed. Check your Student ID and password.");
+console.error("Firebase login error:",error.code,error.message);
+
+const messages={
+"auth/invalid-credential":"Incorrect Student ID or password.",
+"auth/user-not-found":"Student account not found. Ask the school admin.",
+"auth/wrong-password":"Incorrect password. Please try again.",
+"auth/too-many-requests":"Too many attempts. Please wait and try again.",
+"auth/network-request-failed":"Internet connection problem.",
+"auth/invalid-email":"Student ID format problem."
+};
+
+cloudStatus(messages[error.code]||("Login error: "+error.code));
 }finally{
 loginBtn.disabled=false;
 }
@@ -1062,55 +954,31 @@ cloudStatus("Logout failed. Please try again.");
 };
 
 onAuthStateChanged(auth,async user=>{
-
 currentStudent=user;
 window.currentStudentUid=user?user.uid:null;
 
-const loginPanel=document.getElementById("loginPanel");
-const studentApp=document.getElementById("studentApp");
-const loginLogoutBtn=document.getElementById("loginLogoutBtn");
-
-studentApp.classList.add("hidden");
-loginPanel.classList.remove("hidden");
-
 if(user){
-
 cloudStatus("Loading your saved progress...");
-loginLogoutBtn.classList.remove("hidden");
-
 try{
 await loadCloudProgress(user);
-
-if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
-
-cloudStatus("☁️ Login successful! Your progress is synced.");
-
-loginPanel.classList.add("hidden");
-studentApp.classList.remove("hidden");
-
-updateDashboard();
-
+if(auth.currentUser&&auth.currentUser.uid===user.uid){
+cloudStatus("☁️ Login successful! Your progress is ready.");
+showStudentApp();
 if(selectedGame)renderLevels();
-
+}
 }catch(error){
 console.error("Cloud load error:",error);
-cloudStatus("Could not load cloud progress. Please check your internet and Firebase rules.");
+if(auth.currentUser&&auth.currentUser.uid===user.uid){
+cloudStatus("Login successful, but cloud loading failed. Check Firestore rules and internet.");
+showStudentApp();
 }
-
+}
 }else{
-
-loginLogoutBtn.classList.add("hidden");
-cloudStatus("Logged out. Please login to access the Gaming Zone.");
-
-selectedGame="";
-document.getElementById("levelGrid").innerHTML="";
-document.getElementById("playPanel").classList.remove("show");
-document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));
+hideStudentApp();
+cloudStatus("Please enter your Student ID and password.");
 }
-
 });
 
 </script>
-
 </body>
 </html>
