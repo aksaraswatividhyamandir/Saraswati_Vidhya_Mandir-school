@@ -3,13 +3,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AKSVM | Gaming Zone</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
-:root{--pink:#ffd6e7;--purple:#e6dcff;--blue:#d8efff;--yellow:#fff0b8;--green:#d9f8df;--ink:#51456e;--white:#fff;--shadow:0 8px 22px #79639b20}
+:root{--pink:#ffd6e7;--purple:#e6dcff;--blue:#d8efff;--yellow:#fff0b8;--green:#d9f8df;--ink:#51456e;--shadow:0 8px 22px #79639b20}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Nunito',sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff1f7,#f0eaff,#eaf8ff);min-height:100vh}
+body{margin:0;font-family:Nunito,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff1f7,#f0eaff,#eaf8ff);min-height:100vh}
 button,select,input{font:inherit}button{cursor:pointer;border:0}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5%;background:#ffffffd9;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);box-shadow:0 3px 15px #79639b12}
 .brand{display:flex;align-items:center;gap:10px;font-weight:1000}
@@ -19,9 +19,7 @@ button,select,input{font:inherit}button{cursor:pointer;border:0}
 .top-actions{display:flex;gap:8px;align-items:center}
 .pill{padding:9px 13px;border-radius:30px;background:#f3edff;color:#75639b;font-weight:900}
 main{max-width:1100px;margin:auto;padding:24px 16px 60px}
-.hero{position:relative;overflow:hidden;text-align:center;padding:35px 18px 32px;border-radius:30px;background:linear-gradient(120deg,#ffdce9,#e6ddff 55%,#d9f1ff);box-shadow:var(--shadow)}
-.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff55;width:130px;height:130px}
-.hero:before{top:-55px;left:-25px}.hero:after{bottom:-75px;right:-25px;width:190px;height:190px}
+.hero{text-align:center;padding:35px 18px 32px;border-radius:30px;background:linear-gradient(120deg,#ffdce9,#e6ddff 55%,#d9f1ff);box-shadow:var(--shadow)}
 .hero h1{font:800 clamp(30px,6vw,48px) 'Baloo 2';margin:0 0 4px;color:#715a9f}
 .hero p{margin:0;font-weight:800;color:#806e9f}
 .hero-emoji{font-size:36px;margin-bottom:4px}
@@ -31,15 +29,14 @@ select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
 .section-title{font:800 25px 'Baloo 2';margin:26px 0 13px}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .game-card{text-align:left;border-radius:25px;padding:18px;min-height:170px;box-shadow:var(--shadow);border:3px solid transparent;transition:.2s;position:relative;overflow:hidden;color:var(--ink)}
-.game-card:hover{transform:translateY(-4px)}.game-card.selected{border-color:#9b7be0;transform:translateY(-3px)}
+.game-card.selected{border-color:#9b7be0;transform:translateY(-3px)}
 .game-card .emoji{font-size:42px}.game-card h3{font:800 22px 'Baloo 2';margin:4px 0 0}
 .game-card p{font-size:13px;font-weight:800;margin:2px 0 12px}
 .game-card .progress-mini{font-size:12px;font-weight:1000}
 .pink{background:#ffe0ec}.purple{background:#e8dfff}.blue{background:#dcefff}.yellow{background:#fff1c9}
-.game-card:after{content:"✦";position:absolute;right:16px;top:10px;font-size:25px;color:#ffffffb0}
 .level-panel{margin-top:25px;background:#ffffffd9;padding:20px;border-radius:26px;box-shadow:var(--shadow)}
 .level-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.level-heading h2{font:800 25px 'Baloo 2';margin:0}.level-heading p{font-size:13px;font-weight:800;margin:3px 0}
+.level-heading h2{font:800 25px 'Baloo 2';margin:0}.level-heading p{font-size:13px;font-weight:800;margin:5px 0}
 .level-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:18px}
 .level{aspect-ratio:1;border-radius:13px;background:#eee9f7;color:#9a8bb2;font-weight:1000;font-size:13px;box-shadow:inset 0 -3px #dcd4e9}
 .level.unlocked{background:#fff0b9;color:#84611b;box-shadow:inset 0 -3px #e8d48c}
@@ -63,7 +60,6 @@ select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
 .question .sub{font-weight:800;color:#9786b3}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .answer{background:#f0eaff;border:2px solid transparent;border-radius:16px;padding:14px 10px;font-weight:1000;color:#665487;min-height:52px}
-.answer:hover{border-color:#b9a2ed}
 .answer.correct{background:#d9f8df;border-color:#7dc68d;color:#347747}
 .answer.wrong{background:#ffe0e7;border-color:#ef9caf;color:#a94e66}
 .feedback{text-align:center;font-weight:1000;min-height:26px;margin:12px 0}
@@ -76,17 +72,18 @@ select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
 .word-input{width:100%;max-width:340px;padding:14px;border-radius:14px;border:2px solid #e4d8fa;font-size:18px;text-align:center;font-weight:1000;color:#705a99;outline:0}
 .result-emoji{font-size:58px}.result h2{font:800 30px 'Baloo 2';margin:4px}.result p{font-weight:800}
 .footer{text-align:center;margin-top:35px;font-size:12px;font-weight:800;color:#9b8bb4}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#655184;color:white;padding:12px 20px;border-radius:30px;font-weight:900;display:none;z-index:20}
-.puzzle-grid{display:grid;gap:7px;max-width:390px;margin:18px auto}
-.puzzle-tile{aspect-ratio:1;border-radius:12px;background:#e8ddff;color:#665487;font-size:clamp(16px,4vw,25px);font-weight:1000;box-shadow:inset 0 -4px #d0c0f0}
+.puzzle-grid{display:grid;gap:6px;max-width:430px;margin:18px auto}
+.puzzle-tile{aspect-ratio:1;border-radius:10px;background:#e8ddff;color:#665487;font-size:clamp(13px,4vw,25px);font-weight:1000;box-shadow:inset 0 -4px #d0c0f0}
 .puzzle-tile.blank{background:#f8f4ff;box-shadow:none}
-.runner-stage{max-width:440px;margin:15px auto;background:linear-gradient(#d9f1ff,#f7eaff);border-radius:22px;padding:16px;text-align:center}
-.runner-track{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:230px;position:relative;overflow:hidden;border-radius:15px;background:repeating-linear-gradient(90deg,#ffffff55 0 32%,#c9b6ff22 32% 34%)}
-.runner-lane{position:relative;border-left:1px dashed #ffffffaa;border-right:1px dashed #ffffffaa}
-.runner-player{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:35px;z-index:2}
-.runner-object{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:29px}
-.runner-controls{display:flex;justify-content:center;gap:12px;margin-top:13px;flex-wrap:wrap}
-.runner-controls button{min-width:65px;padding:12px 17px;border-radius:15px;background:white;color:#705a99;font-size:20px;font-weight:1000;box-shadow:var(--shadow)}
+.puzzle-options{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.puzzle-options button{padding:10px 15px;border-radius:14px;background:#f0eaff;color:#705a99;font-weight:1000}
+.puzzle-options button.active{background:#a98be8;color:white}
+.runner-stage{max-width:460px;margin:15px auto;padding:14px;border-radius:24px;background:linear-gradient(180deg,#b9e6ff,#e8dfff);text-align:center;box-shadow:0 8px 24px #79639b25}
+.runner-canvas{display:block;width:100%;max-width:430px;height:auto;margin:auto;border-radius:18px;background:#bdeaff;touch-action:none;box-shadow:0 5px 15px #51456e25}
+.runner-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:13px}
+.runner-controls button{padding:13px 4px;border-radius:15px;background:white;color:#705a99;font-size:17px;font-weight:1000;box-shadow:var(--shadow);touch-action:manipulation}
+.runner-hud{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;font-weight:1000;margin-bottom:12px}
+.runner-hud span{background:#ffffffc9;padding:7px 11px;border-radius:20px}
 @media(max-width:520px){
 .games{gap:10px}.game-card{padding:13px;min-height:155px}.game-card h3{font-size:19px}
 .level-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.level{font-size:12px}
@@ -102,6 +99,7 @@ select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
   <button class="pill" onclick="showHome()">🏠 Home</button>
  </div>
 </header>
+
 <main>
 <section class="hero">
  <div class="hero-emoji">🌈 ☁️ ⭐</div>
@@ -128,7 +126,7 @@ select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
  <button class="game-card blue" onclick="selectGame('word')" id="card-word"><div class="emoji">🔤</div><h3>Word Master</h3><p>Discover words and letters!</p><div class="progress-mini" id="mini-word">0 levels completed</div></button>
  <button class="game-card yellow" onclick="selectGame('math')" id="card-math"><div class="emoji">🔢</div><h3>Maths Challenge</h3><p>Make numbers your superpower!</p><div class="progress-mini" id="mini-math">0 levels completed</div></button>
  <button class="game-card pink" onclick="selectGame('runner')" id="card-runner"><div class="emoji">🏃</div><h3>Endless Runner</h3><p>Run, dodge and collect coins!</p><div class="progress-mini" id="mini-runner">0 levels completed</div></button>
- <button class="game-card purple" onclick="selectGame('numpuz')" id="card-numpuz"><div class="emoji">🧩</div><h3>NumPuz</h3><p>Arrange numbers in the right order!</p><div class="progress-mini" id="mini-numpuz">0 levels completed</div></button>
+ <button class="game-card purple" onclick="selectGame('numpuz')" id="card-numpuz"><div class="emoji">🧩</div><h3>NumPuz</h3><p>Choose your puzzle size and solve!</p><div class="progress-mini" id="mini-numpuz">0 levels completed</div></button>
 </section>
 
 <section class="level-panel" id="levelPanel">
@@ -156,39 +154,65 @@ select{border:0;background:transparent;color:#705a99;font-weight:900;outline:0}
 </section>
 <div class="footer">A. KUMAR SARASWATI VIDHYA MANDIR<br>ONE VISION • ONE TEAM • ONE FAMILY ❤️</div>
 </main>
-<div class="toast" id="toast"></div>
 
 <script>
 const games={
- quiz:{name:"Brain Quiz",emoji:"🧠"},memory:{name:"Memory Match",emoji:"🃏"},
- word:{name:"Word Master",emoji:"🔤"},math:{name:"Maths Challenge",emoji:"🔢"},
- runner:{name:"Endless Runner",emoji:"🏃"},numpuz:{name:"NumPuz",emoji:"🧩"}
+ quiz:{name:"Brain Quiz",emoji:"🧠"},
+ memory:{name:"Memory Match",emoji:"🃏"},
+ word:{name:"Word Master",emoji:"🔤"},
+ math:{name:"Maths Challenge",emoji:"🔢"},
+ runner:{name:"Endless Runner",emoji:"🏃"},
+ numpuz:{name:"NumPuz",emoji:"🧩"}
 };
 const allGames=Object.keys(games);
 const classes=["Nursery","LKG","UKG","Class I","Class II","Class III","Class IV","Class V","Class VI","Class VII","Class VIII"];
 let selectedGame="",currentLevel=1,questionIndex=0,score=0,questions=[],answered=false;
 let memoryFirst=null,memoryLock=false,memoryMatched=0,lang="en",pageStart=1;
-let runnerTimer=null,runnerState=null,puzzleState=null,toastTimer=null;
+let runnerFrame=null,runnerState=null,puzzleState=null,puzzleSize=3;
 
 function storageKey(game){
- return "aks_game_v4_"+encodeURIComponent(document.getElementById("classSelect").value)+"_"+game;
+ const cls=encodeURIComponent(document.getElementById("classSelect").value);
+ if(game==="numpuz")return "aks_game_v5_"+cls+"_numpuz_"+puzzleSize+"x"+puzzleSize;
+ return "aks_game_v4_"+cls+"_"+game;
 }
 function getProgress(game){
  try{
   const p=JSON.parse(localStorage.getItem(storageKey(game)))||{};
-  return {unlocked:Math.max(1,Number(p.unlocked)||1),completed:Array.isArray(p.completed)?p.completed:[],stars:Number(p.stars)||0,badges:Array.isArray(p.badges)?p.badges:[]};
+  return {
+   unlocked:Math.max(1,Number(p.unlocked)||1),
+   completed:Array.isArray(p.completed)?p.completed:[],
+   stars:Number(p.stars)||0,
+   badges:Array.isArray(p.badges)?p.badges:[]
+  };
  }catch(e){return {unlocked:1,completed:[],stars:0,badges:[]};}
 }
 function saveProgress(game,p){localStorage.setItem(storageKey(game),JSON.stringify(p));}
-function gamesList(){return allGames;}
+
 function totalStars(){
- let n=0;gamesList().forEach(g=>n+=getProgress(g).stars||0);
+ let n=0;
+ allGames.forEach(g=>{
+  if(g==="numpuz"){
+   [3,4,5,6].forEach(size=>{
+    const old=puzzleSize;
+    puzzleSize=size;n+=getProgress(g).stars||0;puzzleSize=old;
+   });
+  }else n+=getProgress(g).stars||0;
+ });
  document.getElementById("totalStars").textContent=n;
 }
 function updateDashboard(){
- gamesList().forEach(g=>{
-  const p=getProgress(g);
-  document.getElementById("mini-"+g).textContent=p.completed.length+" levels completed • "+(p.badges.length)+" badges";
+ allGames.forEach(g=>{
+  let completed=0,badges=0;
+  if(g==="numpuz"){
+   [3,4,5,6].forEach(size=>{
+    const old=puzzleSize;puzzleSize=size;
+    const p=getProgress(g);completed+=p.completed.length;badges+=p.badges.length;
+    puzzleSize=old;
+   });
+  }else{
+   const p=getProgress(g);completed=p.completed.length;badges=p.badges.length;
+  }
+  document.getElementById("mini-"+g).textContent=completed+" levels completed • "+badges+" badges";
  });
  totalStars();
 }
@@ -203,11 +227,33 @@ function changeClass(){
  updateDashboard();
 }
 function selectGame(game){
- stopRunner();selectedGame=game;pageStart=Math.floor((getProgress(game).unlocked-1)/100)*100+1;
+ stopRunner();selectedGame=game;
+ if(game==="numpuz")puzzleSize=3;
+ pageStart=Math.floor((getProgress(game).unlocked-1)/100)*100+1;
  document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));
  document.getElementById("card-"+game).classList.add("selected");
  document.getElementById("levelTitle").textContent=games[game].emoji+" "+games[game].name+" World";
- document.getElementById("levelSubtitle").textContent="Complete levels to unlock your next adventure!";
+ if(game==="numpuz"){
+  document.getElementById("levelSubtitle").innerHTML=
+   'Choose puzzle size: <div class="puzzle-options">'+
+   '<button class="active" data-size="3" onclick="changePuzzleSize(3)">3×3 Easy</button>'+
+   '<button data-size="4" onclick="changePuzzleSize(4)">4×4 Medium</button>'+
+   '<button data-size="5" onclick="changePuzzleSize(5)">5×5 Hard</button>'+
+   '<button data-size="6" onclick="changePuzzleSize(6)">6×6 Expert</button></div>'+
+   '<span id="puzzleTrackText">3×3 progress track</span>';
+ }else{
+  document.getElementById("levelSubtitle").textContent="Complete levels to unlock your next adventure!";
+ }
+ document.getElementById("playPanel").classList.remove("show");
+ renderLevels();
+}
+function changePuzzleSize(size){
+ stopRunner();
+ puzzleSize=size;pageStart=1;
+ document.querySelectorAll(".puzzle-options button").forEach(b=>{
+  b.classList.toggle("active",Number(b.dataset.size)===size);
+ });
+ document.getElementById("puzzleTrackText").textContent=size+"×"+size+" independent progress track";
  document.getElementById("playPanel").classList.remove("show");
  renderLevels();
 }
@@ -240,8 +286,7 @@ function renderLevels(){
 }
 function changePage(dir){
  if(!selectedGame)return;
- const p=getProgress(selectedGame);
- const next=pageStart+dir*100;
+ const p=getProgress(selectedGame),next=pageStart+dir*100;
  if(next<1||next>Math.floor((p.unlocked-1)/100)*100+1)return;
  pageStart=next;renderLevels();
 }
@@ -259,7 +304,7 @@ function renderBadges(){
  }
 }
 function stopRunner(){
- if(runnerTimer){clearInterval(runnerTimer);runnerTimer=null;}
+ if(runnerFrame){cancelAnimationFrame(runnerFrame);runnerFrame=null;}
  runnerState=null;
 }
 function startLevel(level){
@@ -324,7 +369,10 @@ const words=["CAT","DOG","SUN","PEN","BOOK","APPLE","MANGO","SCHOOL","FLOWER","P
 function makeWord(seed){
  let pool=words.filter(w=>w.length<=Math.min(12,3+difficulty()));if(!pool.length)pool=words;
  const word=pool[seed%pool.length],scrambled=word.split("");
- for(let i=0;i<scrambled.length*2;i++){const a=Math.floor(Math.random()*scrambled.length),b=Math.floor(Math.random()*scrambled.length);[scrambled[a],scrambled[b]]=[scrambled[b],scrambled[a]];}
+ for(let i=0;i<scrambled.length*2;i++){
+  const a=Math.floor(Math.random()*scrambled.length),b=Math.floor(Math.random()*scrambled.length);
+  [scrambled[a],scrambled[b]]=[scrambled[b],scrambled[a]];
+ }
  if(scrambled.join("")===word&&scrambled.length>1)[scrambled[0],scrambled[1]]=[scrambled[1],scrambled[0]];
  return {q:"Unscramble the letters!",hint:"Hint: "+word.length+" letters",scrambled:scrambled.join(" "),answer:word,type:"word"};
 }
@@ -332,7 +380,8 @@ function showQuestion(){
  answered=false;const q=questions[questionIndex];
  document.getElementById("questionCount").textContent="Question "+(questionIndex+1)+" / 5";
  document.getElementById("playProgress").style.width=(questionIndex/5*100)+"%";
- document.getElementById("feedback").textContent="";document.getElementById("nextBtn").classList.add("hidden");
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
  const area=document.getElementById("gameArea");
  if(q.type==="word"){
   area.innerHTML='<div class="question"><div class="sub">'+q.hint+'</div><div class="big">'+q.scrambled+'</div><p>Type the correct word</p><input class="word-input" id="wordAnswer" autocomplete="off" placeholder="Your answer"></div><div class="center"><button class="primary" onclick="checkWord()">Check Answer</button></div>';
@@ -344,12 +393,17 @@ function showQuestion(){
 }
 function makeOptions(answer){
  const correct=Number(answer),set=new Set([String(correct)]);
- while(set.size<4){let n=correct+(Math.floor(Math.random()*11)-5)*(difficulty()+1);if(n<0)n=Math.abs(n)+1;set.add(String(n));}
+ while(set.size<4){
+  let n=correct+(Math.floor(Math.random()*11)-5)*(difficulty()+1);
+  if(n<0)n=Math.abs(n)+1;set.add(String(n));
+ }
  return [...set].sort(()=>Math.random()-.5);
 }
 function checkAnswer(btn,value,correct){
  if(answered)return;answered=true;
- document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add("correct");});
+ document.querySelectorAll(".answer").forEach(b=>{
+  b.disabled=true;if(b.textContent===correct)b.classList.add("correct");
+ });
  if(value===correct){score++;document.getElementById("feedback").textContent="🌟 Brilliant! Correct answer!";}
  else{btn.classList.add("wrong");document.getElementById("feedback").textContent="💛 Good try! Correct answer: "+correct;}
  document.getElementById("nextBtn").classList.remove("hidden");
@@ -363,8 +417,10 @@ function checkWord(){
  document.getElementById("nextBtn").classList.remove("hidden");
  document.getElementById("nextBtn").textContent=questionIndex===4?"Finish Level 🏆":"Next Question ➜";
 }
-function nextQuestion(){if(!answered)return;questionIndex++;if(questionIndex>=5)finishLevel();else showQuestion();}
-
+function nextQuestion(){
+ if(!answered)return;questionIndex++;
+ if(questionIndex>=5)finishLevel();else showQuestion();
+}
 function finishLevel(){
  stopRunner();
  const passed=score>=3,p=getProgress(selectedGame);
@@ -372,7 +428,7 @@ function finishLevel(){
   const already=p.completed.includes(currentLevel);
   if(!already){
    p.completed.push(currentLevel);
-   const earned=score>=5?3:score>=4?2:1;p.stars+=earned;
+   p.stars+=score>=5?3:score>=4?2:1;
   }
   p.unlocked=Math.max(p.unlocked,currentLevel+1);
   const milestone=Math.floor(currentLevel/100)*100;
@@ -381,23 +437,28 @@ function finishLevel(){
    p.badges.push(milestone);badgeText="🏅 New badge unlocked for Level "+milestone+"!";
   }
   saveProgress(selectedGame,p);
-  document.getElementById("gameArea").innerHTML='<div class="result center"><div class="result-emoji">'+(badgeText?"🏅":"🏆")+'</div><h2>Level Completed!</h2><p>You scored '+score+' points</p><p>'+(already?"⭐ Level already completed!":"⭐ Stars added to your collection!")+'</p><p>'+badgeText+'</p><p>Your next level is unlocked!</p><button class="primary" onclick="startLevel('+ (currentLevel+1)+')">Next Level ➜</button></div>';
+  document.getElementById("gameArea").innerHTML=
+   '<div class="result center"><div class="result-emoji">'+(badgeText?"🏅":"🏆")+'</div><h2>Level Completed!</h2><p>You scored '+score+' points</p><p>'+(already?"⭐ Level already completed!":"⭐ Stars added to your collection!")+'</p><p>'+badgeText+'</p><p>Your next level is unlocked!</p><button class="primary" onclick="startLevel('+(currentLevel+1)+')">Next Level ➜</button></div>';
  }else{
-  document.getElementById("gameArea").innerHTML='<div class="result center"><div class="result-emoji">🌱</div><h2>Keep Growing!</h2><p>Get at least 3 points to complete this level.</p><button class="primary" onclick="startLevel('+currentLevel+')">Try Again 🔄</button></div>';
+  document.getElementById("gameArea").innerHTML=
+   '<div class="result center"><div class="result-emoji">🌱</div><h2>Keep Growing!</h2><p>Get at least 3 points to complete this level.</p><button class="primary" onclick="startLevel('+currentLevel+')">Try Again 🔄</button></div>';
  }
  document.getElementById("questionCount").textContent="Level "+currentLevel;
  document.getElementById("playProgress").style.width="100%";
- document.getElementById("feedback").textContent="";document.getElementById("nextBtn").classList.add("hidden");
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
  renderLevels();
 }
 
+/* MEMORY MATCH */
 function setupMemory(){
  memoryFirst=null;memoryLock=false;memoryMatched=0;
  const emojis=["🐱","🐶","🦊","🐼"],cards=[...emojis,...emojis].sort(()=>Math.random()-.5);
  document.getElementById("questionCount").textContent="Find all matching pairs!";
  document.getElementById("playProgress").style.width="0%";
  document.getElementById("feedback").textContent="Find the matching pictures!";
- document.getElementById("gameArea").innerHTML='<div class="memory-grid">'+cards.map((e,i)=>'<button class="memory-card" data-index="'+i+'" data-emoji="'+e+'" onclick="flipMemory(this)">❔</button>').join("")+'</div><p class="center" style="font-weight:900">Matches: <span id="matchCount">0</span> / 4</p>';
+ document.getElementById("gameArea").innerHTML=
+  '<div class="memory-grid">'+cards.map((e,i)=>'<button class="memory-card" data-index="'+i+'" data-emoji="'+e+'" onclick="flipMemory(this)">❔</button>').join("")+'</div><p class="center" style="font-weight:900">Matches: <span id="matchCount">0</span> / 4</p>';
 }
 function flipMemory(card){
  if(memoryLock||card.classList.contains("matched")||card.classList.contains("open"))return;
@@ -405,91 +466,225 @@ function flipMemory(card){
  if(!memoryFirst){memoryFirst=card;return;}
  if(memoryFirst.dataset.emoji===card.dataset.emoji){
   memoryFirst.classList.add("matched");card.classList.add("matched");
-  memoryFirst.classList.remove("open");card.classList.remove("open");memoryFirst=null;memoryMatched++;
+  memoryFirst.classList.remove("open");card.classList.remove("open");
+  memoryFirst=null;memoryMatched++;
   document.getElementById("matchCount").textContent=memoryMatched;
   document.getElementById("playProgress").style.width=(memoryMatched/4*100)+"%";
-  if(memoryMatched===4){score=5;document.getElementById("feedback").textContent="🌟 Perfect memory!";document.getElementById("gameArea").innerHTML+='<div class="center"><button class="primary" onclick="finishLevel()">Complete Level 🏆</button></div>';}
+  if(memoryMatched===4){
+   score=5;document.getElementById("feedback").textContent="🌟 Perfect memory!";
+   document.getElementById("gameArea").innerHTML+='<div class="center"><button class="primary" onclick="finishLevel()">Complete Level 🏆</button></div>';
+  }
  }else{
   memoryLock=true;const first=memoryFirst;memoryFirst=null;
-  setTimeout(()=>{first.textContent="❔";card.textContent="❔";first.classList.remove("open");card.classList.remove("open");memoryLock=false;},700);
+  setTimeout(()=>{
+   first.textContent="❔";card.textContent="❔";
+   first.classList.remove("open");card.classList.remove("open");memoryLock=false;
+  },700);
  }
 }
 
-/* ENDLESS RUNNER */
+/* =====================================
+   ENDLESS RUNNER
+===================================== */
 function setupRunner(){
- const duration=20;
- runnerState={lane:1,score:0,coins:0,time:duration,objects:[],tick:0,ended:false};
- document.getElementById("questionCount").textContent="20 second run";
+ stopRunner();
+ runnerState={
+  lane:1,coins:0,time:30,lives:3,objects:[],
+  elapsed:0,spawn:0,jump:0,slide:0,
+  invulnerable:0,ended:false,last:0,
+  speed:.48
+ };
+ document.getElementById("questionCount").textContent="🏃 30 Second Run";
  document.getElementById("playProgress").style.width="0%";
- document.getElementById("feedback").textContent="Dodge obstacles and collect coins!";
- document.getElementById("gameArea").innerHTML='<div class="runner-stage"><div style="font-weight:1000;margin-bottom:10px">⭐ <span id="runScore">0</span> &nbsp; 🪙 <span id="runCoins">0</span> &nbsp; ⏱️ <span id="runTime">20</span>s</div><div class="runner-track" id="runnerTrack"><div class="runner-lane" id="lane0"></div><div class="runner-lane" id="lane1"></div><div class="runner-lane" id="lane2"></div><div class="runner-player" id="runnerPlayer">🏃</div></div><div class="runner-controls"><button onclick="moveRunner(-1)">⬅️</button><button onclick="jumpRunner()">⬆️</button><button onclick="moveRunner(1)">➡️</button></div><p style="font-size:12px;font-weight:900">Use buttons or keyboard arrow keys</p></div>';
- drawRunner();
- runnerTimer=setInterval(runnerTick,500);
-}
-function drawRunner(){
- if(!runnerState)return;
- for(let i=0;i<3;i++)document.getElementById("lane"+i).innerHTML="";
- const p=document.getElementById("runnerPlayer");
- p.style.left=(runnerState.lane*100/3+50/3)+"%";
- runnerState.objects.forEach(o=>{
-  const el=document.createElement("div");el.className="runner-object";el.textContent=o.type==="coin"?"🪙":"🚧";
-  el.style.top=o.y+"%";document.getElementById("lane"+o.lane).appendChild(el);
+ document.getElementById("feedback").textContent="Swipe or use buttons to dodge!";
+ document.getElementById("gameArea").innerHTML=`
+ <div class="runner-stage">
+  <div class="runner-hud">
+   <span>⭐ <b id="runScore">0</b></span>
+   <span>🪙 <b id="runCoins">0</b></span>
+   <span>❤️ <b id="runLives">3</b></span>
+   <span>⏱️ <b id="runTime">30</b>s</span>
+  </div>
+  <canvas id="runnerCanvas" class="runner-canvas" width="450" height="600"></canvas>
+  <div class="runner-controls">
+   <button onclick="moveRunner(-1)">⬅️</button>
+   <button onclick="jumpRunner()">⬆️ Jump</button>
+   <button onclick="slideRunner()">⬇️ Slide</button>
+   <button onclick="moveRunner(1)">➡️</button>
+  </div>
+  <p style="font-size:12px;font-weight:900">Swipe left/right • Jump over barriers • Slide under signs</p>
+ </div>`;
+ const canvas=document.getElementById("runnerCanvas");
+ let pointerX=0,pointerY=0;
+ canvas.addEventListener("pointerdown",e=>{
+  pointerX=e.clientX;pointerY=e.clientY;
  });
+ canvas.addEventListener("pointerup",e=>{
+  if(!runnerState||runnerState.ended)return;
+  const dx=e.clientX-pointerX,dy=e.clientY-pointerY;
+  if(Math.abs(dx)>25&&Math.abs(dx)>Math.abs(dy))moveRunner(dx>0?1:-1);
+  else if(Math.abs(dy)>25){if(dy<0)jumpRunner();else slideRunner();}
+ });
+ drawRunnerScene();
+ runnerFrame=requestAnimationFrame(runnerLoop);
 }
 function moveRunner(dir){
  if(!runnerState||runnerState.ended)return;
- runnerState.lane=Math.max(0,Math.min(2,runnerState.lane+dir));drawRunner();
+ runnerState.lane=Math.max(0,Math.min(2,runnerState.lane+dir));
 }
 function jumpRunner(){
- if(!runnerState||runnerState.ended)return;
- runnerState.jump=true;
- const p=document.getElementById("runnerPlayer");p.textContent="🦘";
- setTimeout(()=>{if(runnerState&&!runnerState.ended){runnerState.jump=false;p.textContent="🏃";}},650);
+ if(!runnerState||runnerState.ended||runnerState.jump>0)return;
+ runnerState.jump=.85;runnerState.slide=0;
 }
-function runnerTick(){
- const s=runnerState;if(!s||s.ended)return;
- s.tick++;s.time=Math.max(0,s.time-.5);
- if(s.tick%2===0){
-  const lane=Math.floor(Math.random()*3),type=Math.random()<.45?"coin":"obstacle";
-  s.objects.push({lane,y:0,type});
- }
- s.objects.forEach(o=>o.y+=13);
- s.objects=s.objects.filter(o=>{
-  if(o.y>=78&&o.y<=100&&o.lane===s.lane){
-   if(o.type==="coin")s.coins++;
-   else if(!s.jump)s.score=Math.max(0,s.score-1);
-   else s.score++;
-   o.collected=true;
-  }
-  return o.y<100&&!o.collected;
+function slideRunner(){
+ if(!runnerState||runnerState.ended||runnerState.slide>0)return;
+ runnerState.slide=.75;runnerState.jump=0;
+}
+function drawRunnerScene(){
+ const s=runnerState,canvas=document.getElementById("runnerCanvas");
+ if(!s||!canvas)return;
+ const ctx=canvas.getContext("2d");
+ ctx.clearRect(0,0,450,600);
+
+ const sky=ctx.createLinearGradient(0,0,0,600);
+ sky.addColorStop(0,"#9edcff");sky.addColorStop(1,"#f1e8ff");
+ ctx.fillStyle=sky;ctx.fillRect(0,0,450,600);
+
+ ctx.fillStyle="#ffffffaa";
+ [[65,65],[350,100],[260,45]].forEach(([x,y])=>{
+  ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);
+  ctx.arc(x+22,y+5,17,0,Math.PI*2);
+  ctx.arc(x-19,y+7,15,0,Math.PI*2);ctx.fill();
  });
- s.score+=1;
- document.getElementById("runScore").textContent=s.score;
- document.getElementById("runCoins").textContent=s.coins;
- document.getElementById("runTime").textContent=Math.ceil(s.time);
- document.getElementById("playProgress").style.width=((20-s.time)/20*100)+"%";
- drawRunner();
- if(s.time<=0){
-  s.ended=true;stopRunner();score=Math.min(5,Math.floor((s.score+s.coins*2)/Math.max(10,10+Math.floor(currentLevel/5))));
-  score=Math.max(3,score);
-  document.getElementById("feedback").textContent="Run complete! Coins collected: "+s.coins;
-  finishLevel();
+
+ // Distant scenery
+ ctx.fillStyle="#91cda5";
+ ctx.fillRect(0,180,450,420);
+ ctx.fillStyle="#77718d";
+ ctx.beginPath();ctx.moveTo(190,110);ctx.lineTo(260,110);
+ ctx.lineTo(445,600);ctx.lineTo(5,600);ctx.closePath();ctx.fill();
+
+ ctx.strokeStyle="#ffffff";ctx.lineWidth=7;
+ ctx.beginPath();ctx.moveTo(190,110);ctx.lineTo(5,600);
+ ctx.moveTo(260,110);ctx.lineTo(445,600);ctx.stroke();
+
+ for(let lane=1;lane<=2;lane++){
+  ctx.strokeStyle="#ffffffaa";ctx.lineWidth=4;ctx.setLineDash([18,16]);
+  ctx.beginPath();ctx.moveTo(190+lane*23.3,110);
+  ctx.lineTo(5+lane*146.7,600);ctx.stroke();ctx.setLineDash([]);
  }
+
+ // Track motion
+ ctx.strokeStyle="#ffffff35";ctx.lineWidth=3;
+ for(let i=0;i<8;i++){
+  const y=120+((i*85+s.elapsed*100)%480),z=(y-110)/490;
+  ctx.beginPath();ctx.moveTo(190-z*185,y);ctx.lineTo(260+z*185,y);ctx.stroke();
+ }
+
+ // Objects
+ s.objects.slice().sort((a,b)=>a.z-b.z).forEach(o=>{
+  const z=o.z,x=225+(o.lane-1)*(20+z*125);
+  const y=120+z*405,size=12+z*34;
+  ctx.textAlign="center";
+  if(o.type==="coin"){
+   ctx.font=(size*1.5)+"px Arial";ctx.fillText("🪙",x,y);
+  }else if(o.type==="barrier"){
+   ctx.fillStyle="#e85e6c";
+   ctx.beginPath();ctx.roundRect(x-size,y-size,size*2,size*1.5,7);ctx.fill();
+   ctx.font=(size*.85)+"px Arial";ctx.fillText("🚧",x,y);
+  }else{
+   ctx.fillStyle="#f4c65b";
+   ctx.beginPath();ctx.roundRect(x-size*1.5,y-size*.5,size*3,size,8);ctx.fill();
+   ctx.fillStyle="#665487";ctx.font="bold "+(size*.55)+"px Arial";
+   ctx.fillText("SLIDE",x,y+4);
+  }
+ });
+
+ const px=225+(s.lane-1)*125;
+ let py=510;
+ if(s.jump>0)py-=75*Math.sin((1-s.jump/.85)*Math.PI);
+ if(s.slide>0)py+=15;
+
+ if(s.invulnerable>0&&Math.floor(s.elapsed*12)%2===0)ctx.globalAlpha=.4;
+ ctx.textAlign="center";ctx.font="58px Arial";
+ ctx.fillText(s.slide>0?"🏃":"🏃",px,py);
+ ctx.globalAlpha=1;
+ ctx.fillStyle="#ffffff";ctx.font="bold 14px Nunito";
+ ctx.fillText("AKSVM RUNNER",225,30);
+}
+function runnerLoop(timestamp){
+ const s=runnerState;
+ if(!s||s.ended)return;
+ if(!s.last)s.last=timestamp;
+ const dt=Math.min((timestamp-s.last)/1000,.05);
+ s.last=timestamp;
+ s.elapsed+=dt;s.time=Math.max(0,30-s.elapsed);
+ s.speed=.48+Math.min(.55,(currentLevel-1)*.008);
+ s.jump=Math.max(0,s.jump-dt);
+ s.slide=Math.max(0,s.slide-dt);
+ s.invulnerable=Math.max(0,s.invulnerable-dt);
+ s.spawn+=dt;
+
+ if(s.spawn>.88){
+  s.spawn=0;
+  const lane=Math.floor(Math.random()*3),r=Math.random();
+  const type=r<.35?"coin":r<.68?"barrier":"overhead";
+  s.objects.push({lane,z:0,type,checked:false});
+ }
+
+ s.objects.forEach(o=>{
+  o.z+=s.speed*dt;
+  if(o.z>=.88&&!o.checked){
+   o.checked=true;
+   if(o.lane===s.lane){
+    if(o.type==="coin")s.coins++;
+    else if(s.invulnerable<=0){
+     const safe=o.type==="barrier"?s.jump>0:s.slide>0;
+     if(!safe){s.lives--;s.invulnerable=1.2;}
+    }
+   }
+  }
+ });
+ s.objects=s.objects.filter(o=>o.z<1.08);
+
+ document.getElementById("runScore").textContent=Math.floor(s.elapsed*10+s.coins*10);
+ document.getElementById("runCoins").textContent=s.coins;
+ document.getElementById("runLives").textContent="❤️".repeat(s.lives);
+ document.getElementById("runTime").textContent=Math.ceil(s.time);
+ document.getElementById("playProgress").style.width=((30-s.time)/30*100)+"%";
+ drawRunnerScene();
+
+ if(s.lives<=0){endRunner(false);return;}
+ if(s.time<=0){endRunner(true);return;}
+ runnerFrame=requestAnimationFrame(runnerLoop);
+}
+function endRunner(won){
+ const s=runnerState;
+ if(!s||s.ended)return;
+ s.ended=true;
+ score=won?Math.min(5,3+Math.floor(s.coins/5)):0;
+ document.getElementById("feedback").textContent=won?"🏆 Run completed!":"💥 Game Over!";
+ finishLevel();
 }
 document.addEventListener("keydown",e=>{
  if(selectedGame!=="runner"||!runnerState||runnerState.ended)return;
+ if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
  if(e.key==="ArrowLeft")moveRunner(-1);
  if(e.key==="ArrowRight")moveRunner(1);
  if(e.key==="ArrowUp"||e.key===" ")jumpRunner();
+ if(e.key==="ArrowDown")slideRunner();
 });
 
-/* NUMPUZ */
+/* =====================================
+   NUMPUZ - FOUR INDEPENDENT SIZES
+===================================== */
 function setupNumPuz(){
- const size=currentLevel<20?3:currentLevel<80?4:5;
- const total=size*size;
+ const size=puzzleSize,total=size*size;
  const arr=Array.from({length:total},(_,i)=>(i+1)%total);
  let blank=total-1,previous=-1;
- for(let i=0;i<Math.max(80,currentLevel*2);i++){
+
+ // Shuffle by legal moves, so puzzle is always solvable
+ for(let i=0;i<Math.max(100,currentLevel*3);i++){
   const candidates=[];
   if(blank%size>0)candidates.push(blank-1);
   if(blank%size<size-1)candidates.push(blank+1);
@@ -500,7 +695,7 @@ function setupNumPuz(){
   [arr[blank],arr[pick]]=[arr[pick],arr[blank]];
   previous=blank;blank=pick;
  }
- puzzleState={size,arr,blank,moves:0};
+ puzzleState={size,arr,blank,moves:0,started:Date.now()};
  document.getElementById("questionCount").textContent=size+" × "+size+" Puzzle";
  document.getElementById("feedback").textContent="Arrange the numbers in order!";
  document.getElementById("playProgress").style.width="0%";
@@ -508,20 +703,39 @@ function setupNumPuz(){
 }
 function drawPuzzle(){
  const s=puzzleState;if(!s)return;
- const area=document.getElementById("gameArea");
- area.innerHTML='<p class="center" style="font-weight:900">Moves: '+s.moves+'</p><div class="puzzle-grid" style="grid-template-columns:repeat('+s.size+',1fr)">'+s.arr.map((n,i)=>'<button class="puzzle-tile '+(n===0?"blank":"")+'" onclick="movePuzzle('+i+')">'+(n===0?"":n)+'</button>').join("")+'</div><p class="center" style="font-size:12px;font-weight:800">Tap a tile next to the empty space to move it.</p>';
+ const elapsed=Math.floor((Date.now()-s.started)/1000);
+ document.getElementById("gameArea").innerHTML=
+ '<p class="center" style="font-weight:900">📐 '+s.size+'×'+s.size+
+ ' &nbsp; | &nbsp; Moves: '+s.moves+
+ ' &nbsp; | &nbsp; ⏱️ '+elapsed+'s</p>'+
+ '<div class="puzzle-grid" style="grid-template-columns:repeat('+s.size+',1fr)">'+
+ s.arr.map((n,i)=>'<button class="puzzle-tile '+(n===0?"blank":"")+
+ '" onclick="movePuzzle('+i+')">'+(n===0?"":n)+'</button>').join("")+
+ '</div><p class="center" style="font-size:12px;font-weight:800">Tap a tile next to the empty space to move it.</p>';
 }
 function movePuzzle(i){
  const s=puzzleState;if(!s)return;
- const row=Math.floor(i/s.size),col=i%s.size,br=Math.floor(s.blank/s.size),bc=s.blank%s.size;
+ const row=Math.floor(i/s.size),col=i%s.size;
+ const br=Math.floor(s.blank/s.size),bc=s.blank%s.size;
  if(Math.abs(row-br)+Math.abs(col-bc)!==1)return;
  [s.arr[i],s.arr[s.blank]]=[s.arr[s.blank],s.arr[i]];
- s.blank=i;s.moves++;drawPuzzle();
+ s.blank=i;s.moves++;
  const solved=s.arr.every((n,index)=>n===(index+1)%(s.size*s.size));
- document.getElementById("playProgress").style.width=(solved?100:Math.min(95,s.moves/Math.max(30,currentLevel*2)*100))+"%";
- if(solved){score=5;document.getElementById("feedback").textContent="🎉 Puzzle solved!";document.getElementById("gameArea").innerHTML+='<div class="center"><button class="primary" onclick="finishLevel()">Complete Level 🏆</button></div>';}
+ if(solved){
+  score=5;
+  document.getElementById("playProgress").style.width="100%";
+  document.getElementById("feedback").textContent="🎉 Puzzle solved!";
+  drawPuzzle();
+  document.getElementById("gameArea").innerHTML+=
+   '<div class="center"><p>Moves: '+s.moves+' | Time: '+Math.floor((Date.now()-s.started)/1000)+' seconds</p><button class="primary" onclick="finishLevel()">Complete Level 🏆</button></div>';
+ }else{
+  document.getElementById("playProgress").style.width=
+   Math.min(95,s.moves/Math.max(30,currentLevel*2)*100)+"%";
+  drawPuzzle();
+ }
 }
 
+/* LANGUAGE AND NAVIGATION */
 function toggleLanguage(){
  lang=lang==="en"?"hi":"en";
  document.getElementById("languageBtn").textContent=lang==="en"?"हिंदी":"English";
@@ -532,7 +746,8 @@ function toggleLanguage(){
  document.getElementById("chooseTitle").textContent=lang==="en"?"🎮 Choose your adventure!":"🎮 अपना गेम चुनें!";
 }
 function showHome(){
- stopRunner();document.getElementById("playPanel").classList.remove("show");
+ stopRunner();
+ document.getElementById("playPanel").classList.remove("show");
  document.getElementById("levelPanel").scrollIntoView({behavior:"smooth"});
 }
 updateDashboard();
